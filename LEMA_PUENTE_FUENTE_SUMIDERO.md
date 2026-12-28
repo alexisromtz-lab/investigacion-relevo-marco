@@ -1,0 +1,213 @@
+# Lema del puente: fuente y sumidero únicos
+
+Corte **M1** (`~/investigacion-relevo-marco/`, tag `corte-m1-v1`). Este documento
+cierra un cabo suelto del corte T3: la predicción **P3** de `H_ABANICO`
+(`~/investigacion-relevo-abanico/hipotesis_abanico.md` §7, `43c2378`) se publicó como
+regularidad empírica —"`Cond(L−e)` tiene fuente y sumidero únicos en 6,367/6,367
+cortes"— y **no lo es**: se sigue de la definición de puente. Aquí se demuestra para
+todo digrafo, se certifica a mano exhaustiva en todos los fuertemente conexos con
+`n ≤ 5`, y se re-verifica con el instrumento real del corte T3.
+
+Nada de este corte reescribe `43c2378`, `bf1f580` ni `salida-4/5/6`. Sin red, sin
+`float`, sin reloj en la medida.
+
+---
+
+## 1. Enunciado
+
+Notación. `G = (V, E)` digrafo finito, sin auto-lazos. `L ⊆ V` con `L` fuertemente
+conexo, `E[L]` los arcos de `E` con ambos extremos en `L`, y `L − e` el digrafo
+`(L, E[L] \ {e})`. `[w]` es la SCC (bloque) de `w` en `L − e`, y `Cond(L − e)` el
+digrafo de bloques con un arco `[a] → [b]` si hay un arco `a → b` en `L − e` con
+`a, b` en bloques distintos. `⇝` denota camino dirigido de longitud ≥ 0.
+
+> **Lema 1.** Sea `e = (u, v) ∈ E[L]` un arco **crítico**, es decir `u ⇝ v` es falso
+> en `L − e`. Entonces `Cond(L − e)` tiene **exactamente una fuente**, el bloque
+> `[v]`, y **exactamente un sumidero**, el bloque `[u]`.
+>
+> **Teorema 2.** El lema vale para **todo** arco `e ∈ E[L]`, crítico o no: si `e` no
+> es crítico, `L − e` sigue siendo fuertemente conexo y `Cond(L − e)` tiene un solo
+> bloque, que es a la vez `[u]` y `[v]`.
+>
+> **Corolario 3.** `λ(e) = |SCC(L − e)| ≥ 2` para todo puente. En particular `λ = 1`
+> no existe: la retirada de un puente siempre parte la figura en al menos dos bloques
+> distintos.
+>
+> **Corolario 4.** Todo bloque de `L − e` está en un camino de `[v]` a `[u]`; el
+> reparto del abanico es siempre un "embudo" entre la cola y la cabeza del puente.
+
+El resultado **no** supone que `L − e` sea acíclico, ni que los bloques sean unitarios,
+ni `n ≤ 5`: vale para todo digrafo finito y todo `|L|`. El certificado de §4 comprueba
+la forma fuerte (Teorema 2) para **todos** los arcos, no sólo los puentes.
+
+## 2. Demostración
+
+Se usan dos cosas: `L` fuertemente conexo y la criticalidad de `e`. Escribimos `P ⇝`
+para "hay camino en `L − e`" y `P →` para un arco de `L` (posiblemente `e`).
+
+**Paso A. `v ⇝ u` en `L − e`.**
+En `L` hay camino `v ⇝ u` (conexión fuerte). Si no usa `e`, ya está. Si lo usa, sea
+`v ⇝ u → v ⇝ u` su descomposición en la **primera** aparición de `e`; el prefijo
+`v ⇝ u` no usa `e`, luego es camino en `L − e`. ∎
+
+**Paso B. Para todo `w ∈ L`: `w ⇝ u` en `L − e`.**
+Igual que A con `w` en lugar de `v`: si el camino `w ⇝ u` de `L` usa `e`, el prefijo
+hasta la primera aparición de `e` termina en `u` y no lo usa. ∎
+
+**Paso C. Para todo `w ∈ L`: si `u ⇝ w` en `L − e`, entonces `w ∈ [u]`.**
+Por el paso B (con `w`) tenemos `w ⇝ u` en `L − e`; junto con `u ⇝ w`, los dos
+vértices están en la misma SCC de `L − e`. ∎
+
+**Paso D. `[u]` es sumidero.**
+Supongamos un arco `a → b` de `L − e` con `a ∈ [u]` y `b ∉ [u]`. Como `u ⇝ a`
+(en `L − e`, por definición de bloque) se sigue `u ⇝ b`, y el paso C da `b ∈ [u]`,
+contradicción. Luego ningún arco de `L − e` sale de `[u]` hacia otro bloque. ∎
+
+**Paso E. Para todo `w ∈ L`: `u ⇝ w` en `L − e` implica `w ∈ [u]`; y `v ⇝ u` da
+`u ⇝ v` falso por hipótesis, así que `[u] ≠ [v]`.**
+Lo segundo es inmediato: si `[u] = [v]` entonces `u ⇝ v` en `L − e`, contra la
+criticalidad. ∎
+
+**Paso F. `[v]` es fuente.**
+Supongamos un arco `a → b` de `L − e` con `b ∈ [v]` y `a ∉ [v]`. De `a → b ⇝ v`
+sale `a ⇝ v`. Falta `v ⇝ a` para contradecir `a ∉ [v]`: por el paso A, `v ⇝ u` en
+`L − e`; y `u ⇝ a` en `L − e` porque el camino `u ⇝ a` de `L` o no usa `e`, o es de
+la forma `u ⇝ u → v ⇝ a` y su prefijo no lo usa. Componiendo, `v ⇝ u ⇝ a`, luego
+`a ∈ [v]`. Contradicción. ∎
+
+**Paso G. `[v]` alcanza a todo bloque.**
+Sea `w ∈ L`. En `L` hay camino `v ⇝ w`. Si no usa `e`, es camino en `L − e`. Si usa
+`e`, sea `v ⇝ u → v ⇝ w` la descomposición en la primera aparición de `e`: el prefijo
+`v ⇝ u` no usa `e`, y el sufijo `v ⇝ w` usa **una** aparición menos. Inducción sobre
+el número de apariciones de `e`: siempre existe camino `v ⇝ w` sin usar `e`. ∎
+
+**Paso H. Unicidad de la fuente.**
+Sea `S` otra fuente de `Cond(L − e)`, `S ≠ [v]`, y `w ∈ S`. Por el paso G,
+`[v] ⇝ [w] = S`; si el camino tuviera longitud ≥ 1, `S` recibiría un arco y no sería
+fuente. Luego `S = [v]`. ∎
+
+**Paso I. Unicidad del sumidero.**
+Sea `T` otro sumidero, `T ≠ [u]`, y `w ∈ T`. Por el paso B, `w ⇝ u` en `L − e`,
+luego `T ⇝ [u]`; si el camino tuviera longitud ≥ 1, saldría un arco de `T` y no sería
+sumidero. Luego `T = [u]`. ∎
+
+**Caso no crítico (Teorema 2).**
+Si `u ⇝ v` en `L − e`, el paso A da `v ⇝ u` en `L − e`, luego `L − e` sigue siendo
+fuertemente conexo: hay un solo bloque, `[u] = [v] = L`, que es simultáneamente la
+única fuente y el único sumidero (con `λ = 1`). ∎
+
+Con F, D, H, I quedan probados existencia y unicidad de fuente y sumidero, y sus
+identidades `fuente = [v]`, `sumidero = [u]`. El Corolario 3 se sigue de H y G
+(`λ ≥ 2` porque `[u] ≠ [v]` en el caso crítico), y el Corolario 4 de que en un DAG
+todo vértice es alcanzable desde alguna fuente y alcanza algún sumidero (pasos H e I
+aplicados a `Cond(L − e)`). ∎
+
+**Observación (por qué P3 parecía empírica).** La instrucción sellada de T3 y de
+`salida-6` cuenta `fuentes` y `sumideros` **después** de condensar, y publica el
+resultado como hallazgo. La prueba muestra que esos dos campos son constantes `1` y
+`1` en todo corte válido: son una **identidad estructural**, no un dato sobre
+software. Medirlos no aporta evidencia a favor de `H_ABANICO`; sólo comprueba que el
+instrumento no está roto.
+
+## 3. Lo que el lema NO dice
+
+- **No** dice que `L − e` sea acíclico, ni que los bloques tengan tamaño 1. `λ = 2`
+  significa "dos bloques", y ambos pueden seguir siendo cíclicos y grandes.
+- **No** dice nada del **tamaño** de los bloques: por eso `λ` y el perfil de tamaños
+  siguen siendo medidas con contenido (P1 y P2 sobreviven; ver `UMBRAL_RELATIVO.md`).
+- **No** se extiende a un `e` que no sea arco de `L`, ni a la retirada de un conjunto
+  de arcos: con dos arcos a la vez la condensación puede tener varias fuentes.
+- **No** habla de `G`: el lema es sobre `L`. El "exilio" y el marco externo de la
+  convención sellada son un ingrediente aparte (P4), y el lema no los toca.
+- **No** dice que `fuentes = 1` sea informativo. Al contrario: convierte ese campo en
+  un chequeo de integridad del instrumento, no en un dato sobre software.
+
+## 4. Certificado
+
+`certificado_lema.py` verifica el lema de dos formas independientes.
+
+**(a) Exhaustivo, `n = 2..5`.** Recorre **todos** los digrafos sobre `n` vértices
+(`2^(n(n−1))`), se queda con los fuertemente conexos y, para **cada arco**, comprueba
+las identidades de bloque. La implementación es propia y deliberadamente distinta de
+la del instrumento: clausura transitiva por máscaras de bits (sin Tarjan, sin
+diccionarios, sin el código de la medida), y la SCC se lee de la alcanzabilidad
+mutua. Se cuentan por separado los puentes, y el enunciado se comprueba en todos los
+arcos —también los no críticos—, que es el Teorema 2.
+
+| `n` | digrafos | fuertemente conexos | arcos revisados | puentes | fuente ≠ `[v]` | sumidero ≠ `[u]` | fuentes ≠ 1 | sumideros ≠ 1 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
+| 3 | 64 | 18 | 78 | 48 | 0 | 0 | 0 | 0 |
+| 4 | 4,096 | 1,606 | 11,832 | 4,392 | 0 | 0 | 0 | 0 |
+| 5 | 1,048,576 | 565,080 | 6,326,360 | 1,351,120 | 0 | 0 | 0 | 0 |
+| **total** | **1,052,740** | **566,705** | **6,338,272** | **1,355,562** | 0 | 0 | 0 | 0 |
+
+Se revisan **todos** los arcos de cada grafo fuertemente conexo (6,338,272 arcos, de
+los cuales 1,355,562 son puentes) y en ninguno falla el enunciado: ni una fuente que
+no sea `[v]`, ni un sumidero que no sea `[u]`, ni un corte con dos fuentes o dos
+sumideros. La tabla de `n = 5` cubre 565,080 grafos, el 99.7 % del total.
+
+`sha256` del script: `1d573cef02e62ea80d62383e325b2aa6d7b5bfc089cc910ea306473c00fbadcf`.
+
+**(b) Con el instrumento real.** Los 408 cortes de T3 medidos con
+`geometria.scc_ids` + `geometria.condensacion` —el mismo código que produce
+`cortes_t3.json`— dan `fuente == [v]` y `sumidero == [u]` en 408/408.
+
+**Nota de instrumentación.** La primera versión de `revisar_n` calculaba la clausura
+transitiva **sin** cierre reflexivo: un vértice con el único arco de entrada
+suprimido quedaba en un bloque unitario que `particion` no asignaba (`comp = −1`), y
+el verificador reportaba fuentes y sumideros múltiples en `n = 2` (2 fallos) y
+`n = 3` (48 fallos) sobre grafos donde el lema se cumple. Se corrigió añadiendo la
+diagonal (`R[i] |= 1 << i`, un vértice siempre se alcanza a sí mismo por el camino de
+longitud 0) y una aserción de que todo vértice queda asignado; con el arreglo los
+fallos son 0 en `n = 2..4` y los recuentos de puentes (`n = 3`: 48) coinciden con una
+cuenta por fuerza bruta independiente. El episodio queda escrito porque es justo el
+tipo de error que un certificado debe poder exhibir: el verificador también se
+verifica.
+
+## 5. Consecuencias para el corte T3
+
+1. **P3 deja de ser predicción.** Pasa de "regularidad medida en 6,367 cortes" a
+   "teorema". No cuenta como evidencia a favor de `H_ABANICO`; se retira del cómputo
+   de apoyo empírico.
+2. **P5 era identidad, con la guarda que T3 ya había publicado.** Doblar `L` (T1)
+   sustituye cada bloque `C` de `L − e` por `C ∪ sat(C)`, de tamaño exactamente
+   doble y con el mismo nombre mínimo (`sat(x) = x~tw > x`). Por tanto la partición
+   de `L − e` se transporta y `Cond(L' − e) ≅ Cond(L − e)`: `λ` y `cadena` se
+   conservan siempre; `M` y `dc` se doblan, y `lado` se conserva, **mientras el
+   marco externo no compita**, que es exactamente la guarda `M > 0` y `en_L` del
+   corte T3 (389 de 408 cortes, 0 fallos allí). Fuera de la guarda quedan las 19
+   filas degeneradas que T3 §6 ya publicó —15 anulaciones y 4 exilios—: el marco
+   externo no se dobla, así que `L` doblado puede adelantarlo y cambiar `M` de
+   dueño. Es un desajuste de escala entre la figura y su marco, no una fragilidad
+   del software ni un fallo nuevo de este corte.
+3. **El "releva el 100 %" era la compuerta, no el doblado.** T1 no fuerza el
+   relevo: lo que hace es que todo bloque perdido pase a tener tamaño par `≥ 2` y
+   por tanto entre en `C2` bajo `|C| ≥ 2`. Bajo `|C| ≥ 1`, que admite como bloque
+   perdido al más pequeño posible, el relevo ya era
+   `408/408` **antes** de doblar, porque todo puente parte `L` en al menos dos
+   bloques y siempre hay algún bloque perdido: el bit es constante `1`. Su tasa publicada
+   (14/408 en T3) mide el umbral, no el software. `UMBRAL_RELATIVO.md` §8 la
+   tabula para 16 compuertas.
+4. **Quedan dos leyes empíricas.** P1 (`λ = 2` en 80–90 % con cola pesada) y P2
+   (cortes sin cadena 4–7 %, todos con `λ ≥ 4`) son las únicas predicciones que
+   podrían fallar y que por tanto informan. Se sostienen en T3 (P1: 330/408 = 80.9 %;
+   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte.
+5. **El artefacto metodológico se localiza.** Lo que el corte T3 llamó "T2 destruye
+   el 96.6 % de los bits de relevo" no es una medida de fragilidad: es el efecto de
+   una compuerta no homogénea sobre una figura que se dobla de forma equivariante.
+   Bajo `|C| ≥ 1` o cualquiera de las 11 compuertas relativas, T2 no rompe **ni una**
+   de las 6,775 filas. `UMBRAL_RELATIVO.md` convierte esa atribución en experimento
+   controlado y mide el 96.6 % frente a las otras 15 compuertas.
+
+## 6. Reproducción
+
+```sh
+cd ~/investigacion-relevo-marco
+python3.14 -B certificado_lema.py           # exhaustivo n=2..5 + T3; escribe certificado_lema.json
+python3.14 -B certificado_lema.py --n 4     # atajo (~0.2 s) para revisar el método
+python3.14 -B umbral.py --calibrar          # 6,775 cortes sellados, campo a campo
+```
+
+`certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
+(`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.

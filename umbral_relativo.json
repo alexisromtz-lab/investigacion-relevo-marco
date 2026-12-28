@@ -1,0 +1,1955 @@
+{
+ "T1_bajo_compuerta": [
+  {
+   "compuerta": "|C|>=1",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "k": 1,
+   "tipo": "absoluta"
+  },
+  {
+   "compuerta": "|C|>=2",
+   "cortes": 408,
+   "escala": {
+    "C2": 394,
+    "M": 19,
+    "dc": 19,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=2",
+   "firma_escala": 394,
+   "firma_invariante": 394,
+   "homogenea": false,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 18,
+    "lam": 0,
+    "regimen": 19,
+    "relay": 394,
+    "sumideros": 0
+   },
+   "k": 2,
+   "tipo": "absoluta"
+  },
+  {
+   "compuerta": "|C|>=3",
+   "cortes": 408,
+   "escala": {
+    "C2": 5,
+    "M": 14,
+    "dc": 14,
+    "max_perdido": 13
+   },
+   "etiqueta": "|C|>=3",
+   "firma_escala": 18,
+   "firma_invariante": 18,
+   "homogenea": false,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 13,
+    "lam": 0,
+    "regimen": 14,
+    "relay": 5,
+    "sumideros": 0
+   },
+   "k": 3,
+   "tipo": "absoluta"
+  },
+  {
+   "compuerta": "|C|>=4",
+   "cortes": 408,
+   "escala": {
+    "C2": 5,
+    "M": 19,
+    "dc": 19,
+    "max_perdido": 18
+   },
+   "etiqueta": "|C|>=4",
+   "firma_escala": 23,
+   "firma_invariante": 23,
+   "homogenea": false,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 18,
+    "lam": 0,
+    "regimen": 19,
+    "relay": 5,
+    "sumideros": 0
+   },
+   "k": 4,
+   "tipo": "absoluta"
+  },
+  {
+   "compuerta": "|C|>=5",
+   "cortes": 408,
+   "escala": {
+    "C2": 5,
+    "M": 5,
+    "dc": 5,
+    "max_perdido": 5
+   },
+   "etiqueta": "|C|>=5",
+   "firma_escala": 10,
+   "firma_invariante": 10,
+   "homogenea": false,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 5,
+    "lam": 0,
+    "regimen": 5,
+    "relay": 5,
+    "sumideros": 0
+   },
+   "k": 5,
+   "tipo": "absoluta"
+  },
+  {
+   "compuerta": "|C|>=1/100|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/100|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/100",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/50|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/50|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/50",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/40|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/40|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/40",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/25|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/25|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/25",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/20|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/20|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/20",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/10|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/10|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/10",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/8|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/8|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/8",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/5|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/5|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/5",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/4|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 17,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/4|L|",
+   "firma_escala": 17,
+   "firma_invariante": 17,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 16,
+    "lam": 0,
+    "regimen": 17,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/4",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/3|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 15,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/3|L|",
+   "firma_escala": 15,
+   "firma_invariante": 15,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 15,
+    "lam": 0,
+    "regimen": 15,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/3",
+   "tipo": "relativa"
+  },
+  {
+   "compuerta": "|C|>=1/2|L|",
+   "cortes": 408,
+   "escala": {
+    "C2": 0,
+    "M": 4,
+    "dc": 14,
+    "max_perdido": 0
+   },
+   "etiqueta": "|C|>=1/2|L|",
+   "firma_escala": 14,
+   "firma_invariante": 14,
+   "homogenea": true,
+   "invariantes": {
+    "cadena": 0,
+    "fuentes": 0,
+    "lado": 14,
+    "lam": 0,
+    "regimen": 14,
+    "relay": 0,
+    "sumideros": 0
+   },
+   "tau": "1/2",
+   "tipo": "relativa"
+  }
+ ],
+ "compuertas": [
+  {
+   "compuerta": "|C|>=1",
+   "etiqueta": "|C|>=1",
+   "homogenea": true,
+   "k": 1,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tipo": "absoluta",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=2",
+   "etiqueta": "|C|>=2",
+   "homogenea": false,
+   "k": 2,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 394,
+      "M": 15,
+      "dc": 2,
+      "max_perdido": 0
+     },
+     "firma_escala": 394,
+     "firma_invariante": 394,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 2,
+      "lam": 0,
+      "regimen": 15,
+      "relay": 394,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 564,
+      "M": 28,
+      "dc": 8,
+      "max_perdido": 0
+     },
+     "firma_escala": 564,
+     "firma_invariante": 564,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 8,
+      "lam": 0,
+      "regimen": 28,
+      "relay": 564,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 5742,
+      "M": 4,
+      "dc": 2,
+      "max_perdido": 0
+     },
+     "firma_escala": 5742,
+     "firma_invariante": 5742,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 2,
+      "lam": 0,
+      "regimen": 4,
+      "relay": 5742,
+      "sumideros": 0
+     }
+    }
+   },
+   "tipo": "absoluta",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 6700,
+     "M": 47,
+     "dc": 12,
+     "max_perdido": 0
+    },
+    "firma_escala": 6700,
+    "firma_invariante": 6700,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 12,
+     "lam": 0,
+     "regimen": 47,
+     "relay": 6700,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=3",
+   "etiqueta": "|C|>=3",
+   "homogenea": false,
+   "k": 3,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 5,
+      "M": 18,
+      "dc": 14,
+      "max_perdido": 13
+     },
+     "firma_escala": 22,
+     "firma_invariante": 22,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 13,
+      "lam": 0,
+      "regimen": 18,
+      "relay": 5,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 14,
+      "M": 19,
+      "dc": 16,
+      "max_perdido": 15
+     },
+     "firma_escala": 32,
+     "firma_invariante": 32,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 14,
+      "lam": 0,
+      "regimen": 19,
+      "relay": 14,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 20,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 20,
+     "firma_invariante": 20,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 20,
+      "sumideros": 0
+     }
+    }
+   },
+   "tipo": "absoluta",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 39,
+     "M": 37,
+     "dc": 30,
+     "max_perdido": 28
+    },
+    "firma_escala": 74,
+    "firma_invariante": 74,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 27,
+     "lam": 0,
+     "regimen": 37,
+     "relay": 39,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=4",
+   "etiqueta": "|C|>=4",
+   "homogenea": false,
+   "k": 4,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 5,
+      "M": 23,
+      "dc": 19,
+      "max_perdido": 18
+     },
+     "firma_escala": 27,
+     "firma_invariante": 27,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 18,
+      "lam": 0,
+      "regimen": 23,
+      "relay": 5,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 19,
+      "M": 38,
+      "dc": 32,
+      "max_perdido": 31
+     },
+     "firma_escala": 52,
+     "firma_invariante": 52,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 30,
+      "lam": 0,
+      "regimen": 38,
+      "relay": 19,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 26,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 26,
+     "firma_invariante": 26,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 26,
+      "sumideros": 0
+     }
+    }
+   },
+   "tipo": "absoluta",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 50,
+     "M": 61,
+     "dc": 51,
+     "max_perdido": 49
+    },
+    "firma_escala": 105,
+    "firma_invariante": 105,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 48,
+     "lam": 0,
+     "regimen": 61,
+     "relay": 50,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=5",
+   "etiqueta": "|C|>=5",
+   "homogenea": false,
+   "k": 5,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 5,
+      "M": 5,
+      "dc": 5,
+      "max_perdido": 5
+     },
+     "firma_escala": 10,
+     "firma_invariante": 10,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 5,
+      "lam": 0,
+      "regimen": 5,
+      "relay": 5,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 7,
+      "M": 32,
+      "dc": 29,
+      "max_perdido": 29
+     },
+     "firma_escala": 37,
+     "firma_invariante": 37,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 29,
+      "lam": 0,
+      "regimen": 32,
+      "relay": 7,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 6,
+      "M": 3,
+      "dc": 3,
+      "max_perdido": 3
+     },
+     "firma_escala": 9,
+     "firma_invariante": 9,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 2,
+      "lam": 0,
+      "regimen": 3,
+      "relay": 6,
+      "sumideros": 0
+     }
+    }
+   },
+   "tipo": "absoluta",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 18,
+     "M": 40,
+     "dc": 37,
+     "max_perdido": 37
+    },
+    "firma_escala": 56,
+    "firma_invariante": 56,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 36,
+     "lam": 0,
+     "regimen": 40,
+     "relay": 18,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/100|L|",
+   "etiqueta": "|C|>=1/100|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/100",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/50|L|",
+   "etiqueta": "|C|>=1/50|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/50",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/40|L|",
+   "etiqueta": "|C|>=1/40|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/40",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/25|L|",
+   "etiqueta": "|C|>=1/25|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/25",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/20|L|",
+   "etiqueta": "|C|>=1/20|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/20",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/10|L|",
+   "etiqueta": "|C|>=1/10|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/10",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/8|L|",
+   "etiqueta": "|C|>=1/8|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/8",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/5|L|",
+   "etiqueta": "|C|>=1/5|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/5",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/4|L|",
+   "etiqueta": "|C|>=1/4|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/4",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/3|L|",
+   "etiqueta": "|C|>=1/3|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/3",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  },
+  {
+   "compuerta": "|C|>=1/2|L|",
+   "etiqueta": "|C|>=1/2|L|",
+   "homogenea": true,
+   "por_familia": {
+    "T3": {
+     "cortes": 408,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "escala": {
+      "C2": 0,
+      "M": 0,
+      "dc": 0,
+      "max_perdido": 0
+     },
+     "firma_escala": 0,
+     "firma_invariante": 0,
+     "invariantes": {
+      "cadena": 0,
+      "fuentes": 0,
+      "lado": 0,
+      "lam": 0,
+      "regimen": 0,
+      "relay": 0,
+      "sumideros": 0
+     }
+    }
+   },
+   "tau": "1/2",
+   "tipo": "relativa",
+   "total": {
+    "cortes": 6775,
+    "escala": {
+     "C2": 0,
+     "M": 0,
+     "dc": 0,
+     "max_perdido": 0
+    },
+    "firma_escala": 0,
+    "firma_invariante": 0,
+    "invariantes": {
+     "cadena": 0,
+     "fuentes": 0,
+     "lado": 0,
+     "lam": 0,
+     "regimen": 0,
+     "relay": 0,
+     "sumideros": 0
+    }
+   }
+  }
+ ],
+ "definicion_T2": "satelites mutuos v<->v~tw para TODO v de G",
+ "diagnostico_Abs2": {
+  "T3": {
+   "con_bloque_unitario": 408,
+   "con_bloque_unitario_externo": 408,
+   "con_bloque_unitario_interno": 403,
+   "cortes": 408,
+   "escala_por_campo": {
+    "C2": 394,
+    "M": 15,
+    "dc": 2
+   },
+   "implicacion_sin_promocion_sin_cambio": true,
+   "lado": {
+    "both->forward_only": 1,
+    "both->return_only": 1
+   },
+   "regimen": {
+    "anulacion->abanico": 2,
+    "anulacion->exilio": 13
+   },
+   "relay": {
+    "0->1": 394
+   },
+   "rotas": 394,
+   "rotas_por_campo": {
+    "lado": 2,
+    "regimen": 15,
+    "relay": 394
+   },
+   "rotas_sin_promocion": 0
+  },
+  "pypi_90": {
+   "con_bloque_unitario": 587,
+   "con_bloque_unitario_externo": 587,
+   "con_bloque_unitario_interno": 581,
+   "cortes": 587,
+   "escala_por_campo": {
+    "C2": 564,
+    "M": 28,
+    "dc": 8
+   },
+   "implicacion_sin_promocion_sin_cambio": true,
+   "lado": {
+    "both->forward_only": 4,
+    "both->return_only": 4
+   },
+   "regimen": {
+    "anulacion->abanico": 8,
+    "anulacion->exilio": 20
+   },
+   "relay": {
+    "0->1": 564
+   },
+   "rotas": 564,
+   "rotas_por_campo": {
+    "lado": 8,
+    "regimen": 28,
+    "relay": 564
+   },
+   "rotas_sin_promocion": 0
+  },
+  "wheels_29": {
+   "con_bloque_unitario": 5780,
+   "con_bloque_unitario_externo": 5780,
+   "con_bloque_unitario_interno": 5773,
+   "cortes": 5780,
+   "escala_por_campo": {
+    "C2": 5742,
+    "M": 4,
+    "dc": 2
+   },
+   "implicacion_sin_promocion_sin_cambio": true,
+   "lado": {
+    "both->forward_only": 1,
+    "both->return_only": 1
+   },
+   "regimen": {
+    "anulacion->abanico": 2,
+    "anulacion->exilio": 2
+   },
+   "relay": {
+    "0->1": 5742
+   },
+   "rotas": 5742,
+   "rotas_por_campo": {
+    "lado": 2,
+    "regimen": 4,
+    "relay": 5742
+   },
+   "rotas_sin_promocion": 0
+  }
+ },
+ "estructura": {
+  "fallos": "NINGUNO",
+  "nodos": 21672,
+  "paquetes": 149,
+  "scc": 11796,
+  "veredicto": "VERDE"
+ },
+ "experimento": "T2 bajo compuerta parametrizable",
+ "fuentes": {
+  "T3": {
+   "anidado": null,
+   "commit_corte": "bf1f580",
+   "cortes": "investigacion-relevo-t3/cortes_t3.json",
+   "grafos": "investigacion-relevo-t3/datos/grafos_t3.json"
+  },
+  "pypi_90": {
+   "anidado": true,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json"
+  },
+  "wheels_29": {
+   "anidado": false,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json"
+  }
+ },
+ "prediccion": {
+  "absoluta_k>=2": "solo cambia donde hay promocion",
+  "homogenea": "7 invariantes intactos y 4 escalares exactamente dobles"
+ }
+}

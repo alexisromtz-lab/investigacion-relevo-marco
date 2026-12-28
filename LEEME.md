@@ -1,0 +1,117 @@
+# investigacion-relevo-marco — corte M1 (marco, invariantes y umbral)
+
+Cuarto corte de la línea de relevo. No mide una familia nueva de software: ordena lo
+que la línea ya midió. Concretamente:
+
+1. Demuestra y certifica el **lema del puente** (`fuente = [v]`, `sumidero = [u]`,
+   únicos) para todo digrafo, y con ello **reclasifica P3 y P5**: no son hallazgos
+   sobre software, son identidades. Quedan **P1 y P2 como las dos únicas leyes
+   empíricas** de `H_ABANICO`.
+2. Convierte la frase "T2 destruye el 96.6 % del relevo" en un experimento con
+   compuerta parametrizable (`|C| ≥ k` y `|C| ≥ ⌈τ·|L|⌉`) y mide si la destrucción
+   sobrevive al mover el umbral, o si era toda del umbral.
+
+- Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
+  depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
+  `PREPARADO` / `NO DEPOSITADO`).
+- Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
+  reloj dentro de los artefactos.
+- **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
+  `custodia-toolkit`. Todo se lee en solo lectura y se cita por commit.
+
+## 1. Qué cambia respecto del corte T3
+
+El corte T3 cerró con **5 `SOBREVIVE` + 1 `SIN POTENCIA`**. Este corte no mueve ese
+veredicto, lo **adelgaza**: de las cinco predicciones que sobrevivían, dos (P3 y P5)
+no eran falsables, porque se siguen de la definición. El cómputo honesto queda
+
+| predicción | enunciado | estado tras M1 |
+|---|---|---|
+| **P1** | `λ = 2` en 80–90 % con cola pesada | **ley empírica** (T3: 330/408 = 80.9 %) |
+| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %) |
+| **P3** | fuente y sumidero únicos, 100 % | **teorema** (`LEMA_PUENTE_FUENTE_SUMIDERO.md` §2) |
+| **P4** | exilios ≤ 2 %, sólo con SCC externa | consecuencia del marco externo, no ley |
+| **P5** | doblar `L` conserva `λ`/cadena/lado y fuerza relevo | **identidad**: equivarianza de la figura en la guarda `M>0 ∧ en_L`; el "relevo 100 %" es `\|C\| ≥ 2` |
+| **P6** | total por paquete dentro de 2σ | `SIN POTENCIA` en T3, sigue sin potencia |
+
+La frase con la que se puede publicar el corte: **un teorema, dos leyes y un artefacto
+metodológico localizado**.
+
+## 2. Artefactos
+
+| archivo | qué es |
+|---|---|
+| `geometria.py` | núcleo de la medida, vendorizado **byte a byte** desde T3 (`bf1f580`), `sha256 b905415e…36ef` |
+| `exacto.py` | aritmética exacta de presentación (`d2`, `pct`), vendorizado igual, `sha256 68a38bff…00f8d` |
+| `marco.py` | `desglose(..., gate)`: la medida de T3 con la compuerta de tamaño parametrizada |
+| `certificado_lema.py` | verificador exhaustivo `n ≤ 5` (implementación propia) + re-verificación de los 408 cortes T3 con el instrumento real |
+| `certificado_lema.json` | su salida: recuentos, fallos y `sha256` del script |
+| `umbral.py` | calibración contra los sellados y experimento de compuertas bajo T2 (y T1) |
+| `umbral_relativo.json` | su salida |
+| `tasa_relay.py` | tasa **base** de `relay` por compuerta (qué dice el umbral antes de doblar nada) |
+| `tasa_relay.json` | su salida |
+| `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
+| `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
+| `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
+| `sellar.py` | escribe y verifica `MANIFIESTO.sha256` (`--check`) |
+| `LEEME.md` | este documento |
+| `MANIFIESTO.sha256` | hashes de todo lo anterior |
+
+`marco.py` sólo cambia **una** cosa de `medir_t3.desglose`: las cuatro apariciones de
+`tam >= 2` pasan a `gate(tam, |L|)`. Los campos, el orden topológico, la elección de
+`M` (con su desempate por nombre mínimo) y la convención sellada de `lado` quedan
+intactos, y `--calibrar` lo exige: con `Abs(2)` reproduce los **6,775** cortes sellados
+(408 T3 + 5,780 wheels + 587 PyPI) **campo a campo, 0 discrepancias**.
+
+## 3. El teorema que usa el experimento
+
+**Equivarianza de T2.** Si `G'` es `G` con un satélite mutuo `v ↔ v~tw` para **cada**
+`v`, entonces cada SCC `C` de cualquier subgrafo inducido se convierte en
+`C ∪ sat(C)`, con
+
+- el mismo nombre mínimo (`v~tw > v` lexicográficamente),
+- tamaño exactamente `2·|C|`,
+- la condensación **isomorfa** (mismas aristas entre bloques).
+
+Comprobado en los 149 paquetes de las tres familias, sin usar el teorema en la
+comprobación: 21,672 nodos, 11,796 SCC, `fallos: NINGUNO` (`umbral_relativo.json` →
+`estructura`). Consecuencia inmediata: **una compuerta homogénea de grado 0**
+(`|C| ≥ 1`, `|C| ≥ ⌈τ|L|⌉`) no puede ver el doblado, y una compuerta absoluta
+`|C| ≥ k`, `k ≥ 2`, sólo puede cambiar donde el doblado **promueve** un bloque de
+tamaño `< k` a `≥ k`. `⌈τ·2|L|⌉ = 2·⌈τ|L|⌉` para todo `τ` racional, así que la
+compuerta relativa es exactamente equivariante: sin `float`, sin error de redondeo.
+
+## 4. Reproducción
+
+```sh
+cd ~/investigacion-relevo-marco     # o donde esté el clon; las rutas de los artefactos son relativas
+python3.14 -B umbral.py --calibrar        # 6,775 cortes sellados, campo a campo  (~22 s)
+python3.14 -B umbral.py --medir           # compuertas, T2 y T1, escribe umbral_relativo.json
+python3.14 -B tasa_relay.py               # tasa base por compuerta, escribe tasa_relay.json
+python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
+python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
+```
+
+`certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
+vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
+`--n 4` sirve para revisar el método en 0.2 s.
+
+## 5. Contrato de cierre
+
+1. `MANIFIESTO.sha256` verificado tras el commit, con `python3.14 -B sellar.py --check`
+   (RC 0; comprueba también que no sobre ni falte ningún archivo).
+2. Árbol limpio (`git status --short` vacío) y cero `__pycache__` / `*.pyc`
+   (`python3.14 -B` los impide).
+3. Sin rutas absolutas en los JSON: las fuentes se citan como rutas relativas al
+   directorio padre, y el `sha256` de cada script va dentro de su propio certificado.
+4. Nada de este corte escribe fuera de su directorio. Los perímetros sellados
+   (`43c2378`, `bf1f580`, `salida-4/5/6`, `platino-labs`) se leen, nunca se tocan.
+
+## 6. Lo que este corte NO hace (y queda para el siguiente)
+
+- **No** arregla `extraer_ts.py`: su `PATRON_IMPORT` acepta `import type`, y los arcos
+  sólo de tipo inflan la SCC gigante de `nest`/`trpc`. Re-extraer T3 sin arcos de tipo
+  es un corte aparte, porque cambia `grafos_t3.json` y con él todos los números.
+- **No** construye el CLI de fragilidad. Antes hay que decidir qué entra en él, y esta
+  es exactamente la decisión que `UMBRAL_RELATIVO.md` deja servida.
+- **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).

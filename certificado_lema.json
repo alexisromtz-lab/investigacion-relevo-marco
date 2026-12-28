@@ -1,0 +1,49 @@
+{
+ "exhaustivo": {
+  "n=2": {
+   "arcos": 2,
+   "digrafos": 4,
+   "fallos": "NINGUNO",
+   "fuertes": 1,
+   "n": 2,
+   "puentes": 2
+  },
+  "n=3": {
+   "arcos": 78,
+   "digrafos": 64,
+   "fallos": "NINGUNO",
+   "fuertes": 18,
+   "n": 3,
+   "puentes": 48
+  },
+  "n=4": {
+   "arcos": 11832,
+   "digrafos": 4096,
+   "fallos": "NINGUNO",
+   "fuertes": 1606,
+   "n": 4,
+   "puentes": 4392
+  },
+  "n=5": {
+   "arcos": 6326360,
+   "digrafos": 1048576,
+   "fallos": "NINGUNO",
+   "fuertes": 565080,
+   "n": 5,
+   "puentes": 1351120
+  }
+ },
+ "lema": "L fuertemente conexo, e=(u,v) con u sin alcanzar v en L-e => Cond(L-e) tiene una sola fuente, bloque(v), y un solo sumidero, bloque(u)",
+ "sha256_script": "1d573cef02e62ea80d62383e325b2aa6d7b5bfc089cc910ea306473c00fbadcf",
+ "t3_408": {
+  "cortes": 408,
+  "fallos": "NINGUNO"
+ },
+ "totales": {
+  "arcos": 6338272,
+  "digrafos": 1052740,
+  "fuertes": 566705,
+  "puentes": 1355562
+ },
+ "veredicto": "VERDE"
+}
