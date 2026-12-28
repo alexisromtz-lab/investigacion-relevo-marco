@@ -192,7 +192,10 @@ verifica.
 4. **Quedan dos leyes empíricas.** P1 (`λ = 2` en 80–90 % con cola pesada) y P2
    (cortes sin cadena 4–7 %, todos con `λ ≥ 4`) son las únicas predicciones que
    podrían fallar y que por tanto informan. Se sostienen en T3 (P1: 330/408 = 80.9 %;
-   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte.
+   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte. Ojo con el literal de
+   P2: `λ ≥ 4` es lo que predice, no el mínimo de T3, que es `λ = 5`. El valor `λ = 4`
+   aparece fuera de T3 (44 cortes en wheels, 3 en PyPI), y las tres familias suman
+   355/6,775 cortes sin cadena, todas dentro de la banda 4–7 %.
 5. **El artefacto metodológico se localiza.** Lo que el corte T3 llamó "T2 destruye
    el 96.6 % de los bits de relevo" no es una medida de fragilidad: es el efecto de
    una compuerta no homogénea sobre una figura que se dobla de forma equivariante.

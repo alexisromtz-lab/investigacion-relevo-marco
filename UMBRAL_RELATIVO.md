@@ -269,7 +269,8 @@ en T3 (408), wheels (5,780) y PyPI (587) a la vez.
 
 La predicción **A** también se cumple, y con eso se cierra la atribución. Bajo
 `|C| ≥ 2` se rompen **6,700/6,775** filas (98,89 %), y en T3 exactamente **394/408 =
-96,56 %**: el 96.6 % publicado se reproduce dígito a dígito. Pero el mismo corpus, con
+96,5686 %**: **96,56 %** con `d2` (truncado a dos decimales) y **96,6 %** a una
+decimal, que es la cifra publicada. Es el mismo cociente, no dos medidas. Pero el mismo corpus, con
 el mismo doblado y sólo otro umbral, da **74** filas rotas con `|C| ≥ 3`, **105** con
 `|C| ≥ 4` y **56** con `|C| ≥ 5`. Una medida de fragilidad no puede ser diente de
 sierra en su propio parámetro: lo que esas cifras miden es cuántos bloques unitarios

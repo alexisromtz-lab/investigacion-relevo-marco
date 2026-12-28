@@ -14,6 +14,9 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima va un addendum
+  **sólo documental** (M1.1): `CONTRATO_CLI.md` y dos precisiones (mínimo de `λ` en P2,
+  truncado de `d2`), sin tocar datos, código ni el tag.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -28,7 +31,7 @@ no eran falsables, porque se siguen de la definición. El cómputo honesto queda
 | predicción | enunciado | estado tras M1 |
 |---|---|---|
 | **P1** | `λ = 2` en 80–90 % con cola pesada | **ley empírica** (T3: 330/408 = 80.9 %) |
-| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %) |
+| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %, mínimo `λ = 5`; `λ = 4` sólo fuera de T3) |
 | **P3** | fuente y sumidero únicos, 100 % | **teorema** (`LEMA_PUENTE_FUENTE_SUMIDERO.md` §2) |
 | **P4** | exilios ≤ 2 %, sólo con SCC externa | consecuencia del marco externo, no ley |
 | **P5** | doblar `L` conserva `λ`/cadena/lado y fuerza relevo | **identidad**: equivarianza de la figura en la guarda `M>0 ∧ en_L`; el "relevo 100 %" es `\|C\| ≥ 2` |
@@ -53,6 +56,7 @@ metodológico localizado**.
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
+| `CONTRATO_CLI.md` | qué entra y qué no en el futuro CLI de fragilidad (decisión fijada, sin código) |
 | `sellar.py` | escribe y verifica `MANIFIESTO.sha256` (`--check`) |
 | `LEEME.md` | este documento |
 | `MANIFIESTO.sha256` | hashes de todo lo anterior |
@@ -112,6 +116,8 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
 - **No** arregla `extraer_ts.py`: su `PATRON_IMPORT` acepta `import type`, y los arcos
   sólo de tipo inflan la SCC gigante de `nest`/`trpc`. Re-extraer T3 sin arcos de tipo
   es un corte aparte, porque cambia `grafos_t3.json` y con él todos los números.
-- **No** construye el CLI de fragilidad. Antes hay que decidir qué entra en él, y esta
-  es exactamente la decisión que `UMBRAL_RELATIVO.md` deja servida.
+- **No** construye el CLI de fragilidad. Lo que sí fija es el **contrato** de qué
+  entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
+  guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La
+  implementación, y `import type`, son de un corte posterior.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
