@@ -14,9 +14,10 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima va un addendum
-  **sólo documental** (M1.1): `CONTRATO_CLI.md` y dos precisiones (mínimo de `λ` en P2,
-  truncado de `d2`), sin tocar datos, código ni el tag.
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van dos addenda
+  sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
+  precisiones: mínimo de `λ` en P2 y truncado de `d2`), y **M1.2**, un control nuevo
+  sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`).
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -31,7 +32,7 @@ no eran falsables, porque se siguen de la definición. El cómputo honesto queda
 | predicción | enunciado | estado tras M1 |
 |---|---|---|
 | **P1** | `λ = 2` en 80–90 % con cola pesada | **ley empírica** (T3: 330/408 = 80.9 %) |
-| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %, mínimo `λ = 5`; `λ = 4` sólo fuera de T3) |
+| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %, mínimo `λ = 5`; `λ = 4` sí aparece en T3, pero nunca sin cadena; ver `LEMA` §5.1) |
 | **P3** | fuente y sumidero únicos, 100 % | **teorema** (`LEMA_PUENTE_FUENTE_SUMIDERO.md` §2) |
 | **P4** | exilios ≤ 2 %, sólo con SCC externa | consecuencia del marco externo, no ley |
 | **P5** | doblar `L` conserva `λ`/cadena/lado y fuerza relevo | **identidad**: equivarianza de la figura en la guarda `M>0 ∧ en_L`; el "relevo 100 %" es `\|C\| ≥ 2` |
@@ -53,6 +54,8 @@ metodológico localizado**.
 | `umbral_relativo.json` | su salida |
 | `tasa_relay.py` | tasa **base** de `relay` por compuerta (qué dice el umbral antes de doblar nada) |
 | `tasa_relay.json` | su salida |
+| `control_lam4.py` | control de `λ = 4`: tabla `λ=4 × cadena` por familia y test exacto hipergeométrico |
+| `control_lam4.json` | su salida (`LEMA` §5.1) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -92,6 +95,7 @@ cd ~/investigacion-relevo-marco     # o donde esté el clon; las rutas de los ar
 python3.14 -B umbral.py --calibrar        # 6,775 cortes sellados, campo a campo  (~22 s)
 python3.14 -B umbral.py --medir           # compuertas, T2 y T1, escribe umbral_relativo.json
 python3.14 -B tasa_relay.py               # tasa base por compuerta, escribe tasa_relay.json
+python3.14 -B control_lam4.py            # λ = 4 contra cadena, test exacto (~21 s)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
@@ -120,4 +124,8 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
   guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La
   implementación, y `import type`, son de un corte posterior.
+- **No** corre el nulo de grados preservados que decidiría si el enriquecimiento de
+  `λ = 4` en Python (`LEMA` §5.1) es arquitectura o dispersión. Medirlo exige
+  aleatorización reproducible sobre los grafos sellados: es un control aparte, no
+  deuda de este corte.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).

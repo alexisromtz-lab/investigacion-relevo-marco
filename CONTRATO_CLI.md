@@ -64,10 +64,12 @@ heredar `Abs(2)` en silencio. Hoy no se publica.
 ## 4. Precisión sobre P2
 
 `λ ≥ 4` es el literal de la predicción, no el mínimo observado en T3, donde el mínimo
-es `λ = 5`. `λ = 4` aparece en wheels (44 cortes sin cadena) y en PyPI (3); las tres
-familias suman 355/6,775 cortes sin cadena, todos dentro de la banda 4–7 %. El CLI debe
-reportar el mínimo observado, no repetir el literal de la predicción como si fuera una
-medición.
+de los cortes sin cadena es `λ = 5`. Entre esos cortes, `λ = 4` aparece en wheels (44)
+y en PyPI (3); en T3 existe `λ = 4` en 8 cortes, pero **todos con cadena** (`LEMA`
+§5.1). Las tres familias suman 355/6,775 cortes sin cadena, todas dentro de la banda
+4–7 %. El CLI debe reportar el mínimo observado, no repetir el literal de la predicción
+como si fuera una medición, y no debe tratar `λ = 4` como valor "ajeno" a una familia:
+lo que P2 afirma es la implicación `sin cadena ⇒ λ ≥ 4`, no la frecuencia de `λ = 4`.
 
 Reproducción (aritmética entera, sin red, ~45 s con `Abs(2)`; `λ` no depende de la
 compuerta porque cuenta las SCC de `L − e`):

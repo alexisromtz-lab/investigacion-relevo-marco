@@ -1,0 +1,353 @@
+{
+ "agregado": {
+  "con_cadena": 6420,
+  "cortes": 6775,
+  "esperado_sin_cadena": "6.445018",
+  "lam4_con_cadena": 76,
+  "lam4_sin_cadena": 47,
+  "p_carencia": "0.999999",
+  "p_carencia_exacta": "373519827713363560204184985250398013691723485190982271005581952564136673543306747689270638010092364340414553363701523681334956397865003048771757153166217296624325226763178254025997820855949086426598644335061999687/373519827713363560204184985251066733992424091791201893960555309425821174227747216284660883366984127897502806644601243963753460136592682268936168223648455830399053625027198265431147646822568519298436530267934100503",
+  "p_enriquecimiento": "0.000000",
+  "p_enriquecimiento_exacta": "8727000651788089320470782759103159627276660515131392048887302158596002305947284558651879517938649574294263507655123816070758433236377761346994123324167890507657231169671197346467672986/373519827713363560204184985251066733992424091791201893960555309425821174227747216284660883366984127897502806644601243963753460136592682268936168223648455830399053625027198265431147646822568519298436530267934100503",
+  "sin_cadena": 355,
+  "tasa_lam4_con_cadena": "0.011838",
+  "tasa_lam4_sin_cadena": "0.132394"
+ },
+ "compuerta": "|C|>=2",
+ "definicion": "corte sin cadena = la condensacion de L - e no es una cadena (mas de una fuente libre en algun paso). lam = numero de SCC de L - e, estructural: no depende de la compuerta.",
+ "experimento": "control de lambda = 4: enriquecimiento y carencia",
+ "familias": {
+  "T3": {
+   "con_cadena": 385,
+   "cortes": 408,
+   "esperado_sin_cadena": "0.450980",
+   "lam4_con_cadena": 8,
+   "lam4_sin_cadena": 0,
+   "p_carencia": "0.626038",
+   "p_carencia_exacta": "37464220433360/59843294357223",
+   "p_enriquecimiento": "1.000000",
+   "p_enriquecimiento_exacta": "1/1",
+   "sin_cadena": 23,
+   "tabla_lam": {
+    "10": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "17": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "2": {
+     "con_cadena": 330,
+     "sin_cadena": 0
+    },
+    "27": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "29": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "3": {
+     "con_cadena": 42,
+     "sin_cadena": 0
+    },
+    "4": {
+     "con_cadena": 8,
+     "sin_cadena": 0
+    },
+    "5": {
+     "con_cadena": 3,
+     "sin_cadena": 4
+    },
+    "6": {
+     "con_cadena": 2,
+     "sin_cadena": 7
+    },
+    "7": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "8": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "9": {
+     "con_cadena": 0,
+     "sin_cadena": 4
+    }
+   },
+   "tasa_lam4_con_cadena": "0.020779",
+   "tasa_lam4_sin_cadena": "0.000000"
+  },
+  "pypi_90": {
+   "con_cadena": 555,
+   "cortes": 587,
+   "esperado_sin_cadena": "0.981260",
+   "lam4_con_cadena": 15,
+   "lam4_sin_cadena": 3,
+   "p_carencia": "0.986999",
+   "p_carencia_exacta": "12801842970453975920068175519/12970469203088476300456141478",
+   "p_enriquecimiento": "0.068678",
+   "p_enriquecimiento_exacta": "890794708356340437174003335/12970469203088476300456141478",
+   "sin_cadena": 32,
+   "tabla_lam": {
+    "10": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "11": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "13": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "14": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "15": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "16": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "2": {
+     "con_cadena": 487,
+     "sin_cadena": 0
+    },
+    "24": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "3": {
+     "con_cadena": 45,
+     "sin_cadena": 0
+    },
+    "4": {
+     "con_cadena": 15,
+     "sin_cadena": 3
+    },
+    "5": {
+     "con_cadena": 7,
+     "sin_cadena": 5
+    },
+    "6": {
+     "con_cadena": 1,
+     "sin_cadena": 8
+    },
+    "7": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "8": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "9": {
+     "con_cadena": 0,
+     "sin_cadena": 3
+    }
+   },
+   "tasa_lam4_con_cadena": "0.027027",
+   "tasa_lam4_sin_cadena": "0.093750"
+  },
+  "wheels_29": {
+   "con_cadena": 5480,
+   "cortes": 5780,
+   "esperado_sin_cadena": "5.034602",
+   "lam4_con_cadena": 53,
+   "lam4_sin_cadena": 44,
+   "p_carencia": "0.999999",
+   "p_carencia_exacta": "6720974620492035165132676444221279056946804858708184329044282517506399135137394839696443367399268464696940534026779566125977838805554758006855608540297174973751653359719307/6720974620492035165132676444221315901360424776051499143142158644417553151376674044158173822279383615866186977494854919704584212052108344114703020029471303796074736609816555",
+   "p_enriquecimiento": "0.000000",
+   "p_enriquecimiento_exacta": "20615284464013013029441763245687115100185846063431137128716290582572716771047177123170959104922038560887587976066097192883138403970381901225458/208350213235253090119112969770860792942173168057596473437406917976944147692676895368903388490660892091851796302340502510842110573615358667555793620913610417678316834904313205",
+   "sin_cadena": 300,
+   "tabla_lam": {
+    "10": {
+     "con_cadena": 0,
+     "sin_cadena": 17
+    },
+    "11": {
+     "con_cadena": 0,
+     "sin_cadena": 13
+    },
+    "12": {
+     "con_cadena": 0,
+     "sin_cadena": 9
+    },
+    "13": {
+     "con_cadena": 0,
+     "sin_cadena": 10
+    },
+    "14": {
+     "con_cadena": 0,
+     "sin_cadena": 6
+    },
+    "15": {
+     "con_cadena": 0,
+     "sin_cadena": 5
+    },
+    "16": {
+     "con_cadena": 0,
+     "sin_cadena": 3
+    },
+    "17": {
+     "con_cadena": 0,
+     "sin_cadena": 7
+    },
+    "18": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "19": {
+     "con_cadena": 0,
+     "sin_cadena": 4
+    },
+    "2": {
+     "con_cadena": 5074,
+     "sin_cadena": 0
+    },
+    "20": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "2051": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "21": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "22": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "24": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "25": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "26": {
+     "con_cadena": 0,
+     "sin_cadena": 5
+    },
+    "27": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "28": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "29": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "3": {
+     "con_cadena": 334,
+     "sin_cadena": 0
+    },
+    "30": {
+     "con_cadena": 0,
+     "sin_cadena": 2
+    },
+    "32": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "33": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "36": {
+     "con_cadena": 0,
+     "sin_cadena": 3
+    },
+    "39": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "4": {
+     "con_cadena": 53,
+     "sin_cadena": 44
+    },
+    "40": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "419": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "420": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "5": {
+     "con_cadena": 16,
+     "sin_cadena": 50
+    },
+    "56": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "590": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "6": {
+     "con_cadena": 3,
+     "sin_cadena": 33
+    },
+    "654": {
+     "con_cadena": 0,
+     "sin_cadena": 1
+    },
+    "7": {
+     "con_cadena": 0,
+     "sin_cadena": 31
+    },
+    "8": {
+     "con_cadena": 0,
+     "sin_cadena": 15
+    },
+    "9": {
+     "con_cadena": 0,
+     "sin_cadena": 19
+    }
+   },
+   "tasa_lam4_con_cadena": "0.009671",
+   "tasa_lam4_sin_cadena": "0.146666"
+  }
+ },
+ "fuentes": {
+  "T3": {
+   "anidado": null,
+   "commit_corte": "bf1f580",
+   "cortes": "investigacion-relevo-t3/cortes_t3.json",
+   "grafos": "investigacion-relevo-t3/datos/grafos_t3.json"
+  },
+  "pypi_90": {
+   "anidado": true,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json"
+  },
+  "wheels_29": {
+   "anidado": false,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json"
+  }
+ }
+}

@@ -192,16 +192,56 @@ verifica.
 4. **Quedan dos leyes empíricas.** P1 (`λ = 2` en 80–90 % con cola pesada) y P2
    (cortes sin cadena 4–7 %, todos con `λ ≥ 4`) son las únicas predicciones que
    podrían fallar y que por tanto informan. Se sostienen en T3 (P1: 330/408 = 80.9 %;
-   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte. Ojo con el literal de
-   P2: `λ ≥ 4` es lo que predice, no el mínimo de T3, que es `λ = 5`. El valor `λ = 4`
-   aparece fuera de T3 (44 cortes en wheels, 3 en PyPI), y las tres familias suman
-   355/6,775 cortes sin cadena, todas dentro de la banda 4–7 %.
+   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte. `λ ≥ 4` es el literal
+   de la predicción, no el mínimo observado: en T3 los 23 cortes sin cadena tienen
+   `λ = 5` o más. Y `λ = 4` **sí** existe en T3 —8 cortes, todos con cadena—; lo que
+   T3 no tiene es un corte **sin cadena** con `λ = 4`, que es otra afirmación y se
+   mide en el punto 6. Las tres familias suman 355/6,775 cortes sin cadena (5.24 %),
+   todas dentro de la banda 4–7 %.
 5. **El artefacto metodológico se localiza.** Lo que el corte T3 llamó "T2 destruye
    el 96.6 % de los bits de relevo" no es una medida de fragilidad: es el efecto de
    una compuerta no homogénea sobre una figura que se dobla de forma equivariante.
    Bajo `|C| ≥ 1` o cualquiera de las 11 compuertas relativas, T2 no rompe **ni una**
    de las 6,775 filas. `UMBRAL_RELATIVO.md` convierte esa atribución en experimento
    controlado y mide el 96.6 % frente a las otras 15 compuertas.
+
+### 5.1 Dónde vive `λ = 4` (control, no una ley nueva)
+
+`control_lam4.py` tabula `λ = 4` contra `cadena` en los 6,775 cortes y contrasta con el
+test **exacto** hipergeométrico (`control_lam4.json`; `math.comb` y `Fraction`, sin
+`float` y sin `χ²`). El nulo de cada fila es la propia familia, no otra:
+
+| familia | `λ = 4` con cadena | `λ = 4` sin cadena | esperado sin cadena | `P(≤)` |
+|---|---:|---:|---:|---:|
+| T3 | 8/385 (2.08 %) | **0/23** | 0.45 | **0.626** |
+| wheels | 53/5,480 (0.97 %) | 44/300 (14.67 %) | 5.03 | 0.999999 |
+| PyPI | 15/555 (2.70 %) | 3/32 (9.38 %) | 0.98 | 0.987 |
+| **total** | 76/6,420 (1.18 %) | 47/355 (13.24 %) | 6.45 | — |
+
+Leída así, la "anomalía de T3" se deshace. Con la tasa propia de T3, en 23 cortes sin
+cadena se esperan `0.45` con `λ = 4`, y ver cero es el desenlace más probable
+(`P = 0.626`): no hay carencia que explicar. El `P ≈ 0.03` que se obtiene al suponer
+que T3 hereda el 14.67 % condicional de wheels usa el nulo equivocado —compara T3 con
+otra familia en vez de consigo misma— y no es un test de T3.
+
+Lo que sí queda en pie es lo inverso: **en Python `λ = 4` se concentra en los cortes
+sin cadena**, `44/300` frente a `53/5,480` (wheels: `P(X ≥ 44) = 9.9·10⁻³²` exacto) y
+`3/32` frente a `15/555` (PyPI: `P ≥ 3 = 0.069`, no concluyente por separado). El
+agregado de las tres familias da `P = 4.1·10⁻³¹`, casi todo wheels. No es efecto de
+tamaño: los `λ = 4` de wheels abarcan `|L|` de 7 a 2,283.
+
+Tres precisiones para no sobreleer el control:
+
+- Es **post-hoc**: el corte no registró este contraste antes de medir, así que no es
+  una predicción de P2 ni una ley nueva. Es una pregunta abierta con un dato fuerte.
+- La "hipótesis `import type`" no está disponible como *añadir* arcos: el extractor de
+  T3 (`extraer_ts.py`, `PATRON_IMPORT`) ya acepta `import type` y `export type`, así
+  que esos arcos **ya están** en `grafos_t3.json`. El experimento que queda es el
+  inverso —re-extraer sin arcos de tipo—, que cambia el grafo y con él todos los
+  números: corte aparte (`LEEME.md` §6).
+- El control que sí cerraría la pregunta es un **nulo de grados preservados** sobre
+  las SCC de cada paquete: si el azar reproduce el 13.24 %, `λ = 4` mide dispersión y
+  no arquitectura. No se corre aquí, por contrato (`CONTRATO_CLI.md` §5).
 
 ## 6. Reproducción
 
