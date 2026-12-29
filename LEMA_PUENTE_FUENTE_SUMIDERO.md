@@ -562,6 +562,87 @@ no a `cohere` (`62/100`). La reconciliación 13 vs 21 queda cerrada: P7 cuenta e
 cuenta nodos `2_ciclo` (21, 15 de ellos forzados por estrella), con solapamiento
 confirmado de 2 pares completos en `huggingface_hub`.
 
+#### M1.7 — cinco hipótesis pendientes y compuerta B
+
+`hipotesis_m1_7.py` (`hipotesis_m1_7.json`) ejecuta el prerregistro congelado en
+`PREREGISTRO_M1_7.md` (commit `21c10bf`) antes de medir. Valida primero: el camino
+rápido reproduce `cortes_de_paquete` y `desglose` en los grafos reales, la muestra
+M1.4 reproduce exactamente `nulo_grados.json` (estadísticas por familia/agregado,
+medias y swaps por paquete, reales y paquetes fijos, 0 fallos) y el corpus reproduce
+`umbral_relativo.json` (`6,775` cortes, `6,757` con bloque unitario interno). El
+nulo de grados es el de M1.4 (`R = 64`, semilla `20261228`, 57 paquetes); no se mezcla
+con el nulo de incidencia (`semilla 20261222`, 100 réplicas).
+
+| # | hipótesis | veredicto | dato clave |
+|---|---|---|---|
+| 1 | `H_SIGNATURE_M` | `VALIDADA` | 29/29 paquetes, 5 bloques exactos, 0 discrepancias |
+| 2 | `H_6_NOFORZADOS` | `NO_FORZADO` | `T = 6` real; nulo media 1.8125, máximo 5; `p_ge = 1/65` |
+| 3 | `H_DC2_FAMILIA` | `RECHAZA` | wheels_29 `rho = +0.209609`, `p_le = 3505/4097` |
+| 4 | `H_ABS2_NULO` | `FORZADA_POR_GRADOS` | muestra real 99.760937 %; mediana nula 99.9037 % |
+| 5 | `H_LAMBDA4_CON` | `DEPENDIENTE_DEL_AMBITO` | M1.4 `RECHAZA`; top-5 `SUPRESION_CONCENTRADA_EN_CON` |
+| B | compuerta de firma | `ASIMETRIA_NO_FORZADA_POR_GRADOS` | `D = -809` real, `p_le = 1/65` (abierta por 2 y 3) |
+
+**1. `H_SIGNATURE_M`.** Es una identidad de conteo, no una ley empírica: en los 29
+paquetes de wheels_29 se cumple `leaves = tr(M) + Σ_{i≠j} M_ij = chains + pure2 =
+967 = 946 + 21`, con `M_entries`, `max_diag`, `max_secante` y `pairs_pure2` idénticos
+a la pestaña de incidencia, `firmas.1_1 = 2·leaves` y `firmas.1_mayor/mayor_1`
+repartiendo `dc = 1`; controles nominales `stripe` 187/187/0 (`max_secante 17`) y
+`qdrant-client` 10/0/10 (`max_diag 10`).
+
+**2. `H_6_NOFORZADOS`.** Sobre `cohere`, `dagster`, `huggingface_hub` y `mlflow`, el
+estadístico primario por réplica `T = Σ pure2` da real `6` frente a media nula
+`29/16 = 1.8125`, mediana `2`, mínimo `0` y máximo `5`: las 64 réplicas quedan por
+debajo (`p_ge = 1/65`, `p_le = 1/1`), así que los seis `2_ciclo` no forzados exceden
+lo que permiten los grados. Por paquete (real / media nula / `p_ge`): `cohere`
+1 / 0.828125 / `44/65`; `dagster` 1 / 0.046875 / `4/65`; `huggingface_hub`
+3 / 0.8125 / `1/13`; `mlflow` 1 / 0.125 / `9/65`. La persistencia replica a réplica
+es heterogénea: `cohere.manually_maintained.tokenizers` aparece como `2_ciclo` en
+16/64 réplicas (`6/64` con el mismo hub), `huggingface_hub.hf_api`–`endpoint_helpers`
+en 7/64 (5/64 mismo hub), y las hojas `huggingface_hub.lfs` (hub `_commit_api`) y
+`huggingface_hub.utils._telemetry` (hub `utils`) en 4/64 cada una; `dagster` y
+`mlflow` en 0/64. El exceso es del agregado; ningún paquete individual
+alcanza `1/65`.
+
+**3. `H_DC2_FAMILIA`.** Spearman exacto entre `base_n = n_L` y `dc ≥ 2 / λ = 2`
+(R = 4,096 permutaciones, semilla por familia): T3 `n = 30`, `rho = -0.699104`,
+`p_le = 1/4097`; wheels_29 `n = 27`, `rho = +0.209609`, `p_le = 3505/4097`;
+pypi_90 `n = 51`, `rho = -0.615707`, `p_le = 1/4097`. El artefacto universal de
+talla/PyPI se **rechaza** porque wheels_29 no tiene asociación negativa (signo
+positivo, no significativa); T3 y PyPI sí son compatibles con la asociación negativa.
+
+**4. `H_ABS2_NULO`.** En la muestra M1.4 la promoción `1 → 2` bajo `Abs(2)` es
+`4,173/4,183 = 0.997609` (99.760937 %), frente a una distribución nula de media
+`0.999116`, mediana inferior `1038/1039 = 0.999037` (99.9037 %), mínimo `0.997596`,
+máximo `0.999758` y `p_ge = 64/65`. El nulo reproduce la promoción y la supera
+ligeramente: el veredicto es `FORZADA_POR_GRADOS`, no `SELECCION` (el margen material
+de 1 pp ni siquiera se roza). Por familia, la mediana nula es `1/1` en T3, `104/105`
+en pypi_90 y `3699/3700` en wheels_29.
+
+**5. `H_LAMBDA4_CON`.** En el ámbito primario M1.4 (`C = 47`, `S = 19`, `N = 4183`),
+`con` da `47/4183 = 1.1235 %` frente a media nula `1.7543 %` (`p_le = 1/65`) y `sin`
+`19/4183 = 0.4542 %` frente a `0.9922 %` (`p_le = 1/65`). El cociente de supresión
+`R_cs = sup_con / sup_sin = 0.714706 < 1`: el déficit relativo mayor está en `sin`, no
+en `con`, y el ámbito primario devuelve `RECHAZA`. El estadístico condicional
+`q4 = C/(C+S)` real `47/66` frente a mediana nula `67/105` (`p_le = 12/13`,
+`p_ge = 6/65`) se reporta sin cambiar el criterio. En el ámbito secundario top-5
+sellado M1.5, en cambio, `con` es `7/954` frente a `0.023417` (`p_le = 1/65`) y `sin`
+`2/159` frente a `0.013447` (`p_le = 4/13`): `R_cs = 281004/94129 = 2.985307 > 1`,
+`SUPRESION_CONCENTRADA_EN_CON`. Los ámbitos difieren: la supresión concentrada en
+`con cadena` **no es universal** (`DEPENDIENTE_DEL_AMBITO`).
+
+**Compuerta B.** Se abre porque `H_6_NOFORZADOS` da `NO_FORZADO` y `H_DC2_FAMILIA`
+da `RECHAZA`. Sobre el mismo nulo M1.4, las firmas reales del agregado son
+`(1,1)` 1,494, `(1,>1)` 701, `(>1,1)` 1,510, `(>1,>1)` 0; `D = #(1,>1) − #(>1,1) =
+-809`, frente a nulo con media `-695.046875`, mediana `-694`, rango `[-727, -662]`:
+las 64 réplicas quedan por encima (`p_le = 1/65`, `p_ge = 1/1`). El total asimétrico
+`A = 2,211` también supera el máximo nulo `2,070` (`media 2,025.109375`, `p_ge =
+1/65`). Veredicto: `ASIMETRIA_NO_FORZADA_POR_GRADOS`. Por familia el exceso se
+concentra en wheels_29 (`D = -860` real, nulo medio `-735.984375`, `p_le = 1/65`);
+T3 (`D = 22` frente a nulo medio `17.296875`) y pypi_90 (`D = 29` frente a
+`23.640625`) quedan dentro del rango nulo (`p_ge = 8/65` y `6/65`). La asimetría
+hacia `(>1,1)` no la produce el nulo de grados en el agregado, pero no es un efecto
+parejo de las tres familias.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -635,6 +716,7 @@ python3.14 -B nulo_grados.py                # nulo de grados, 64 réplicas (~4.5
 python3.14 -B control_cola_pesada.py        # nulo en la cola pesada top-5 de wheels
 python3.14 -B cruce_p1_hojas.py             # P1 contra las 344 hojas de Pestaña 7 (solo lectura)
 python3.14 -B residuo_lam2_dc.py            # anatomía de lambda=2 (dc, firma) y cruce con P7/incidencia (~46 s CPU)
+python3.14 -B hipotesis_m1_7.py             # prerregistro M1.7: cinco hipótesis y compuerta B (~8 min, 8 procesos)
 ```
 
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`

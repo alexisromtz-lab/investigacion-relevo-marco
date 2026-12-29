@@ -14,7 +14,7 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van seis
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van siete
   addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
@@ -38,6 +38,15 @@ que la línea ya midió. Concretamente:
   por estrella, 6 no forzados; 2 pares completos de `huggingface_hub` coinciden) y
   valida exactamente la correspondencia `tr(M) = pure2 = 21`,
   `Σ_{i≠j} M_ij = chains = 946`, `leaves = 967` con la pestaña de incidencia.
+  **M1.7** (`PREREGISTRO_M1_7.md`, `hipotesis_m1_7.py`) contrasta en orden fijo las
+  cinco hipótesis pendientes y la compuerta B: `H_SIGNATURE_M` `VALIDADA` (29/29
+  paquetes, identidad estructural); `H_6_NOFORZADOS` `NO_FORZADO` (`T = 6` real,
+  media nula 1.8125, `p_ge = 1/65`); `H_DC2_FAMILIA` `RECHAZA` el artefacto universal
+  de talla (`wheels_29` `rho = +0.209609`, `p_le = 3505/4097`); `H_ABS2_NULO`
+  `FORZADA_POR_GRADOS` (muestra real 99.760937 %, mediana nula 99.9037 %);
+  `H_LAMBDA4_CON` `DEPENDIENTE_DEL_AMBITO` (`RECHAZA` en M1.4, concentrado en `con`
+  en el top-5); y la compuerta B abierta da `ASIMETRIA_NO_FORZADA_POR_GRADOS`
+  (`D = -809` real frente a nulo medio -695.046875, `p_le = 1/65`).
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -89,6 +98,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `cruce_p1_hojas.json` | su salida: 507 arcos hoja confirmados (8.60 % del `λ = 2` del corpus), cruce estructural y residuo P1 por categoría (`LEMA` §5.1, M1.5) |
 | `residuo_lam2_dc.py` | descomposición de `λ = 2` por `dc` y firma `(in, out)` del nodo perdido; reconciliación P7 (13 enlaces `2_cycle`) vs wheels_29 (21 nodos `2_ciclo`) y correspondencia exacta con `M` de la pestaña de incidencia (solo lectura) |
 | `residuo_lam2_dc.json` | su salida: familias, control top-5, reconciliación P7 y subsección `M` con nulo de incidencia (`LEMA` §5.1, M1.6) |
+| `PREREGISTRO_M1_7.md` | prerregistro congelado antes de ejecutar M1.7: cinco hipótesis, umbrales, semillas y compuerta B (commit `21c10bf`) |
+| `hipotesis_m1_7.py` | contraste prerregistrado de las cinco hipótesis y compuerta B; validaciones exactas contra M1.4, M1.6 y `umbral_relativo.json`, sólo `int`/`Fraction` |
+| `hipotesis_m1_7.json` | su salida: veredictos en orden fijo, nulos reproducidos, persistencia de los 6 `2_ciclo`, firmas y `sha256_script` (`LEMA` §5.1, M1.7) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -135,15 +147,16 @@ python3.14 -B nulo_grados.py             # nulo de grados, 64 réplicas (~4.5–
 python3.14 -B control_cola_pesada.py      # nulo en el top-5 de wheels fuera de la muestra (M1.5)
 python3.14 -B cruce_p1_hojas.py           # P1 contra las 344 hojas de Pestaña 7, solo lectura (~23 s)
 python3.14 -B residuo_lam2_dc.py          # λ=2 por dc y firma; P7 vs wheels_29 y M de incidencia (~46 s CPU, M1.6)
+python3.14 -B hipotesis_m1_7.py           # cinco hipótesis y compuerta B, escribe hipotesis_m1_7.json (~8 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
-`anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`
-y `residuo_lam2_dc.py` son deterministas: dos corridas producen JSON idénticos byte a
-byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py` y `residuo_lam2_dc.py`
-leen Pestaña 7 y la pestaña de incidencia en solo lectura y no escriben fuera de este
-directorio.
+`anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
+`residuo_lam2_dc.py` e `hipotesis_m1_7.py` son deterministas: dos corridas producen
+JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
+`residuo_lam2_dc.py` e `hipotesis_m1_7.py` leen Pestaña 7 y/o la pestaña de
+incidencia en solo lectura y no escriben fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -181,10 +194,11 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
-- **No** contrasta las firmas asimétricas `(1,>1)` / `(>1,1)` ni los 6 `2_ciclo` no
-  forzados contra un nulo propio de firmas: M1.6 describe y valida identidades, y el
-  nulo de incidencia (semilla `20261222`, 100 réplicas) sólo cubre los 6 paquetes con
-  `pure2` de wheels_29; no se mezcla con el nulo de grados de M1.4 (`R = 64`). El
-  cruce P7 se limita a los grafos sellados y no convierte los 13 enlaces `2_cycle`
-  en 13 nodos: P7 cuenta enlaces (pares de arcos) y wheels_29 nodos hoja.
+- **No** mezcla el nulo de incidencia (semilla `20261222`, 100 réplicas) con el nulo
+  de grados M1.4 (`R = 64`, semilla `20261228`): M1.7 usa sólo este último para los
+  6 `2_ciclo` no forzados (4 paquetes de wheels_29), `H_ABS2_NULO`,
+  `H_LAMBDA4_CON` y la compuerta B; la señal de B se concentra en wheels_29, y T3 y
+  PyPI quedan dentro del rango nulo. El cruce P7 se limita a los grafos sellados y
+  no convierte los 13 enlaces `2_cycle` en 13 nodos: P7 cuenta enlaces (pares de
+  arcos) y wheels_29 nodos hoja.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
