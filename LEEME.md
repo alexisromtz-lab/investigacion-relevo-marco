@@ -145,6 +145,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_10.md` | prerregistro congelado antes de ejecutar M1.10: nulo emparejado por selección sobre los 14 paquetes excluidos de wheels_29, estadísticos y reglas de veredicto (`commit 6835ec5`) |
 | `hipotesis_m1_10.py` | contraste prerregistrado de selección de cola pesada y `λ = 4`; valida fuentes, reales, reproducción exacta de M1.5 por paquete y agregada, y selección emparejada; sólo `int`/`Fraction` |
 | `hipotesis_m1_10.json` | su salida: nulo de los 14 paquetes, series, frecuencias de selección, veredicto primario, seis secundarios, validaciones y `sha256_script` (`LEMA` §5.1, M1.10) |
+| `PREREGISTRO_M1_11.md` | prerregistro congelado antes de ejecutar M1.11: polaridad de lado por estrato (`lam2`, `long`, `sin`), estadísticos `p_x`/`D_sin`/`D_long`, reproducción del nulo M1.4 extendido y reglas de veredicto (`commit 597a99e`) |
+| `hipotesis_m1_11.py` | contraste prerregistrado de polaridad de lado y reversión por escala; extiende el camino rápido con `lado`, valida reales y reproduce exacto el nulo M1.4; sólo `int`/`Fraction` |
+| `hipotesis_m1_11.json` | su salida: validaciones 0 fallos, reales y nulo por ámbito y estrato, diagnóstico por paquete, primario `H_LADO_LAMBDA2_WHEELS`, nueve secundarios, veredictos y `sha256_script` (`LEMA` §5.1, M1.11) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -195,17 +198,18 @@ python3.14 -B hipotesis_m1_7.py           # cinco hipótesis y compuerta B, escr
 python3.14 -B hipotesis_m1_8.py           # residuo doble de M1.7, escribe hipotesis_m1_8.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_9.py           # proyección de segundo nivel de B, escribe hipotesis_m1_9.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_10.py          # selección de cola pesada y lambda=4, escribe hipotesis_m1_10.json (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_11.py          # polaridad de lado y nulo de grados extendido, escribe hipotesis_m1_11.json (~4–6 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
-`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`
-e `hipotesis_m1_10.py` son deterministas: dos corridas producen JSON idénticos byte a
-byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`,
-`hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py` e `hipotesis_m1_10.py`
-leen Pestaña 7 y/o la pestaña de incidencia en solo lectura y no escriben fuera de
-este directorio.
+`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
+`hipotesis_m1_10.py` e `hipotesis_m1_11.py` son deterministas: dos corridas producen
+JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
+`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
+`hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
+incidencia en solo lectura y no escriben fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -243,6 +247,9 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   paquetes excluidos y reseleccionando el top-5 con la misma regla en cada réplica
   (incluidos los 9 no control, 140 cortes reales), pero no hace aleatoria la
   selección ni amplía el nulo a los 57 paquetes de M1.4 o al corpus completo.
+  M1.11 reutiliza exactamente esa muestra M1.4 y sus 64 réplicas, extendiendo el
+  camino rápido con la polaridad `lado`; no amplía la muestra ni convierte la
+  asimetría observada en ley empírica (P1 y P2 siguen siendo las dos únicas).
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).

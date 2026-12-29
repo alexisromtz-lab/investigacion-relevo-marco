@@ -827,6 +827,69 @@ más ancho porque `T_r` intercambia miembros y la selección condicional sí exp
 la cola de P2. Nada de M1.10 se promueve a ley empírica: P1 y P2 siguen siendo las
 dos únicas leyes empíricas.
 
+#### M1.11 — polaridad de lado y reversión por escala
+
+El campo `lado` de `marco.desglose` (compuerta `Abs(2)`) es `forward_only` si el
+vértice cabeza `u` del puente crítico queda en el bloque dominante `M` de `L − e`,
+`return_only` si queda `v`, y `both` en cualquier otro caso (incluido exilio o
+empate). Ningún nulo anterior lo había medido. `hipotesis_m1_11.py`
+(`hipotesis_m1_11.json`) ejecuta el prerregistro congelado en
+`PREREGISTRO_M1_11.md` (commit `597a99e`) antes de correr el nulo: extiende el
+mismo nulo Maslov–Sneppen de M1.4 (`R = 64`, semilla `20261228`, `10·m` swaps
+aceptados, lotes fuertemente conexos) sobre la misma muestra de 57 paquetes
+(4,183 cortes reales: 240 T3, 3,732 wheels_29, 211 pypi_90) registrando `lado`
+con el mismo candidato externo `max_out` original y el desempate sellado
+`(-tamaño, nombre mínimo)`. Para cada estrato —`all`, `lam2` (`λ = 2` con cadena),
+`long` (`λ ≥ 3` con cadena), `sin` (sin cadena)— mide `S_x = F_x − R_x`,
+`N_x = F_x + R_x + B_x` y la polaridad `p_x = S_x / N_x`; los contrastes de
+reversión son `D_sin = p_sin − p_lam2` y `D_long = p_long − p_lam2`. Los p-valores
+son exactos con `R_eff = 64` y umbral `1/65`.
+
+Valida con 0 fallos: `sha256(nulo_grados.py)` contra `nulo_grados.json`;
+`autotest_rapido` (120 casos) y autotest extendido de lado (72 casos, 168 cortes,
+los tres lados vistos); los 57 paquetes reales contra `marco.cortes_de_paquete`
+en el multiconjunto `(lam, cadena, lado)` y en los totales sellados de M1.4
+(4,183 cortes); la reproducción exacta del nulo M1.4 por paquete y por ámbito
+(0 fallos); y la consistencia `N_lam2 + N_long + N_sin = N_all`, `F+R+B=N`,
+`sin_lam_lt4 = 0` en real y las 64 réplicas. Dos corridas consecutivas producen
+`hipotesis_m1_11.json` idéntico byte a byte (`cmp` RC 0).
+
+| ámbito / estrato | `F` | `R` | `B` | `N` | `S = F−R` | `p = S/N` |
+|---|---:|---:|---:|---:|---:|---:|
+| T3 `lam2` | 105 | 83 | 8 | 196 | 22 | `11/98 = 0.112244` |
+| wheels_29 `lam2` | 1,256 | 2,116 | 2 | 3,374 | −860 | `−430/1687 = −0.254890` |
+| wheels_29 `long` | 98 | 129 | 26 | 253 | −31 | `−31/253 = −0.122529` |
+| wheels_29 `sin` | 86 | 16 | 3 | 105 | 70 | `2/3 = 0.666666` |
+| pypi_90 `lam2` | 92 | 63 | 10 | 165 | 29 | `29/165 = 0.175757` |
+| agregado `lam2` | 1,453 | 2,262 | 20 | 3,735 | −809 | `−809/3735 = −0.216599` |
+| agregado `long` | 127 | 143 | 49 | 319 | −16 | `−16/319 = −0.050156` |
+| agregado `sin` | 101 | 23 | 5 | 129 | 78 | `26/43 = 0.604651` |
+
+| contraste | real | media nula | rango nulo | `p_le` / `p_ge` | veredicto |
+|---|---:|---:|---|---|---|
+| `p_lam2` wheels_29 (primario) | `−430/1687` | `−0.234715` | `[−0.244759, −0.223239]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| `D_sin` wheels_29 | `4664/5061` | `0.424797` | `[0.196210, 0.603264]` | `1/1` / `1/65` | `CONTRASTE_MAYOR_QUE_GRADOS` |
+| `D_long` wheels_29 | `56493/426811` | `0.011148` | `[−0.059553, 0.096210]` | `1/1` / `1/65` | `CONTRASTE_MAYOR_QUE_GRADOS` |
+| `p_sin` wheels_29 | `2/3` | `0.190081` | `[−0.042857, 0.367816]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+| `p_long` wheels_29 | `−31/253` | `−0.223567` | `[−0.286637, −0.142857]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+| `p_lam2` T3 | `11/98` | `0.095413` | `[0.044444, 0.136094]` | `49/65` / `17/65` | `COMPATIBLE_CON_GRADOS` |
+| `p_lam2` pypi_90 | `29/165` | `0.142570` | `[0.081761, 0.229813]` | `61/65` / `1/13` | `COMPATIBLE_CON_GRADOS` |
+| `p_lam2` agregado | `−809/3735` | `−0.200306` | `[−0.209410, −0.189650]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| `D_sin` agregado | `131897/160605` | `0.439383` | `[0.275692, 0.566053]` | `1/1` / `1/65` | `CONTRASTE_MAYOR_QUE_GRADOS` |
+| `D_long` agregado | `198311/1191465` | `0.050685` | `[−0.027403, 0.122096]` | `1/1` / `1/65` | `CONTRASTE_MAYOR_QUE_GRADOS` |
+
+**Lectura.** En wheels_29 los cortes `λ = 2` se inclinan a `return_only` más de lo
+que produce el nulo de grados (`p_lam2 = −430/1687`, `p_le = 1/65`), mientras los
+cortes sin cadena se inclinan a `forward_only` (`p_sin = 2/3`, `p_ge = 1/65`) y
+`λ ≥ 3` con cadena queda también más a `forward` que el nulo (`p_long = −31/253`,
+`p_ge = 1/65`). Las dos reversiones preinscritas `D_sin` y `D_long` superan al
+nulo (`p_ge = 1/65` en ambas). T3 y pypi_90, en cambio, tienen `p_lam2` dentro del
+rango nulo; el agregado hereda la señal de wheels_29. La asimetría de lado no es
+sólo una consecuencia de la secuencia de grados en wheels_29, pero no se extiende
+a las otras dos familias en su contraste primario. M1.11 no se promueve a ley
+empírica: P1 y P2 siguen siendo las dos únicas leyes empíricas; P3 y P5 son
+identidades, y el resultado de lado es una propiedad contrastada de la muestra.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -904,9 +967,11 @@ python3.14 -B hipotesis_m1_7.py             # prerregistro M1.7: cinco hipótesi
 python3.14 -B hipotesis_m1_8.py             # prerregistro M1.8: residuo doble de M1.7 (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_9.py             # prerregistro M1.9: segundo nivel de B y mezcla (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_10.py            # prerregistro M1.10: selección de cola pesada y lambda=4 (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_11.py            # prerregistro M1.11: polaridad de lado y nulo de grados extendido (~4–6 min, 8 procesos)
 ```
 
-`hipotesis_m1_8.py`, `hipotesis_m1_9.py` e `hipotesis_m1_10.py` son deterministas
+`hipotesis_m1_8.py`, `hipotesis_m1_9.py`, `hipotesis_m1_10.py` e
+`hipotesis_m1_11.py` son deterministas
 (dos corridas, `cmp` RC 0) y no escriben fuera de este directorio.
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.
