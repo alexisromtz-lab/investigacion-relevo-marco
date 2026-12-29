@@ -643,6 +643,66 @@ T3 (`D = 22` frente a nulo medio `17.296875`) y pypi_90 (`D = 29` frente a
 hacia `(>1,1)` no la produce el nulo de grados en el agregado, pero no es un efecto
 parejo de las tres familias.
 
+#### M1.8 — residuo doble de M1.7
+
+`hipotesis_m1_8.py` (`hipotesis_m1_8.json`) ejecuta el prerregistro congelado en
+`PREREGISTRO_M1_8.md` (commit `a5df7a7`) antes de medir. Antes de contrastar valida:
+el instrumento (`autotest_rapido`, 120 casos, 0 fallos), la muestra M1.4 real contra
+`nulo_grados.json`, `residuo_lam2_dc.json` e `hipotesis_m1_7.json` (`4,183` cortes,
+`3,735` `λ = 2`, `4,173` con bloque unitario, `22` `pure2` totales y `10` residuales,
+0 fallos), el nulo de grados M1.4 reproducido exactamente (`R = 64`, semilla
+`20261228`, 57 paquetes, estadísticas por familia/agregado, medias y swaps por
+paquete, fijos, 0 fallos) y el acuerdo exacto con los resúmenes por paquete de H6 de
+M1.7 (`cohere`, `dagster`, `mlflow`, `nulo_media` `0.828125`, `0.046875`, `0.125` y
+`p_ge` `44/65`, `4/65`, `9/65`). El ámbito primario son los 39 paquetes libres (57
+menos los 18 fijos).
+
+| # | hipótesis | veredicto | dato clave |
+|---|---|---|---|
+| 1 | `H_PURE2_M14` | `COMPATIBLE_CON_GRADOS` | `T = 9` real; nulo media `557/64 = 8.703125`; rango `[3, 15]`; `p_ge = 31/65` |
+| 2 | `H_RESIDUO_LAM2_M14` | `COMPATIBLE_CON_GRADOS` | `T = 10` real; nulo media `117/32 = 3.65625`; rango `[1, 10]`; `p_ge = 2/65` |
+| 3 | `H_RESIDUO_PURE2` | `COMPATIBLE_CON_GRADOS` | `J = 28` real; nulo media `337/16 = 21.0625`; rango `[12, 34]`; `p_ge = 9/65` |
+| 3 | solape de paquetes | `SOLAPE_NO_EXCESIVO` | `|A| = 9`, `|B| = 5`, `O = 2`; `P(≥) = 2962/9139` |
+
+**1. `H_PURE2_M14`.** Extiende H6 de M1.7 a los 39 paquetes libres de M1.4: el total
+de nodos `pure2` real es `9` frente a una media nula de `8.703125` (mínimo `3`,
+máximo `15`, mediana inferior `8`, `p_ge = 31/65`, `p_le = 42/65`). No alcanza el
+umbral `1/65`: el exceso agregado de `pure2` que H6 localizó en cuatro paquetes de
+wheels_29 no se sostiene al ampliar el contraste a los 39 libres de M1.4, porque el
+agregado de 57 paquetes (`22` real frente a media `21.703125`, rango `[16, 28]`,
+`p_ge = 31/65`) está dominado por los fijos (`qdrant-client` 10, `vue-query` 2,
+`jsonschema` 1). Por
+familia (real / media nula / `p_ge`): T3 `2 / 1.359375 / 27/65`; pypi_90
+`4 / 3.578125 / 33/65`; wheels_29 `3 / 3.765625 / 46/65`.
+
+**2. `H_RESIDUO_LAM2_M14`.** Los 10 cortes `λ = 2` sin bloque unitario (los `dc ≥ 2`,
+`M ≥ 2` de M1.6: `vue:packages/reactivity` 2, `mlflow` 3, `openai` 1, `invoke` 1,
+`rich-click` 3) tienen real `10` frente a media nula `3.65625` (mínimo `1`, máximo
+`10`, mediana inferior `3`, `p_ge = 2/65`, `p_le = 1/1`). El extremo nulo se roza
+(máximo nulo igual a 10; `P(≥) = 2/65` no llega a `1/65`), así que el veredicto es
+`COMPATIBLE_CON_GRADOS`, no `EXCESO_NO_FORZADO_POR_GRADOS`. Por familia (real / media
+nula / `p_ge`): T3 `2 / 0.578125 / 8/65`; pypi_90 `4 / 2.15625 / 9/65`; wheels_29
+`4 / 0.921875 / 2/65`. Por paquete, los cinco casos con residuo positivo tienen
+`p_ge` entre `1/65` y `7/65`, pero la masa nula por paquete es pequeña (media
+`≤ 0.109375`), de modo que un solo paquete no sobrevive a la corrección implícita
+del umbral.
+
+**3. `H_RESIDUO_PURE2`.** El estadístico conjunto `J = 2·T_pure2 + T_resid` sobre los
+39 libres da `28` real frente a media nula `21.0625` (mínimo `12`, máximo `34`,
+mediana inferior `20`, `p_ge = 9/65`, `p_le = 59/65`), `COMPATIBLE_CON_GRADOS`. El
+total de 57 paquetes da `J = 54` frente a `47.0625` (`[38, 60]`, `p_ge = 9/65`). Por
+familia (real / media nula / `p_ge`): T3 `6 / 3.296875 / 12/65`; pypi_90
+`12 / 9.3125 / 12/65`; wheels_29 `10 / 8.453125 / 2/5`. El solape de los conjuntos de
+paquetes con `pure2 > 0` (`A`) y con residuo `λ = 2` sin bloque unitario (`B`) es
+`O = 2` (`vue:packages/reactivity` y `mlflow`) sobre `|A| = 9`, `|B| = 5` y `N = 39`;
+la hipergeométrica exacta da `P(O ≥ 2) = 2962/9139 = 0.324105 > 1/20`, así que
+`SOLAPE_NO_EXCESIVO`. Sobre 57 paquetes, `|A| = 12`, `|B| = 5`, `O = 2`,
+`P = 1699/6042 = 0.281198`: los dos residuos no se concentran en los mismos paquetes.
+En conjunto, M1.8 cierra el residuo doble de M1.7 como **compatible con el nulo de
+grados**: ni el exceso de `pure2` en los libres ni el de `λ = 2` sin bloque unitario,
+ni su agregado `J`, superan el umbral preregistrado `1/65`, y su solape de paquetes
+es compatible con independencia.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -717,6 +777,7 @@ python3.14 -B control_cola_pesada.py        # nulo en la cola pesada top-5 de wh
 python3.14 -B cruce_p1_hojas.py             # P1 contra las 344 hojas de Pestaña 7 (solo lectura)
 python3.14 -B residuo_lam2_dc.py            # anatomía de lambda=2 (dc, firma) y cruce con P7/incidencia (~46 s CPU)
 python3.14 -B hipotesis_m1_7.py             # prerregistro M1.7: cinco hipótesis y compuerta B (~8 min, 8 procesos)
+python3.14 -B hipotesis_m1_8.py             # prerregistro M1.8: residuo doble de M1.7 (~4–8 min, 8 procesos)
 ```
 
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`

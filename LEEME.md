@@ -14,7 +14,7 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van siete
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van ocho
   addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
@@ -46,7 +46,16 @@ que la línea ya midió. Concretamente:
   `FORZADA_POR_GRADOS` (muestra real 99.760937 %, mediana nula 99.9037 %);
   `H_LAMBDA4_CON` `DEPENDIENTE_DEL_AMBITO` (`RECHAZA` en M1.4, concentrado en `con`
   en el top-5); y la compuerta B abierta da `ASIMETRIA_NO_FORZADA_POR_GRADOS`
-  (`D = -809` real frente a nulo medio -695.046875, `p_le = 1/65`).
+  (`D = -809` real frente a nulo medio -695.046875, `p_le = 1/65`). **M1.8**
+  (`PREREGISTRO_M1_8.md`, `hipotesis_m1_8.py`) contrasta el residuo doble de M1.7
+  sobre los 39 paquetes libres de M1.4 con el mismo nulo de grados validado
+  exactamente contra `nulo_grados.json` y H6: `H_PURE2_M14` `COMPATIBLE_CON_GRADOS`
+  (`T = 9` real, media nula 8.703125, `p_ge = 31/65`), `H_RESIDUO_LAM2_M14`
+  `COMPATIBLE_CON_GRADOS` (`T = 10` real, media nula 3.65625, `p_ge = 2/65`),
+  `H_RESIDUO_PURE2` `COMPATIBLE_CON_GRADOS` (`J = 28` real, media nula 21.0625,
+  `p_ge = 9/65`) y solape de paquetes `SOLAPE_NO_EXCESIVO` (`O = 2`,
+  `P = 2962/9139`): ni el exceso de `pure2` ni el residuo `λ = 2` sin bloque
+  unitario superan el umbral `1/65`, y no se concentran en los mismos paquetes.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -101,6 +110,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_7.md` | prerregistro congelado antes de ejecutar M1.7: cinco hipótesis, umbrales, semillas y compuerta B (commit `21c10bf`) |
 | `hipotesis_m1_7.py` | contraste prerregistrado de las cinco hipótesis y compuerta B; validaciones exactas contra M1.4, M1.6 y `umbral_relativo.json`, sólo `int`/`Fraction` |
 | `hipotesis_m1_7.json` | su salida: veredictos en orden fijo, nulos reproducidos, persistencia de los 6 `2_ciclo`, firmas y `sha256_script` (`LEMA` §5.1, M1.7) |
+| `PREREGISTRO_M1_8.md` | prerregistro congelado antes de ejecutar M1.8: residuo doble de M1.7, umbrales, ámbito de 39 libres y solape (`commit a5df7a7`) |
+| `hipotesis_m1_8.py` | contraste prerregistrado del residuo doble: `H_PURE2_M14`, `H_RESIDUO_LAM2_M14`, `H_RESIDUO_PURE2` y solape; valida M1.4, el nulo y H6; sólo `int`/`Fraction` |
+| `hipotesis_m1_8.json` | su salida: veredictos, nulos validados, totales de 57 paquetes, solape hipergeométrico exacto y `sha256_script` (`LEMA` §5.1, M1.8) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -148,15 +160,17 @@ python3.14 -B control_cola_pesada.py      # nulo en el top-5 de wheels fuera de 
 python3.14 -B cruce_p1_hojas.py           # P1 contra las 344 hojas de Pestaña 7, solo lectura (~23 s)
 python3.14 -B residuo_lam2_dc.py          # λ=2 por dc y firma; P7 vs wheels_29 y M de incidencia (~46 s CPU, M1.6)
 python3.14 -B hipotesis_m1_7.py           # cinco hipótesis y compuerta B, escribe hipotesis_m1_7.json (~8 min, 8 procesos)
+python3.14 -B hipotesis_m1_8.py           # residuo doble de M1.7, escribe hipotesis_m1_8.json (~4–8 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
-`residuo_lam2_dc.py` e `hipotesis_m1_7.py` son deterministas: dos corridas producen
-JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
-`residuo_lam2_dc.py` e `hipotesis_m1_7.py` leen Pestaña 7 y/o la pestaña de
-incidencia en solo lectura y no escriben fuera de este directorio.
+`residuo_lam2_dc.py`, `hipotesis_m1_7.py` e `hipotesis_m1_8.py` son deterministas:
+dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido
+incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`, `hipotesis_m1_7.py` e
+`hipotesis_m1_8.py` leen Pestaña 7 y/o la pestaña de incidencia en solo lectura y
+no escriben fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -197,8 +211,12 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
 - **No** mezcla el nulo de incidencia (semilla `20261222`, 100 réplicas) con el nulo
   de grados M1.4 (`R = 64`, semilla `20261228`): M1.7 usa sólo este último para los
   6 `2_ciclo` no forzados (4 paquetes de wheels_29), `H_ABS2_NULO`,
-  `H_LAMBDA4_CON` y la compuerta B; la señal de B se concentra en wheels_29, y T3 y
-  PyPI quedan dentro del rango nulo. El cruce P7 se limita a los grafos sellados y
+  `H_LAMBDA4_CON` y la compuerta B; M1.8 lo reutiliza validándolo exactamente contra
+  `nulo_grados.json` y H6 para `H_PURE2_M14`, `H_RESIDUO_LAM2_M14` y
+  `H_RESIDUO_PURE2`; la señal de B se concentra en wheels_29, y T3 y
+  PyPI quedan dentro del rango nulo. M1.8 no amplía la muestra ni las réplicas: los
+  39 libres de M1.4 no superan el umbral `1/65` en ninguno de los tres contrastes y
+  su solape de paquetes es compatible con independencia. El cruce P7 se limita a los grafos sellados y
   no convierte los 13 enlaces `2_cycle` en 13 nodos: P7 cuenta enlaces (pares de
   arcos) y wheels_29 nodos hoja.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
