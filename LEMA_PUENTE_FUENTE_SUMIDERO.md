@@ -772,6 +772,61 @@ a `538,158.453125` (`p_ge = 1/65`). Por familia (real / media nula / `p_ge`): T3
 nulo de grados, y de nuevo wheels_29 domina `Q`. Ningún contraste de M1.9 se
 promueve a ley empírica: P1 y P2 siguen siendo las dos únicas leyes empíricas.
 
+#### M1.10 — selección de cola pesada y `λ = 4`
+
+M1.5 fijó el top-5 (`twilio`, `stripe`, `prefect`, `wandb`, `pinecone`) ordenando
+por `(-sin_cadena, -cortes, paquete)` los 14 paquetes de wheels_29 excluidos de la
+muestra M1.4, y corrió el nulo sólo sobre ese conjunto fijo. El top-5 no es una
+muestra aleatoria: se eligió condicionalmente por la cola real de `sin_cadena`. Los
+9 paquetes excluidos no control (`huggingface_hub`, `tokenizers`, `sentry-sdk`,
+`httpx`, `uvicorn`, `jupyter_server`, `tornado`, `mercadopago`, `safetensors`; 140
+cortes reales, 6 sin cadena, 2 `λ = 4` sin cadena, 5 `λ = 4` con cadena, 119 `λ = 2`)
+carecían de nulo. `hipotesis_m1_10.py` (`hipotesis_m1_10.json`) ejecuta el
+prerregistro congelado en `PREREGISTRO_M1_10.md` (commit `6835ec5`) antes de medir:
+corre el mismo nulo Maslov–Sneppen (`R = 64`, semilla `20261228`, `10·m` swaps
+aceptados, lotes fuertemente conexos) sobre los 14 paquetes excluidos. En cada
+réplica `r` reordena los 14 por `(-sin_cadena, -cortes, paquete)` y selecciona el
+top-5 `T_r`, agregando sus métricas; el observado `T_obs` es el top-5 real con la
+misma regla.
+
+Antes de contrastar valida, con 0 fallos: `sha256` de `control_cola_pesada.py` y
+`nulo_grados.py` frente a sus JSON; `autotest_rapido` (120 casos); los 14 nombres y
+los reales de `anatomia_lam4.json`/`seleccion_detalle` (2,048 cortes, 195 sin cadena,
+26 `λ = 4` sin cadena, 19 `λ = 4` con cadena, 1,700 `λ = 2`); la reproducción exacta
+del nulo sellado de M1.5 para los 5 paquetes fijos (estadísticas, métricas, swaps,
+campos `real_muestra`) y del agregado `control_top5` incluida su `sintesis` y
+`sin_lam_menor_4 = 0`; y la consistencia de cada `T_r` (5 paquetes, suma exacta).
+Sólo 44/64 réplicas coinciden en conjunto con `T_obs` (3 con el mismo orden);
+frecuencias de selección: `twilio` 64, `prefect` 64, `stripe` 63, `wandb` 61,
+`pinecone` 48, `huggingface_hub` 19, `jupyter_server` 1 y el resto 0.
+
+| contraste (top-5) | real | nulo fijo M1.5 (media) | nulo emparejado por selección (media, rango) | `p_le` / `p_ge` sel. | veredicto |
+|---|---:|---:|---|---|---|
+| `tasa_lam4_con_cadena` | `7/954 = 0.007337` | `0.023417` | `0.023561`, `[0.016341, 0.038797]` | `1/65` / `1/1` | `DEFICIT_LAMBDA4_CON_NO_EXPLICADO_POR_SELECCION` |
+| `q4 = con/(con+sin)` | `7/19 = 0.368421` | `0.634929` | `0.631717`, `[0.492537, 0.741935]` | `1/65` / `1/1` | `CONCENTRACION_EN_CON_NO_EXPLICADA_POR_SELECCION` |
+| `tasa_lam4_sin_cadena` | `2/159 = 0.012578` | `0.013447` | `0.013734`, `[0.008479, 0.024248]` | `21/65` / `9/13` | `COMPATIBLE_CON_SELECCION` |
+| `enriquecimiento_lam4_sin` | `8/63 = 0.126984` | `0.191777` | `0.192959`, `[0.119402, 0.264705]` | `3/65` / `63/65` | `COMPATIBLE_CON_SELECCION` |
+| `tasa_sin_cadena` (P2) | `21/212 = 0.099056` | `0.070250` | `0.071386`, `[0.057955, 0.137730]` | `64/65` / `2/65` | `COMPATIBLE_CON_SELECCION` |
+| `tasa_lam2` (P1) | `527/636 = 0.828616` | `0.783695` | `0.782097`, `[0.680892, 0.800950]` | `1/1` / `1/65` | `EXCESO_NO_EXPLICADO_POR_SELECCION` |
+
+**Lectura.** El déficit de `λ = 4 con cadena` del top-5 **no se explica por la
+selección**: las 64 réplicas reseleccionadas quedan por encima del real
+(`p_le = 1/65`), y `q4` conserva la concentración en `con` (`p_le = 1/65`). El
+cociente de supresión `R_cs_sel = 2.940847` (media nula seleccionada sobre real,
+con/sin) supera 1 y el primario tiene `p_le = 1/65`, luego
+`SUPRESION_CONCENTRADA_EN_CON_SOSTENIDA`; el conjunto fijo regenerado da
+`2.985358` y el sellado de M1.7 `281004/94129 = 2.985307`. Lo que sí cambia es P2:
+la tasa de cortes sin cadena deja de ser extrema bajo selección (`p_ge` pasa de
+`1/65` fijo a `2/65` emparejado; media `0.071386`), y ni `λ = 4 sin cadena` ni su
+enriquecimiento se separan del nulo seleccionado. P1 (`λ = 2`) mantiene su exceso
+(`p_ge = 1/65`). Las medias nulas seleccionadas cambian poco respecto del conjunto
+fijo (cortes `1880.609375` vs `1893.796875`; sin cadena `133.343750` vs
+`133.046875`; `λ = 4 con` `44.109375` vs `44.343750`; `λ = 4 sin` `25.687500` vs
+`25.468750`; `λ = 2` `1472.187500` vs `1484.171875`), pero el rango seleccionado es
+más ancho porque `T_r` intercambia miembros y la selección condicional sí explica
+la cola de P2. Nada de M1.10 se promueve a ley empírica: P1 y P2 siguen siendo las
+dos únicas leyes empíricas.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -848,8 +903,10 @@ python3.14 -B residuo_lam2_dc.py            # anatomía de lambda=2 (dc, firma) 
 python3.14 -B hipotesis_m1_7.py             # prerregistro M1.7: cinco hipótesis y compuerta B (~8 min, 8 procesos)
 python3.14 -B hipotesis_m1_8.py             # prerregistro M1.8: residuo doble de M1.7 (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_9.py             # prerregistro M1.9: segundo nivel de B y mezcla (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_10.py            # prerregistro M1.10: selección de cola pesada y lambda=4 (~4–8 min, 8 procesos)
 ```
 
-`hipotesis_m1_8.py` e `hipotesis_m1_9.py` son deterministas (dos corridas, `cmp` RC 0)
-y no escriben fuera de este directorio. `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
+`hipotesis_m1_8.py`, `hipotesis_m1_9.py` e `hipotesis_m1_10.py` son deterministas
+(dos corridas, `cmp` RC 0) y no escriben fuera de este directorio.
+`certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.

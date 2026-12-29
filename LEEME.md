@@ -14,7 +14,7 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van ocho
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van diez
   addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
@@ -67,6 +67,21 @@ que la línea ya midió. Concretamente:
   `D_{e≥2}` compatible `p_le = 4/65`) y `H_B_MEZCLA`
   `MEZCLA_CONCENTRADA_NO_FORZADA_POR_GRADOS` (`Q = 736,823` real, media nula
   `538,161.453125`, `p_ge = 1/65`); la señal se concentra en wheels_29.
+  **M1.10** (`PREREGISTRO_M1_10.md`, `hipotesis_m1_10.py`) cierra la laguna de
+  selección de M1.5/M1.7 con un nulo de grados emparejado por selección: corre el
+  mismo nulo sobre los 14 paquetes de wheels_29 excluidos de M1.4, reproduce
+  exactamente los resúmenes sellados de M1.5 sobre el top-5 fijo y, en cada
+  réplica, reordena los 14 por `(-sin_cadena, -cortes, paquete)` para seleccionar
+  un top-5 `T_r` (sólo 44/64 réplicas coinciden en conjunto con `T_obs`, 3 en
+  orden). El déficit de `λ = 4 con cadena` persiste
+  (`DEFICIT_LAMBDA4_CON_NO_EXPLICADO_POR_SELECCION`: real `7/954 = 0.007337`,
+  media nula seleccionada `0.023561`, rango `[0.016341, 0.038797]`, `p_le = 1/65`);
+  `q4` sigue concentrado en `con` (`p_le = 1/65`), `R_cs_sel = 2.940847`
+  (`SUPRESION_CONCENTRADA_EN_CON_SOSTENIDA`). En cambio la tasa sin cadena de P2
+  deja de ser extrema bajo selección (media `0.071386`, `p_ge = 2/65`,
+  `COMPATIBLE_CON_SELECCION`), `λ = 4 sin cadena` y su enriquecimiento son
+  compatibles, y P1 (`λ = 2`) mantiene el exceso (`p_ge = 1/65`). La selección
+  condicional explica la cola de P2, no el déficit de `λ = 4 con cadena`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -127,6 +142,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_9.md` | prerregistro congelado antes de ejecutar M1.9: grados exactos `(i,o)`, niveles `L_e`/`D_e`, exceso `E`, asimetría ponderada `W`, mezcla `Q` y umbrales (`commit 55640d1`) |
 | `hipotesis_m1_9.py` | contraste prerregistrado de la proyección de segundo nivel de B; valida M1.4/M1.6, el nulo, H6 y la compuerta B nula; sólo `int`/`Fraction` |
 | `hipotesis_m1_9.json` | su salida: tres veredictos, tablas exactas `c_{1,k}`/`c_{k,1}`/`L_e`/`D_e`, `D_p` por paquete, validaciones y `sha256_script` (`LEMA` §5.1, M1.9) |
+| `PREREGISTRO_M1_10.md` | prerregistro congelado antes de ejecutar M1.10: nulo emparejado por selección sobre los 14 paquetes excluidos de wheels_29, estadísticos y reglas de veredicto (`commit 6835ec5`) |
+| `hipotesis_m1_10.py` | contraste prerregistrado de selección de cola pesada y `λ = 4`; valida fuentes, reales, reproducción exacta de M1.5 por paquete y agregada, y selección emparejada; sólo `int`/`Fraction` |
+| `hipotesis_m1_10.json` | su salida: nulo de los 14 paquetes, series, frecuencias de selección, veredicto primario, seis secundarios, validaciones y `sha256_script` (`LEMA` §5.1, M1.10) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -176,16 +194,18 @@ python3.14 -B residuo_lam2_dc.py          # λ=2 por dc y firma; P7 vs wheels_29
 python3.14 -B hipotesis_m1_7.py           # cinco hipótesis y compuerta B, escribe hipotesis_m1_7.json (~8 min, 8 procesos)
 python3.14 -B hipotesis_m1_8.py           # residuo doble de M1.7, escribe hipotesis_m1_8.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_9.py           # proyección de segundo nivel de B, escribe hipotesis_m1_9.json (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_10.py          # selección de cola pesada y lambda=4, escribe hipotesis_m1_10.json (~4–8 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
-`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py` e `hipotesis_m1_9.py`
-son deterministas: dos corridas producen JSON idénticos byte a byte (`sha256_script`
-embebido incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`, `hipotesis_m1_7.py`,
-`hipotesis_m1_8.py` e `hipotesis_m1_9.py` leen Pestaña 7 y/o la pestaña de incidencia
-en solo lectura y no escriben fuera de este directorio.
+`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`
+e `hipotesis_m1_10.py` son deterministas: dos corridas producen JSON idénticos byte a
+byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`,
+`hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py` e `hipotesis_m1_10.py`
+leen Pestaña 7 y/o la pestaña de incidencia en solo lectura y no escriben fuera de
+este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -219,7 +239,10 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
 - **No** convierte el control de cola pesada M1.5 en una muestra aleatoria: el top-5
   de wheels (`twilio`, `stripe`, `prefect`, `wandb`, `pinecone`) se fija a priori por
   ser la cola que concentra cortes sin cadena y el control es condicional a ese
-  conjunto; deja fuera 140 cortes de los otros 9 paquetes excluidos de la muestra.
+  conjunto. M1.10 cierra la laguna de selección corriendo el nulo sobre los 14
+  paquetes excluidos y reseleccionando el top-5 con la misma regla en cada réplica
+  (incluidos los 9 no control, 140 cortes reales), pero no hace aleatoria la
+  selección ni amplía el nulo a los 57 paquetes de M1.4 o al corpus completo.
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
