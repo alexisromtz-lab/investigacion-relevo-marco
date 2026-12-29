@@ -230,11 +230,13 @@ sin cadena), y responde a otra pregunta —¿se parece T3 a Python?—, no a la 
 cosas distintas, y **ninguna decide**: lo que decide es que la celda `λ = 4` está en el
 borde inferior del soporte, y eso es teorema (§5.2).
 
-Lo que sí queda en pie es lo inverso: **en Python `λ = 4` se concentra en los cortes
-sin cadena**, `44/300` frente a `53/5,480` (wheels: `P(X ≥ 44) = 9.9·10⁻³²` exacto) y
-`3/32` frente a `15/555` (PyPI: `P ≥ 3 = 0.069`, no concluyente por separado). El
-agregado de las tres familias da `P = 4.1·10⁻³¹`, casi todo wheels. No es efecto de
-tamaño: los `λ = 4` de wheels abarcan `|L|` de 7 a 2,283.
+Lo que el control deja medido es lo inverso: **en Python `λ = 4` se concentra en los
+cortes sin cadena**, `44/300` frente a `53/5,480` (wheels: `P(X ≥ 44) = 9.9·10⁻³²`
+exacto) y `3/32` frente a `15/555` (PyPI: `P ≥ 3 = 0.069`, no concluyente por
+separado). El agregado de las tres familias da `P = 4.1·10⁻³¹`, casi todo wheels. No
+es efecto de tamaño: los `λ = 4` de wheels abarcan `|L|` de 7 a 2,283. El nulo de
+grados de M1.4 muestra abajo que esa concentración también la produce —y en mayor
+grado— la secuencia de grados.
 
 Tres precisiones para no sobreleer el control:
 
@@ -245,9 +247,110 @@ Tres precisiones para no sobreleer el control:
   que esos arcos **ya están** en `grafos_t3.json`. El experimento que queda es el
   inverso —re-extraer sin arcos de tipo—, que cambia el grafo y con él todos los
   números: corte aparte (`LEEME.md` §6).
-- El control que sí cerraría la pregunta es un **nulo de grados preservados** sobre
-  las SCC de cada paquete: si el azar reproduce el 13.24 %, `λ = 4` mide dispersión y
-  no arquitectura. No se corre aquí, por contrato (`CONTRATO_CLI.md` §5).
+- El control que decide la pregunta es un **nulo de grados preservados** sobre las SCC
+  de cada paquete: si el azar reproduce el 13.24 %, `λ = 4` mide dispersión y no
+  arquitectura. No se corrió en M1.2; se corrió en el addenda **M1.4** y se reporta
+  abajo.
+
+#### M1.4 — nulo de grados preservados: veredicto
+
+`nulo_grados.py` (`nulo_grados.json`) responde la pregunta con un nulo de
+**Maslov–Sneppen** sobre las SCC `L` de cada paquete sin tocar los sellados:
+
+- **Muestra fijada antes del nulo.** Universo de paquetes activos (`n ≥ 2`, `m ≥ 2`
+  en `L`), ordenados por `(m, paquete, n)`; tres estratos por terciles y la mitad
+  redondeada hacia arriba elegida por Fisher–Yates parcial con `RNG(20261228)`
+  (splitmix64 entero): T3 30 → 15, wheels_29 27 → 15, PyPI 90 → 53 → 27. Total 57
+  paquetes, 4,183 cortes reales.
+- **Grafo nulo.** Cada réplica parte del grafo real de `L` y aplica `10·m` swaps
+  aceptados `(a,b),(c,d) → (a,d),(c,b)` que preservan grado de entrada y salida de
+  cada vértice, sin auto-lazos ni arcos repetidos; cada lote se acepta sólo si el
+  dígrafo sigue siendo fuertemente conexo (si no, se revierte). `R = 64` réplicas por
+  paquete; la semilla de cada `(familia, paquete, réplica)` es SHA-256 de
+  `20261228|familia|paquete|replica` y el PRNG es entero (`splitmix64`). Se aceptaron
+  17,342,720 swaps (39 paquetes alcanzaron su objetivo); 18 paquetes quedaron fijos
+  porque su secuencia de grados no admite ningún swap simple (p. ej. `qdrant-client`,
+  `nbconvert`, `mistune`), y se documentan en `paquetes_fijos`.
+- **Instrumento.** Camino rápido `dominadores Lengauer–Tarjan + Tarjan por corte`,
+  validado contra fuerza bruta en 120 dígrafos pequeños (0 fallos) y contra
+  `cortes_de_paquete` en los 57 paquetes de la muestra: 4,183/4,183 cortes, multiconjunto
+  `(λ, cadena)` idéntico, 0 fallos. En las 64×57 réplicas el teorema §5.2 se cumple:
+  `sin λ < 4` = 0.
+
+La muestra no reproduce la tasa de cortes sin cadena del corpus en wheels (2.81 %
+frente a 5.19 %; total 3.08 % frente a 5.24 %): el estrato alto muestral de wheels
+incluye `anthropic`/`openai`/`mlflow` y deja fuera `twilio`/`stripe`, que concentran
+cortes sin cadena. Por eso el contraste que decide es **intra-muestra, real contra
+nulo**, y el corpus completo queda como referencia de contexto.
+
+| ámbito | real | nulo medio [mín–máx] | `P(≤)` | `P(≥)` |
+|---|---:|---:|---:|---:|
+| T3 | `λ=4 sin / sin cadena`: 0.00 % | 26.96 % [8.33–64.28] | **1/65** | 65/65 |
+| T3 | `λ=4 sin / cortes`: 0.00 % | 1.68 % [0.41–3.76] | **1/65** | 65/65 |
+| T3 | `λ=4 con / cortes`: 2.08 % | 3.11 % [1.22–7.29] | 16/65 | 50/65 |
+| T3 | `λ=2 / cortes`: 81.66 % | 75.63 % [70.58–80.49] | 65/65 | **1/65** |
+| T3 | `sin cadena / cortes`: 5.83 % | 6.28 % [2.90–9.24] | 22/65 | 44/65 |
+| wheels | `λ=4 sin / sin cadena`: 17.14 % | 39.54 % [29.26–50.00] | **1/65** | 65/65 |
+| wheels | `λ=4 sin / cortes`: 0.48 % | 0.90 % [0.62–1.30] | **1/65** | 65/65 |
+| wheels | `λ=4 con / cortes`: 0.91 % | 1.52 % [1.00–2.00] | **1/65** | 65/65 |
+| wheels | `λ=2 / cortes`: 90.40 % | 85.00 % [83.55–86.58] | 65/65 | **1/65** |
+| wheels | `sin cadena / cortes`: 2.81 % | 2.28 % [1.81–2.85] | 64/65 | 2/65 |
+| PyPI | `λ=4 sin / sin cadena`: 10.00 % | 38.99 % [14.28–75.00] | **1/65** | 65/65 |
+| PyPI | `λ=4 sin / cortes`: 0.47 % | 1.74 % [0.47–2.94] | 2/65 | 65/65 |
+| PyPI | `λ=4 con / cortes`: 3.79 % | 4.29 % [2.35–8.33] | 24/65 | 44/65 |
+| PyPI | `λ=2 / cortes`: 78.19 % | 75.91 % [69.26–80.19] | 53/65 | 13/65 |
+| PyPI | `sin cadena / cortes`: 4.73 % | 4.58 % [1.93–8.25] | 40/65 | 26/65 |
+| **total** | `λ=4 sin / sin cadena`: 14.72 % | 37.65 % [26.41–47.74] | **1/65** | 65/65 |
+| **total** | `λ=4 sin / cortes`: 0.45 % | 0.99 % [0.67–1.37] | **1/65** | 65/65 |
+| **total** | `λ=4 con / cortes`: 1.12 % | 1.75 % [1.18–2.44] | **1/65** | 65/65 |
+| **total** | `λ=2 / cortes`: 89.28 % | 84.01 % [82.49–85.52] | 65/65 | **1/65** |
+| **total** | `sin cadena / cortes`: 3.08 % | 2.63 % [2.18–3.12] | 62/65 | 4/65 |
+
+Los `P` son Monte Carlo exacto `(1 + #{réplicas ≥ real})/65` y su análogo `≤`, con
+`R = 64` (suelo `1/65`); los recuentos enteros están en `nulo_grados.json`. En
+recuento de `λ = 4` sin cadena: T3 real **0** frente a nulo medio 4.0 [1–9]; wheels
+real **18** frente a 33.4 [23–48]; PyPI real **1** frente a 3.7 [1–6]; total real
+**19** frente a 41.0 [28–57].
+
+**Veredicto.** El nulo no reproduce el enriquecimiento de `λ = 4` entre cortes sin
+cadena: lo **supera**. La secuencia de grados (más conectividad fuerte) ya genera
+`38 %` de `λ = 4` entre los cortes sin cadena en el total, frente al `15 %` real, y en
+ese enriquecimiento el nulo queda por encima del real en las 64 réplicas de las tres
+familias (`P(≤) = 1/65` en T3, wheels, PyPI y total). En el agregado (y en wheels) la
+tasa de `λ = 4` global y la de `λ = 4` **con** cadena también quedan por debajo del
+nulo (`P(≤) = 1/65` en ambas); en T3 y PyPI el contraste de `λ = 4` con cadena no es
+concluyente (`16/65` y `24/65`) y el de `λ = 4` sin cadena en PyPI empata en el mínimo
+(`2/65`). En conjunto, los grafos reales **suprimen** `λ = 4` respecto del nulo de
+grados, no lo enriquecen. Por tanto, el `13.24 %` observado en el corpus —o el
+`14.67 %` de wheels— **no es señal arquitectónica positiva más allá de los grados**:
+si acaso es una depresión relativa a lo que los grados predicen.
+
+El `0/23` de T3 tampoco se explica por sus grados: su nulo da 26.96 % de enriquecimiento
+y 4.0 cortes `λ = 4` sin cadena de media en la muestra, así que el cero de T3 es una
+supresión aún más fuerte (`P(≤) = 1/65`), no una carencia que la dispersión de grados
+explique. La diferencia T3↔Python sigue existiendo en real (0 % frente a 17 % en la
+muestra), pero ambas familias están por debajo de su propio nulo; el diamante de T3
+no vuelve como ley y el "exceso" de Python no pasa el juez de grados.
+
+Lo que el nulo deja en pie:
+
+- **P1 (`λ = 2`)**: el nulo ya produce 75.6–85.0 % de `λ = 2` (la mayor parte de P1 es
+  efecto de grados), pero el real queda 4–6 puntos por encima en T3 (81.66 % frente a
+  75.63 %, `P(≥) = 1/65`), wheels (90.40 % frente a 85.00 %, `P(≥) = 1/65`) y total
+  (89.28 % frente a 84.01 %, `P(≥) = 1/65`); en PyPI no es concluyente (78.19 % frente
+  a 75.91 %, `P(≥) = 13/65`). P1 conserva, pues, un residuo arquitectónico real sobre
+  grados, pequeño en magnitud.
+- **P2 (tasa sin cadena)**: el nulo la reproduce dentro de la muestra en T3
+  (`P(≥) = 44/65`), PyPI (`26/65`) y total (`4/65`, no concluyente); sólo wheels queda
+  algo alta (`2/65`). La tasa falsable de P2 no separa a los grafos reales del nulo de
+  grados, coherente con la lectura de §5.2.
+
+Limitaciones declaradas: `R = 64` fija el suelo del Monte Carlo en `1/65`; la muestra
+es la mitad de los paquetes activos y excluye `twilio`/`stripe` en wheels, por lo que
+la tasa sin cadena muestral de wheels es menor que la del corpus; 18 paquetes quedan
+fijos por rigidez de grados (idénticos en real y nulo). Ninguna de las conclusiones
+depende de esos fijos: el sentido y la magnitud del déficit se sostienen en wheels y
+en T3, y el teorema §5.2 se cumple en todas las réplicas.
 
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
@@ -302,9 +405,11 @@ mediana 7, igual que wheels y a un paso de PyPI (6). La diferencia de `λ = 4` e
 celda de borde, no una ley.
 
 Una precisión para no pasarse de largo: `λ = 4` **con** cadena sí es común en T3 (8
-cortes, escaleras de cuatro bloques). Lo que T3 no tiene es el diamante. Si eso es
-arquitectura o dispersión sigue siendo la pregunta abierta de §5.1, y su juez es el
-nulo de grados, no este teorema.
+cortes, escaleras de cuatro bloques). Lo que T3 no tiene es el diamante. El nulo de
+grados de M1.4 (§5.1) responde: la dispersión de grados por sí sola produce más
+`λ = 4`, con y sin cadena, del que muestran los grafos reales; la ausencia del diamante
+en T3 queda como supresión relativa al nulo, no como carencia explicada por grados.
+Este teorema no cambia: fija el mínimo, no la frecuencia.
 
 ## 6. Reproducción
 

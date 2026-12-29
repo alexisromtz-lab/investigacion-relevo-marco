@@ -1,0 +1,3593 @@
+{
+ "agregado": {
+  "lam4_con_cadena": {
+   "cortes": 76,
+   "formas": {
+    "0->1,0->2,0->3,1->2,1->3,2->3": {
+     "aristas": [
+      "0->1",
+      "0->2",
+      "0->3",
+      "1->2",
+      "1->3",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 16,
+     "mediana_L": 1399,
+     "por_paquete": [
+      {
+       "cuenta": 8,
+       "paquete": "stripe"
+      },
+      {
+       "cuenta": 3,
+       "paquete": "redis"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "anthropic"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "filelock"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "prefect"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "taskiq"
+      }
+     ],
+     "rango_L": [
+      11,
+      2283
+     ],
+     "tamanos": {
+      "1,1,1,1396": 8,
+      "1,1,1,2280": 1,
+      "1,1,1,305": 1,
+      "1,1,1,52": 1,
+      "1,1,1,65": 3,
+      "1,2,1,7": 1,
+      "1429,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 8,
+       "tamanos": "1,1,1,1396"
+      },
+      {
+       "cuenta": 3,
+       "tamanos": "1,1,1,65"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,2280"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,305"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,52"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,2,1,7"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1429,1,1,1"
+      }
+     ]
+    },
+    "0->1,0->2,0->3,1->2,2->3": {
+     "aristas": [
+      "0->1",
+      "0->2",
+      "0->3",
+      "1->2",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 12,
+     "mediana_L": 619,
+     "por_paquete": [
+      {
+       "cuenta": 3,
+       "paquete": "anthropic"
+      },
+      {
+       "cuenta": 2,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 2,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "anyio"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "dagster"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "joblib"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "litestar"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "nest:packages/common"
+      }
+     ],
+     "rango_L": [
+      6,
+      2283
+     ],
+     "tamanos": {
+      "1,1,2,615": 1,
+      "1429,1,1,1": 2,
+      "174,1,1,1": 1,
+      "2280,1,1,1": 3,
+      "28,1,1,1": 1,
+      "3,1,1,1": 1,
+      "506,1,2,1": 1,
+      "616,1,1,1": 1,
+      "64,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 3,
+       "tamanos": "2280,1,1,1"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "1429,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,2,615"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "174,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "28,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "3,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "506,1,2,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "616,1,1,1"
+      }
+     ]
+    },
+    "0->1,0->2,1->2,2->3": {
+     "aristas": [
+      "0->1",
+      "0->2",
+      "1->2",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 10,
+     "mediana_L": 70,
+     "por_paquete": [
+      {
+       "cuenta": 1,
+       "paquete": "astro:packages/astro"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "celery"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "dbt-core"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "hono:."
+      },
+      {
+       "cuenta": 1,
+       "paquete": "huggingface_hub"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "jupyter_server"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "litestar"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "query:packages/query-devtools"
+      }
+     ],
+     "rango_L": [
+      4,
+      1432
+     ],
+     "tamanos": {
+      "1,1,1,1": 1,
+      "1,1,1,67": 1,
+      "1,1,14,1": 2,
+      "1,1,141,1": 1,
+      "1,1,154,1": 1,
+      "1,1,174,1": 1,
+      "1,1,616,1": 1,
+      "1429,1,1,1": 1,
+      "41,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,14,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,67"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,141,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,154,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,174,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,616,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1429,1,1,1"
+      }
+     ]
+    },
+    "0->1,0->3,1->2,1->3,2->3": {
+     "aristas": [
+      "0->1",
+      "0->3",
+      "1->2",
+      "1->3",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 19,
+     "mediana_L": 619,
+     "por_paquete": [
+      {
+       "cuenta": 4,
+       "paquete": "anthropic"
+      },
+      {
+       "cuenta": 4,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 2,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 2,
+       "paquete": "prefect"
+      },
+      {
+       "cuenta": 2,
+       "paquete": "twilio"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "celery"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "litestar"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "python-dateutil"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "stripe"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "tornado"
+      }
+     ],
+     "rango_L": [
+      6,
+      2283
+     ],
+     "tamanos": {
+      "1,1,1,1396": 1,
+      "1,1,1,1429": 2,
+      "1,1,1,2280": 4,
+      "1,1,1,3": 1,
+      "1,1,1,305": 2,
+      "1,1,1,4": 1,
+      "1,1,1,41": 1,
+      "1,1,1,616": 3,
+      "1,1,1,729": 2,
+      "1,1,171,4": 1,
+      "616,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 4,
+       "tamanos": "1,1,1,2280"
+      },
+      {
+       "cuenta": 3,
+       "tamanos": "1,1,1,616"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,1429"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,305"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,729"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,1396"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,3"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,4"
+      }
+     ]
+    },
+    "0->1,0->3,1->2,2->3": {
+     "aristas": [
+      "0->1",
+      "0->3",
+      "1->2",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 4,
+     "mediana_L": 67,
+     "por_paquete": [
+      {
+       "cuenta": 2,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "astro:packages/integrations/sitemap"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "nest:packages/common"
+      }
+     ],
+     "rango_L": [
+      8,
+      619
+     ],
+     "tamanos": {
+      "1,1,1,5": 1,
+      "1,1,1,616": 1,
+      "1,1,1,64": 1,
+      "616,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,5"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,616"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,64"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "616,1,1,1"
+      }
+     ]
+    },
+    "0->1,1->2,1->3,2->3": {
+     "aristas": [
+      "0->1",
+      "1->2",
+      "1->3",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 7,
+     "mediana_L": 44,
+     "por_paquete": [
+      {
+       "cuenta": 1,
+       "paquete": "celery"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "hono:."
+      },
+      {
+       "cuenta": 1,
+       "paquete": "huggingface_hub"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "jupyter_server"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "query:packages/query-devtools"
+      }
+     ],
+     "rango_L": [
+      4,
+      1432
+     ],
+     "tamanos": {
+      "1,1,1,1": 1,
+      "1,1,1,14": 2,
+      "1,1,1,616": 1,
+      "1,1429,1,1": 1,
+      "1,41,1,1": 1,
+      "67,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,14"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,616"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1429,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,41,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "67,1,1,1"
+      }
+     ]
+    },
+    "0->1,1->2,2->3": {
+     "aristas": [
+      "0->1",
+      "1->2",
+      "2->3"
+     ],
+     "cadena": true,
+     "cuenta": 8,
+     "mediana_L": 4,
+     "por_paquete": [
+      {
+       "cuenta": 4,
+       "paquete": "funcy"
+      },
+      {
+       "cuenta": 4,
+       "paquete": "openai"
+      }
+     ],
+     "rango_L": [
+      4,
+      1432
+     ],
+     "tamanos": {
+      "1,1,1,1": 4,
+      "1,1,1,1429": 1,
+      "1,1,1429,1": 1,
+      "1,1429,1,1": 1,
+      "1429,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 4,
+       "tamanos": "1,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,1429"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1429,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1429,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1429,1,1,1"
+      }
+     ]
+    }
+   },
+   "mediana_L": 619,
+   "por_paquete": [
+    {
+     "cuenta": 11,
+     "paquete": "openai"
+    },
+    {
+     "cuenta": 10,
+     "paquete": "mlflow"
+    },
+    {
+     "cuenta": 9,
+     "paquete": "stripe"
+    },
+    {
+     "cuenta": 8,
+     "paquete": "anthropic"
+    },
+    {
+     "cuenta": 4,
+     "paquete": "funcy"
+    },
+    {
+     "cuenta": 3,
+     "paquete": "celery"
+    },
+    {
+     "cuenta": 3,
+     "paquete": "litestar"
+    },
+    {
+     "cuenta": 3,
+     "paquete": "prefect"
+    },
+    {
+     "cuenta": 3,
+     "paquete": "redis"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "hono:."
+    },
+    {
+     "cuenta": 2,
+     "paquete": "huggingface_hub"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "jupyter_server"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "nest:packages/common"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "query:packages/query-devtools"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "twilio"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "anyio"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "astro:packages/astro"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "astro:packages/integrations/sitemap"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "dagster"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "dbt-core"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "filelock"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "joblib"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "python-dateutil"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "taskiq"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "tornado"
+    }
+   ],
+   "rango_L": [
+    4,
+    2283
+   ]
+  },
+  "lam4_sin_cadena": {
+   "cortes": 47,
+   "formas": {
+    "0->1,0->2,0->3,1->3,2->3": {
+     "aristas": [
+      "0->1",
+      "0->2",
+      "0->3",
+      "1->3",
+      "2->3"
+     ],
+     "cadena": false,
+     "cuenta": 44,
+     "mediana_L": 732,
+     "por_paquete": [
+      {
+       "cuenta": 12,
+       "paquete": "twilio"
+      },
+      {
+       "cuenta": 9,
+       "paquete": "stripe"
+      },
+      {
+       "cuenta": 8,
+       "paquete": "anthropic"
+      },
+      {
+       "cuenta": 3,
+       "paquete": "mlflow"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "celery"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "dbt-core"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "fastapi"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "httpx"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "huggingface_hub"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "mistune"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "openai"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "prefect"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "redis"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "sqlalchemy"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "starlette"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "structlog"
+      }
+     ],
+     "rango_L": [
+      5,
+      2283
+     ],
+     "tamanos": {
+      "1,1,1,116": 1,
+      "1,1,1,12": 1,
+      "1,1,1,1396": 8,
+      "1,1,1,1429": 1,
+      "1,1,1,2280": 6,
+      "1,1,1,305": 1,
+      "1,1,1,6": 1,
+      "1,1,1,616": 2,
+      "1,1,1,67": 1,
+      "1,1,1,729": 12,
+      "1396,1,1,1": 1,
+      "154,1,1,1": 1,
+      "2,1,1,1": 1,
+      "2280,1,1,1": 2,
+      "41,1,1,1": 1,
+      "5,1,1,612": 1,
+      "65,1,1,1": 1,
+      "7,1,1,1": 1,
+      "8,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 12,
+       "tamanos": "1,1,1,729"
+      },
+      {
+       "cuenta": 8,
+       "tamanos": "1,1,1,1396"
+      },
+      {
+       "cuenta": 6,
+       "tamanos": "1,1,1,2280"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,616"
+      },
+      {
+       "cuenta": 2,
+       "tamanos": "2280,1,1,1"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,116"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,12"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "1,1,1,1429"
+      }
+     ]
+    },
+    "0->1,0->2,1->3,2->3": {
+     "aristas": [
+      "0->1",
+      "0->2",
+      "1->3",
+      "2->3"
+     ],
+     "cadena": false,
+     "cuenta": 3,
+     "mediana_L": 219,
+     "por_paquete": [
+      {
+       "cuenta": 2,
+       "paquete": "wandb"
+      },
+      {
+       "cuenta": 1,
+       "paquete": "mlflow"
+      }
+     ],
+     "rango_L": [
+      219,
+      619
+     ],
+     "tamanos": {
+      "1,1,1,216": 2,
+      "616,1,1,1": 1
+     },
+     "tamanos_dominantes": [
+      {
+       "cuenta": 2,
+       "tamanos": "1,1,1,216"
+      },
+      {
+       "cuenta": 1,
+       "tamanos": "616,1,1,1"
+      }
+     ]
+    }
+   },
+   "mediana_L": 732,
+   "por_paquete": [
+    {
+     "cuenta": 12,
+     "paquete": "twilio"
+    },
+    {
+     "cuenta": 9,
+     "paquete": "stripe"
+    },
+    {
+     "cuenta": 8,
+     "paquete": "anthropic"
+    },
+    {
+     "cuenta": 4,
+     "paquete": "mlflow"
+    },
+    {
+     "cuenta": 2,
+     "paquete": "wandb"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "celery"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "dbt-core"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "fastapi"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "httpx"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "huggingface_hub"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "mistune"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "openai"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "prefect"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "redis"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "sqlalchemy"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "starlette"
+    },
+    {
+     "cuenta": 1,
+     "paquete": "structlog"
+    }
+   ],
+   "rango_L": [
+    5,
+    2283
+   ]
+  }
+ },
+ "compuerta": "|C|>=2",
+ "control_cruzado": {
+  "coincide": true,
+  "control": "control_lam4.json",
+  "fallos": []
+ },
+ "definicion": "corte lambda = 4: Cond(L - e) tiene exactamente cuatro SCC. 0 = fuente [v], 3 = sumidero [u]; 1 y 2 = intermedios en orden topologico si es cadena, o con el etiquetado canonico de aristas si es diamante. tamanos = (s0,s1,s2,s3).",
+ "experimento": "anatomia de los cortes lambda = 4",
+ "familias": {
+  "T3": {
+   "lam4_con_cadena": {
+    "cortes": 8,
+    "formas": {
+     "0->1,0->2,0->3,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 1,
+      "mediana_L": 67,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "nest:packages/common"
+       }
+      ],
+      "rango_L": [
+       67,
+       67
+      ],
+      "tamanos": {
+       "64,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "64,1,1,1"
+       }
+      ]
+     },
+     "0->1,0->2,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 3,
+      "mediana_L": 17,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "astro:packages/astro"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "hono:."
+       },
+       {
+        "cuenta": 1,
+        "paquete": "query:packages/query-devtools"
+       }
+      ],
+      "rango_L": [
+       4,
+       144
+      ],
+      "tamanos": {
+       "1,1,1,1": 1,
+       "1,1,14,1": 1,
+       "1,1,141,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,14,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,141,1"
+       }
+      ]
+     },
+     "0->1,0->3,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->3",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 2,
+      "mediana_L": 8,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "astro:packages/integrations/sitemap"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "nest:packages/common"
+       }
+      ],
+      "rango_L": [
+       8,
+       67
+      ],
+      "tamanos": {
+       "1,1,1,5": 1,
+       "1,1,1,64": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,5"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,64"
+       }
+      ]
+     },
+     "0->1,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 2,
+      "mediana_L": 4,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "hono:."
+       },
+       {
+        "cuenta": 1,
+        "paquete": "query:packages/query-devtools"
+       }
+      ],
+      "rango_L": [
+       4,
+       17
+      ],
+      "tamanos": {
+       "1,1,1,1": 1,
+       "1,1,1,14": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,14"
+       }
+      ]
+     }
+    },
+    "mediana_L": 17,
+    "por_paquete": [
+     {
+      "cuenta": 2,
+      "paquete": "hono:."
+     },
+     {
+      "cuenta": 2,
+      "paquete": "nest:packages/common"
+     },
+     {
+      "cuenta": 2,
+      "paquete": "query:packages/query-devtools"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "astro:packages/astro"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "astro:packages/integrations/sitemap"
+     }
+    ],
+    "rango_L": [
+     4,
+     144
+    ]
+   },
+   "lam4_sin_cadena": {
+    "cortes": 0,
+    "formas": {},
+    "mediana_L": null,
+    "por_paquete": [],
+    "rango_L": null
+   },
+   "lam4_total": 8,
+   "paquetes": {
+    "astro:packages/astro": {
+     "aristas_L": 621,
+     "cortes": 91,
+     "lam2": 77,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 144,
+     "sin_cadena": 4
+    },
+    "astro:packages/astro-rss": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "astro:packages/integrations/markdoc": {
+     "aristas_L": 7,
+     "cortes": 3,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "astro:packages/integrations/mdx": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "astro:packages/integrations/sitemap": {
+     "aristas_L": 14,
+     "cortes": 9,
+     "lam2": 5,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 8,
+     "sin_cadena": 0
+    },
+    "astro:packages/markdown/remark": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "astro:packages/markdown/satteri": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "astro:packages/runtime": {
+     "aristas_L": 157,
+     "cortes": 20,
+     "lam2": 19,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 36,
+     "sin_cadena": 1
+    },
+    "astro:packages/vite-plugin-astro": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "hono:.": {
+     "aristas_L": 61,
+     "cortes": 7,
+     "lam2": 4,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 0,
+     "n_L": 17,
+     "sin_cadena": 0
+    },
+    "hono:adapters/aws-lambda": {
+     "aristas_L": 4,
+     "cortes": 4,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "nest:.": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "nest:packages/common": {
+     "aristas_L": 157,
+     "cortes": 68,
+     "lam2": 47,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 0,
+     "n_L": 67,
+     "sin_cadena": 8
+    },
+    "nest:packages/core": {
+     "aristas_L": 192,
+     "cortes": 64,
+     "lam2": 48,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 61,
+     "sin_cadena": 5
+    },
+    "nest:packages/microservices": {
+     "aristas_L": 72,
+     "cortes": 24,
+     "lam2": 21,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 27,
+     "sin_cadena": 0
+    },
+    "nest:packages/platform-node": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "nest:packages/testing": {
+     "aristas_L": 10,
+     "cortes": 6,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 6,
+     "sin_cadena": 0
+    },
+    "query:packages/query-core": {
+     "aristas_L": 63,
+     "cortes": 3,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 14,
+     "sin_cadena": 0
+    },
+    "query:packages/query-devtools": {
+     "aristas_L": 5,
+     "cortes": 4,
+     "lam2": 2,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "query:packages/vue-query": {
+     "aristas_L": 4,
+     "cortes": 4,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "trpc:packages/openapi": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "trpc:packages/react-query": {
+     "aristas_L": 65,
+     "cortes": 13,
+     "lam2": 11,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 21,
+     "sin_cadena": 1
+    },
+    "trpc:packages/server": {
+     "aristas_L": 75,
+     "cortes": 9,
+     "lam2": 8,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 20,
+     "sin_cadena": 1
+    },
+    "vue:packages/compiler-core": {
+     "aristas_L": 61,
+     "cortes": 4,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 14,
+     "sin_cadena": 0
+    },
+    "vue:packages/compiler-sfc": {
+     "aristas_L": 54,
+     "cortes": 11,
+     "lam2": 9,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 17,
+     "sin_cadena": 0
+    },
+    "vue:packages/compiler-ssr": {
+     "aristas_L": 20,
+     "cortes": 15,
+     "lam2": 14,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 10,
+     "sin_cadena": 1
+    },
+    "vue:packages/reactivity": {
+     "aristas_L": 24,
+     "cortes": 7,
+     "lam2": 6,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 9,
+     "sin_cadena": 0
+    },
+    "vue:packages/runtime-core": {
+     "aristas_L": 435,
+     "cortes": 16,
+     "lam2": 15,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 62,
+     "sin_cadena": 0
+    },
+    "vue:packages/runtime-dom": {
+     "aristas_L": 4,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "vue:packages/server-renderer": {
+     "aristas_L": 14,
+     "cortes": 7,
+     "lam2": 5,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 7,
+     "sin_cadena": 2
+    }
+   },
+   "resumen": {
+    "cortes": 408,
+    "lam2": 330,
+    "lam4_con_cadena": 8,
+    "lam4_sin_cadena": 0,
+    "paquetes": 30,
+    "sin_cadena": 23
+   }
+  },
+  "pypi_90": {
+   "lam4_con_cadena": {
+    "cortes": 15,
+    "formas": {
+     "0->1,0->2,0->3,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 5,
+      "mediana_L": 68,
+      "por_paquete": [
+       {
+        "cuenta": 3,
+        "paquete": "redis"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "filelock"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "taskiq"
+       }
+      ],
+      "rango_L": [
+       11,
+       68
+      ],
+      "tamanos": {
+       "1,1,1,52": 1,
+       "1,1,1,65": 3,
+       "1,2,1,7": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 3,
+        "tamanos": "1,1,1,65"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,52"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,2,1,7"
+       }
+      ]
+     },
+     "0->1,0->2,0->3,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 3,
+      "mediana_L": 31,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "anyio"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "joblib"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "litestar"
+       }
+      ],
+      "rango_L": [
+       6,
+       177
+      ],
+      "tamanos": {
+       "174,1,1,1": 1,
+       "28,1,1,1": 1,
+       "3,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "174,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "28,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "3,1,1,1"
+       }
+      ]
+     },
+     "0->1,0->2,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 1,
+      "mediana_L": 177,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "litestar"
+       }
+      ],
+      "rango_L": [
+       177,
+       177
+      ],
+      "tamanos": {
+       "1,1,174,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,174,1"
+       }
+      ]
+     },
+     "0->1,0->3,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->3",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 2,
+      "mediana_L": 6,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "litestar"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "python-dateutil"
+       }
+      ],
+      "rango_L": [
+       6,
+       177
+      ],
+      "tamanos": {
+       "1,1,1,3": 1,
+       "1,1,171,4": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,3"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,171,4"
+       }
+      ]
+     },
+     "0->1,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 4,
+      "mediana_L": 4,
+      "por_paquete": [
+       {
+        "cuenta": 4,
+        "paquete": "funcy"
+       }
+      ],
+      "rango_L": [
+       4,
+       4
+      ],
+      "tamanos": {
+       "1,1,1,1": 4
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 4,
+        "tamanos": "1,1,1,1"
+       }
+      ]
+     }
+    },
+    "mediana_L": 31,
+    "por_paquete": [
+     {
+      "cuenta": 4,
+      "paquete": "funcy"
+     },
+     {
+      "cuenta": 3,
+      "paquete": "litestar"
+     },
+     {
+      "cuenta": 3,
+      "paquete": "redis"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "anyio"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "filelock"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "joblib"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "python-dateutil"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "taskiq"
+     }
+    ],
+    "rango_L": [
+     4,
+     177
+    ]
+   },
+   "lam4_sin_cadena": {
+    "cortes": 3,
+    "formas": {
+     "0->1,0->2,0->3,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": false,
+      "cuenta": 3,
+      "mediana_L": 10,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "mistune"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "redis"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "structlog"
+       }
+      ],
+      "rango_L": [
+       5,
+       68
+      ],
+      "tamanos": {
+       "2,1,1,1": 1,
+       "65,1,1,1": 1,
+       "7,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "2,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "65,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "7,1,1,1"
+       }
+      ]
+     }
+    },
+    "mediana_L": 10,
+    "por_paquete": [
+     {
+      "cuenta": 1,
+      "paquete": "mistune"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "redis"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "structlog"
+     }
+    ],
+    "rango_L": [
+     5,
+     68
+    ]
+   },
+   "lam4_total": 18,
+   "paquetes": {
+    "aiofiles": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "aiosqlite": {
+     "aristas_L": 4,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "anyio": {
+     "aristas_L": 115,
+     "cortes": 20,
+     "lam2": 17,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 31,
+     "sin_cadena": 0
+    },
+    "attrs": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "bottle": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "cachetools": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "charset-normalizer": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "cloudpickle": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "colorama": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "coverage": {
+     "aristas_L": 65,
+     "cortes": 18,
+     "lam2": 15,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 22,
+     "sin_cadena": 1
+    },
+    "croniter": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "databases": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "deprecated": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "dill": {
+     "aristas_L": 22,
+     "cortes": 11,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 10,
+     "sin_cadena": 0
+    },
+    "diskcache": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "dnspython": {
+     "aristas_L": 30,
+     "cortes": 4,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 0
+    },
+    "docstring-parser": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "dramatiq": {
+     "aristas_L": 53,
+     "cortes": 21,
+     "lam2": 21,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 21,
+     "sin_cadena": 0
+    },
+    "dynaconf": {
+     "aristas_L": 80,
+     "cortes": 14,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 23,
+     "sin_cadena": 2
+    },
+    "email-validator": {
+     "aristas_L": 7,
+     "cortes": 4,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "environs": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "fabric": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "factory-boy": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "fastapi-users": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "fastjsonschema": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "filelock": {
+     "aristas_L": 173,
+     "cortes": 29,
+     "lam2": 23,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 55,
+     "sin_cadena": 2
+    },
+    "freezegun": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "funcy": {
+     "aristas_L": 4,
+     "cortes": 4,
+     "lam2": 0,
+     "lam4_con_cadena": 4,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "gunicorn": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "h11": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "h2": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "hpack": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "huey": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "humanize": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "hydra-core": {
+     "aristas_L": 127,
+     "cortes": 16,
+     "lam2": 13,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 35,
+     "sin_cadena": 2
+    },
+    "hyperframe": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "invoke": {
+     "aristas_L": 17,
+     "cortes": 8,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 8,
+     "sin_cadena": 0
+    },
+    "jinja2": {
+     "aristas_L": 77,
+     "cortes": 13,
+     "lam2": 12,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 20,
+     "sin_cadena": 0
+    },
+    "joblib": {
+     "aristas_L": 11,
+     "cortes": 6,
+     "lam2": 2,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 6,
+     "sin_cadena": 0
+    },
+    "jsonschema": {
+     "aristas_L": 7,
+     "cortes": 4,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "keyring": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "litestar": {
+     "aristas_L": 916,
+     "cortes": 83,
+     "lam2": 69,
+     "lam4_con_cadena": 3,
+     "lam4_sin_cadena": 0,
+     "n_L": 177,
+     "sin_cadena": 6
+    },
+    "loguru": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "mako": {
+     "aristas_L": 29,
+     "cortes": 9,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 1
+    },
+    "markdown": {
+     "aristas_L": 29,
+     "cortes": 9,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 1
+    },
+    "markdown-it-py": {
+     "aristas_L": 77,
+     "cortes": 59,
+     "lam2": 52,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 38,
+     "sin_cadena": 3
+    },
+    "marshmallow": {
+     "aristas_L": 7,
+     "cortes": 1,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "mistune": {
+     "aristas_L": 10,
+     "cortes": 5,
+     "lam2": 3,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 5,
+     "sin_cadena": 1
+    },
+    "more-itertools": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "omegaconf": {
+     "aristas_L": 81,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 14,
+     "sin_cadena": 0
+    },
+    "packaging": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "peewee": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "pluggy": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "prettytable": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "prompt-toolkit": {
+     "aristas_L": 500,
+     "cortes": 48,
+     "lam2": 43,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 98,
+     "sin_cadena": 1
+    },
+    "pydantic-settings": {
+     "aristas_L": 42,
+     "cortes": 11,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 15,
+     "sin_cadena": 1
+    },
+    "pygments": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "pymemcache": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "pyproject-hooks": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "pyrsistent": {
+     "aristas_L": 6,
+     "cortes": 5,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "pytest-asyncio": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "pytest-cov": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "python-dateutil": {
+     "aristas_L": 9,
+     "cortes": 6,
+     "lam2": 3,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 6,
+     "sin_cadena": 1
+    },
+    "python-dotenv": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "python-multipart": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "quart": {
+     "aristas_L": 91,
+     "cortes": 12,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 24,
+     "sin_cadena": 1
+    },
+    "questionary": {
+     "aristas_L": 64,
+     "cortes": 7,
+     "lam2": 5,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 17,
+     "sin_cadena": 1
+    },
+    "redis": {
+     "aristas_L": 322,
+     "cortes": 38,
+     "lam2": 31,
+     "lam4_con_cadena": 3,
+     "lam4_sin_cadena": 1,
+     "n_L": 68,
+     "sin_cadena": 3
+    },
+    "referencing": {
+     "aristas_L": 10,
+     "cortes": 4,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 5,
+     "sin_cadena": 0
+    },
+    "responses": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "rich-argparse": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "rich-click": {
+     "aristas_L": 47,
+     "cortes": 5,
+     "lam2": 5,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 0
+    },
+    "rq": {
+     "aristas_L": 108,
+     "cortes": 13,
+     "lam2": 13,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 24,
+     "sin_cadena": 0
+    },
+    "sqlmodel": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "structlog": {
+     "aristas_L": 23,
+     "cortes": 8,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 10,
+     "sin_cadena": 1
+    },
+    "tabulate": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "taskiq": {
+     "aristas_L": 23,
+     "cortes": 9,
+     "lam2": 5,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 2
+    },
+    "tenacity": {
+     "aristas_L": 21,
+     "cortes": 14,
+     "lam2": 13,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 10,
+     "sin_cadena": 0
+    },
+    "tomli": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "tomli-w": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "toolz": {
+     "aristas_L": 4,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "tortoise-orm": {
+     "aristas_L": 124,
+     "cortes": 9,
+     "lam2": 8,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 26,
+     "sin_cadena": 1
+    },
+    "tqdm": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "traitlets": {
+     "aristas_L": 9,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 5,
+     "sin_cadena": 0
+    },
+    "typer": {
+     "aristas_L": 100,
+     "cortes": 10,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 24,
+     "sin_cadena": 0
+    },
+    "vcrpy": {
+     "aristas_L": 11,
+     "cortes": 8,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 6,
+     "sin_cadena": 1
+    },
+    "waitress": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "websocket-client": {
+     "aristas_L": 4,
+     "cortes": 3,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 3,
+     "sin_cadena": 0
+    },
+    "websockets": {
+     "aristas_L": 5,
+     "cortes": 5,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 4,
+     "sin_cadena": 0
+    },
+    "wrapt": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    }
+   },
+   "resumen": {
+    "cortes": 587,
+    "lam2": 487,
+    "lam4_con_cadena": 15,
+    "lam4_sin_cadena": 3,
+    "paquetes": 90,
+    "sin_cadena": 32
+   }
+  },
+  "wheels_29": {
+   "lam4_con_cadena": {
+    "cortes": 53,
+    "formas": {
+     "0->1,0->2,0->3,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 11,
+      "mediana_L": 1399,
+      "por_paquete": [
+       {
+        "cuenta": 8,
+        "paquete": "stripe"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "anthropic"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "openai"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "prefect"
+       }
+      ],
+      "rango_L": [
+       308,
+       2283
+      ],
+      "tamanos": {
+       "1,1,1,1396": 8,
+       "1,1,1,2280": 1,
+       "1,1,1,305": 1,
+       "1429,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 8,
+        "tamanos": "1,1,1,1396"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,2280"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,305"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1429,1,1,1"
+       }
+      ]
+     },
+     "0->1,0->2,0->3,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 8,
+      "mediana_L": 1432,
+      "por_paquete": [
+       {
+        "cuenta": 3,
+        "paquete": "anthropic"
+       },
+       {
+        "cuenta": 2,
+        "paquete": "mlflow"
+       },
+       {
+        "cuenta": 2,
+        "paquete": "openai"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "dagster"
+       }
+      ],
+      "rango_L": [
+       510,
+       2283
+      ],
+      "tamanos": {
+       "1,1,2,615": 1,
+       "1429,1,1,1": 2,
+       "2280,1,1,1": 3,
+       "506,1,2,1": 1,
+       "616,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 3,
+        "tamanos": "2280,1,1,1"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "1429,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,2,615"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "506,1,2,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "616,1,1,1"
+       }
+      ]
+     },
+     "0->1,0->2,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 6,
+      "mediana_L": 70,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "celery"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "dbt-core"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "huggingface_hub"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "jupyter_server"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "mlflow"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "openai"
+       }
+      ],
+      "rango_L": [
+       17,
+       1432
+      ],
+      "tamanos": {
+       "1,1,1,67": 1,
+       "1,1,14,1": 1,
+       "1,1,154,1": 1,
+       "1,1,616,1": 1,
+       "1429,1,1,1": 1,
+       "41,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,67"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,14,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,154,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,616,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1429,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "41,1,1,1"
+       }
+      ]
+     },
+     "0->1,0->3,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->3",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 17,
+      "mediana_L": 732,
+      "por_paquete": [
+       {
+        "cuenta": 4,
+        "paquete": "anthropic"
+       },
+       {
+        "cuenta": 4,
+        "paquete": "mlflow"
+       },
+       {
+        "cuenta": 2,
+        "paquete": "openai"
+       },
+       {
+        "cuenta": 2,
+        "paquete": "prefect"
+       },
+       {
+        "cuenta": 2,
+        "paquete": "twilio"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "celery"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "stripe"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "tornado"
+       }
+      ],
+      "rango_L": [
+       7,
+       2283
+      ],
+      "tamanos": {
+       "1,1,1,1396": 1,
+       "1,1,1,1429": 2,
+       "1,1,1,2280": 4,
+       "1,1,1,305": 2,
+       "1,1,1,4": 1,
+       "1,1,1,41": 1,
+       "1,1,1,616": 3,
+       "1,1,1,729": 2,
+       "616,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 4,
+        "tamanos": "1,1,1,2280"
+       },
+       {
+        "cuenta": 3,
+        "tamanos": "1,1,1,616"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "1,1,1,1429"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "1,1,1,305"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "1,1,1,729"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,1396"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,4"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,41"
+       }
+      ]
+     },
+     "0->1,0->3,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "0->3",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 2,
+      "mediana_L": 619,
+      "por_paquete": [
+       {
+        "cuenta": 2,
+        "paquete": "mlflow"
+       }
+      ],
+      "rango_L": [
+       619,
+       619
+      ],
+      "tamanos": {
+       "1,1,1,616": 1,
+       "616,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,616"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "616,1,1,1"
+       }
+      ]
+     },
+     "0->1,1->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "1->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 5,
+      "mediana_L": 70,
+      "por_paquete": [
+       {
+        "cuenta": 1,
+        "paquete": "celery"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "huggingface_hub"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "jupyter_server"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "mlflow"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "openai"
+       }
+      ],
+      "rango_L": [
+       17,
+       1432
+      ],
+      "tamanos": {
+       "1,1,1,14": 1,
+       "1,1,1,616": 1,
+       "1,1429,1,1": 1,
+       "1,41,1,1": 1,
+       "67,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,14"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,616"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1429,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,41,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "67,1,1,1"
+       }
+      ]
+     },
+     "0->1,1->2,2->3": {
+      "aristas": [
+       "0->1",
+       "1->2",
+       "2->3"
+      ],
+      "cadena": true,
+      "cuenta": 4,
+      "mediana_L": 1432,
+      "por_paquete": [
+       {
+        "cuenta": 4,
+        "paquete": "openai"
+       }
+      ],
+      "rango_L": [
+       1432,
+       1432
+      ],
+      "tamanos": {
+       "1,1,1,1429": 1,
+       "1,1,1429,1": 1,
+       "1,1429,1,1": 1,
+       "1429,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,1429"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1429,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1429,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1429,1,1,1"
+       }
+      ]
+     }
+    },
+    "mediana_L": 1399,
+    "por_paquete": [
+     {
+      "cuenta": 11,
+      "paquete": "openai"
+     },
+     {
+      "cuenta": 10,
+      "paquete": "mlflow"
+     },
+     {
+      "cuenta": 9,
+      "paquete": "stripe"
+     },
+     {
+      "cuenta": 8,
+      "paquete": "anthropic"
+     },
+     {
+      "cuenta": 3,
+      "paquete": "celery"
+     },
+     {
+      "cuenta": 3,
+      "paquete": "prefect"
+     },
+     {
+      "cuenta": 2,
+      "paquete": "huggingface_hub"
+     },
+     {
+      "cuenta": 2,
+      "paquete": "jupyter_server"
+     },
+     {
+      "cuenta": 2,
+      "paquete": "twilio"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "dagster"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "dbt-core"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "tornado"
+     }
+    ],
+    "rango_L": [
+     7,
+     2283
+    ]
+   },
+   "lam4_sin_cadena": {
+    "cortes": 44,
+    "formas": {
+     "0->1,0->2,0->3,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "0->3",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": false,
+      "cuenta": 41,
+      "mediana_L": 732,
+      "por_paquete": [
+       {
+        "cuenta": 12,
+        "paquete": "twilio"
+       },
+       {
+        "cuenta": 9,
+        "paquete": "stripe"
+       },
+       {
+        "cuenta": 8,
+        "paquete": "anthropic"
+       },
+       {
+        "cuenta": 3,
+        "paquete": "mlflow"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "celery"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "dbt-core"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "fastapi"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "httpx"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "huggingface_hub"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "openai"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "prefect"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "sqlalchemy"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "starlette"
+       }
+      ],
+      "rango_L": [
+       9,
+       2283
+      ],
+      "tamanos": {
+       "1,1,1,116": 1,
+       "1,1,1,12": 1,
+       "1,1,1,1396": 8,
+       "1,1,1,1429": 1,
+       "1,1,1,2280": 6,
+       "1,1,1,305": 1,
+       "1,1,1,6": 1,
+       "1,1,1,616": 2,
+       "1,1,1,67": 1,
+       "1,1,1,729": 12,
+       "1396,1,1,1": 1,
+       "154,1,1,1": 1,
+       "2280,1,1,1": 2,
+       "41,1,1,1": 1,
+       "5,1,1,612": 1,
+       "8,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 12,
+        "tamanos": "1,1,1,729"
+       },
+       {
+        "cuenta": 8,
+        "tamanos": "1,1,1,1396"
+       },
+       {
+        "cuenta": 6,
+        "tamanos": "1,1,1,2280"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "1,1,1,616"
+       },
+       {
+        "cuenta": 2,
+        "tamanos": "2280,1,1,1"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,116"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,12"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "1,1,1,1429"
+       }
+      ]
+     },
+     "0->1,0->2,1->3,2->3": {
+      "aristas": [
+       "0->1",
+       "0->2",
+       "1->3",
+       "2->3"
+      ],
+      "cadena": false,
+      "cuenta": 3,
+      "mediana_L": 219,
+      "por_paquete": [
+       {
+        "cuenta": 2,
+        "paquete": "wandb"
+       },
+       {
+        "cuenta": 1,
+        "paquete": "mlflow"
+       }
+      ],
+      "rango_L": [
+       219,
+       619
+      ],
+      "tamanos": {
+       "1,1,1,216": 2,
+       "616,1,1,1": 1
+      },
+      "tamanos_dominantes": [
+       {
+        "cuenta": 2,
+        "tamanos": "1,1,1,216"
+       },
+       {
+        "cuenta": 1,
+        "tamanos": "616,1,1,1"
+       }
+      ]
+     }
+    },
+    "mediana_L": 732,
+    "por_paquete": [
+     {
+      "cuenta": 12,
+      "paquete": "twilio"
+     },
+     {
+      "cuenta": 9,
+      "paquete": "stripe"
+     },
+     {
+      "cuenta": 8,
+      "paquete": "anthropic"
+     },
+     {
+      "cuenta": 4,
+      "paquete": "mlflow"
+     },
+     {
+      "cuenta": 2,
+      "paquete": "wandb"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "celery"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "dbt-core"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "fastapi"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "httpx"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "huggingface_hub"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "openai"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "prefect"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "sqlalchemy"
+     },
+     {
+      "cuenta": 1,
+      "paquete": "starlette"
+     }
+    ],
+    "rango_L": [
+     9,
+     2283
+    ]
+   },
+   "lam4_total": 97,
+   "paquetes": {
+    "aiohttp": {
+     "aristas_L": 225,
+     "cortes": 12,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 43,
+     "sin_cadena": 0
+    },
+    "anthropic": {
+     "aristas_L": 8172,
+     "cortes": 1699,
+     "lam2": 1560,
+     "lam4_con_cadena": 8,
+     "lam4_sin_cadena": 8,
+     "n_L": 2283,
+     "sin_cadena": 31
+    },
+    "celery": {
+     "aristas_L": 125,
+     "cortes": 47,
+     "lam2": 37,
+     "lam4_con_cadena": 3,
+     "lam4_sin_cadena": 1,
+     "n_L": 44,
+     "sin_cadena": 4
+    },
+    "cohere": {
+     "aristas_L": 25,
+     "cortes": 12,
+     "lam2": 11,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 0
+    },
+    "dagster": {
+     "aristas_L": 4796,
+     "cortes": 166,
+     "lam2": 146,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 510,
+     "sin_cadena": 3
+    },
+    "databricks-sdk": {
+     "aristas_L": 16,
+     "cortes": 6,
+     "lam2": 4,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 8,
+     "sin_cadena": 2
+    },
+    "dbt-core": {
+     "aristas_L": 800,
+     "cortes": 97,
+     "lam2": 82,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 1,
+     "n_L": 157,
+     "sin_cadena": 6
+    },
+    "fastapi": {
+     "aristas_L": 20,
+     "cortes": 8,
+     "lam2": 5,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 9,
+     "sin_cadena": 1
+    },
+    "gradio": {
+     "aristas_L": 545,
+     "cortes": 96,
+     "lam2": 88,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 118,
+     "sin_cadena": 4
+    },
+    "httpx": {
+     "aristas_L": 31,
+     "cortes": 8,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 11,
+     "sin_cadena": 1
+    },
+    "huggingface_hub": {
+     "aristas_L": 227,
+     "cortes": 67,
+     "lam2": 59,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 1,
+     "n_L": 70,
+     "sin_cadena": 2
+    },
+    "jupyter_server": {
+     "aristas_L": 41,
+     "cortes": 12,
+     "lam2": 8,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 0,
+     "n_L": 17,
+     "sin_cadena": 0
+    },
+    "mercadopago": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "mlflow": {
+     "aristas_L": 3159,
+     "cortes": 376,
+     "lam2": 294,
+     "lam4_con_cadena": 10,
+     "lam4_sin_cadena": 4,
+     "n_L": 619,
+     "sin_cadena": 25
+    },
+    "nbconvert": {
+     "aristas_L": 2,
+     "cortes": 2,
+     "lam2": 2,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 2,
+     "sin_cadena": 0
+    },
+    "openai": {
+     "aristas_L": 5649,
+     "cortes": 1154,
+     "lam2": 1084,
+     "lam4_con_cadena": 11,
+     "lam4_sin_cadena": 1,
+     "n_L": 1432,
+     "sin_cadena": 26
+    },
+    "pinecone": {
+     "aristas_L": 99,
+     "cortes": 48,
+     "lam2": 43,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 40,
+     "sin_cadena": 5
+    },
+    "prefect": {
+     "aristas_L": 1597,
+     "cortes": 211,
+     "lam2": 174,
+     "lam4_con_cadena": 3,
+     "lam4_sin_cadena": 1,
+     "n_L": 308,
+     "sin_cadena": 15
+    },
+    "qdrant-client": {
+     "aristas_L": 20,
+     "cortes": 20,
+     "lam2": 20,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 11,
+     "sin_cadena": 0
+    },
+    "safetensors": {
+     "aristas_L": 0,
+     "cortes": 0,
+     "lam2": 0,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 1,
+     "sin_cadena": 0
+    },
+    "sentry-sdk": {
+     "aristas_L": 128,
+     "cortes": 23,
+     "lam2": 19,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 35,
+     "sin_cadena": 1
+    },
+    "sqlalchemy": {
+     "aristas_L": 1378,
+     "cortes": 28,
+     "lam2": 24,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 119,
+     "sin_cadena": 2
+    },
+    "starlette": {
+     "aristas_L": 58,
+     "cortes": 9,
+     "lam2": 7,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 1,
+     "n_L": 15,
+     "sin_cadena": 1
+    },
+    "stripe": {
+     "aristas_L": 6676,
+     "cortes": 939,
+     "lam2": 855,
+     "lam4_con_cadena": 9,
+     "lam4_sin_cadena": 9,
+     "n_L": 1399,
+     "sin_cadena": 35
+    },
+    "tokenizers": {
+     "aristas_L": 13,
+     "cortes": 12,
+     "lam2": 10,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 8,
+     "sin_cadena": 2
+    },
+    "tornado": {
+     "aristas_L": 17,
+     "cortes": 5,
+     "lam2": 3,
+     "lam4_con_cadena": 1,
+     "lam4_sin_cadena": 0,
+     "n_L": 7,
+     "sin_cadena": 0
+    },
+    "twilio": {
+     "aristas_L": 3291,
+     "cortes": 568,
+     "lam2": 394,
+     "lam4_con_cadena": 2,
+     "lam4_sin_cadena": 12,
+     "n_L": 732,
+     "sin_cadena": 120
+    },
+    "uvicorn": {
+     "aristas_L": 18,
+     "cortes": 13,
+     "lam2": 13,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 0,
+     "n_L": 9,
+     "sin_cadena": 0
+    },
+    "wandb": {
+     "aristas_L": 975,
+     "cortes": 142,
+     "lam2": 115,
+     "lam4_con_cadena": 0,
+     "lam4_sin_cadena": 2,
+     "n_L": 219,
+     "sin_cadena": 14
+    }
+   },
+   "resumen": {
+    "cortes": 5780,
+    "lam2": 5074,
+    "lam4_con_cadena": 53,
+    "lam4_sin_cadena": 44,
+    "paquetes": 29,
+    "sin_cadena": 300
+   }
+  }
+ },
+ "fuentes": {
+  "T3": {
+   "anidado": null,
+   "commit_corte": "bf1f580",
+   "cortes": "investigacion-relevo-t3/cortes_t3.json",
+   "grafos": "investigacion-relevo-t3/datos/grafos_t3.json"
+  },
+  "pypi_90": {
+   "anidado": true,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json"
+  },
+  "wheels_29": {
+   "anidado": false,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json"
+  }
+ },
+ "sha256_script": "b8ad68c4dbe741ef814041dc8fa0e7c7cd7678644afb1bf90f1b4af2f13f6c07"
+}

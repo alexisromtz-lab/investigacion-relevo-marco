@@ -14,12 +14,17 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van tres addenda
-  sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van cuatro
+  addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
-  sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), y **M1.3**,
+  sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
   el teorema que explica ese control (`teorema_diamante.py`: `λ ≥ 4` es obligación, no
-  regularidad).
+  regularidad), y **M1.4**, la anatomía de los 47 cortes `λ = 4` sin cadena
+  (`anatomia_lam4.py`) y el nulo de grados preservados (`nulo_grados.py`) que cierra la
+  pregunta abierta de `LEMA` §5.1: el enriquecimiento de `λ = 4` entre cortes sin
+  cadena queda **por debajo** del nulo de grados (`P(≤) = 1/65` en T3, wheels, PyPI y
+  total), no es señal arquitectónica positiva; sólo P1 (`λ = 2`) deja un residuo real
+  de 4–6 puntos sobre el nulo.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -61,6 +66,10 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `control_lam4.json` | su salida (`LEMA` §5.1) |
 | `teorema_diamante.py` | teorema del mínimo: censo de digrafos `n ≤ 4`, censo abstracto `k ≤ 5` y recuento propio del corpus, contrastado con `control_lam4.json` |
 | `teorema_diamante.json` | su salida (`LEMA` §5.2) |
+| `anatomia_lam4.py` | anatomía de los 47 cortes `λ = 4` sin cadena (formas, tamaños, rango de `L`, paquetes) y de los 76 con cadena, por familia |
+| `anatomia_lam4.json` | su salida (`LEMA` §5.1, M1.4) |
+| `nulo_grados.py` | nulo Maslov–Sneppen de grados preservados sobre SCC selladas: muestra estratificada fija, 64 réplicas por paquete, PRNG entero y contraste con `control_lam4.json`/`anatomia_lam4.json` |
+| `nulo_grados.json` | su salida: tasas reales vs nulo por familia y agregado, con `P` exactos (`LEMA` §5.1, M1.4) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -102,9 +111,14 @@ python3.14 -B umbral.py --medir           # compuertas, T2 y T1, escribe umbral_
 python3.14 -B tasa_relay.py               # tasa base por compuerta, escribe tasa_relay.json
 python3.14 -B control_lam4.py            # λ = 4 contra cadena, test exacto (~21 s)
 python3.14 -B teorema_diamante.py        # teorema del mínimo + censos (~28 s)
+python3.14 -B anatomia_lam4.py           # anatomía de los 123 cortes λ = 4 (~30–50 s)
+python3.14 -B nulo_grados.py             # nulo de grados, 64 réplicas (~4.5–5.5 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
+
+`anatomia_lam4.py` y `nulo_grados.py` son deterministas: dos corridas producen JSON
+idénticos byte a byte (`sha256_script` embebido incluido).
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -130,8 +144,9 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
   guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La
   implementación, y `import type`, son de un corte posterior.
-- **No** corre el nulo de grados preservados que decidiría si el enriquecimiento de
-  `λ = 4` en Python (`LEMA` §5.1) es arquitectura o dispersión. Medirlo exige
-  aleatorización reproducible sobre los grafos sellados: es un control aparte, no
-  deuda de este corte.
+- **No** amplía el nulo de M1.4 a todos los paquetes ni a más réplicas: el nulo se
+  corrió sobre una muestra estratificada fija (57 paquetes, 64 réplicas, 10·m swaps)
+  y ya decide la pregunta de `LEMA` §5.1 (el enriquecimiento observado queda por debajo
+  del nulo de grados; P1 conserva un residuo de 4–6 puntos). Quedan fuera la muestra
+  completa y los paquetes con grados rígidos, documentados en `nulo_grados.json`.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
