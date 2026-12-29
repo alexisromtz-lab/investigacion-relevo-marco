@@ -14,8 +14,8 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van diez
-  addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van trece
+  addendas sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
   el teorema que explica ese control (`teorema_diamante.py`: `λ ≥ 4` es obligación, no
@@ -175,6 +175,8 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
 | `CONTRATO_CLI.md` | qué entra y qué no en el futuro CLI de fragilidad (decisión fijada, sin código) |
+| `NOTA_MATEMATICA_M1.md` | nota matemática autocontenida: Lema 1, Teorema 2, Corolarios 3–4, Teorema 5, certificados, estado epistémico y alcance de la novedad |
+| `REGISTRO_MATEMATICO.md` | índice de resultados, commits, hashes, prerregistros, scripts y salidas del corte M1 |
 | `sellar.py` | escribe y verifica `MANIFIESTO.sha256` (`--check`) |
 | `LEEME.md` | este documento |
 | `MANIFIESTO.sha256` | hashes de todo lo anterior |

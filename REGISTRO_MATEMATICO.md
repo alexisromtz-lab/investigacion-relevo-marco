@@ -1,0 +1,278 @@
+# Registro matemático del corte M1
+
+Índice de resultados, commits, scripts certificadores, prerregistros y salidas del
+corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
+(contenido matemático y estado epistémico) y a `LEMA_PUENTE_FUENTE_SUMIDERO.md`
+(desarrollo completo y comandos).
+
+- Corte base: tag `corte-m1-v1` → commit `9523ed7` (`M1: lema del puente certificado y
+  umbral relativo`, 2026-12-28).
+- Addendas M1.1–M1.13: commits `c687e2f` … `b1c1357` (2026-12-28 / 2026-12-29).
+- `HEAD` de referencia de este registro: `b1c1357` (`M1.13: censo de 149 paquetes,
+  anatomía mecánica de lado y cota dc>=3; cierre`).
+- Estado: **sellado localmente**, **no publicado**, **no depositado**
+  (`.zenodo.json` de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`).
+- El tag `corte-m1-v1` **no** se mueve y ningún perímetro sellado externo se toca.
+
+Todos los hashes `sha256` son de archivo completo, salvo los que se citan abreviados
+donde se indica. La verificación global es `PYTHONDONTWRITEBYTECODE=1 python3.14 -B
+sellar.py --check` (RC 0) sobre `MANIFIESTO.sha256`.
+
+---
+
+## 1. Resultados teóricos y certificados
+
+| resultado | estado | script / JSON | evidencia principal |
+|---|---|---|---|
+| Lema 1 (lema del puente): `Cond(L − e)` tiene fuente única `[v]` y sumidero único `[u]` | **teorema demostrado** | `certificado_lema.py` / `certificado_lema.json` | certificado exhaustivo `n = 2..5`: 1,052,740 digrafos, 6,338,272 arcos, 1,355,562 puentes, 0 fallos, veredicto `VERDE`; T3 408/408 |
+| Teorema 2: el lema vale para todo arco, crítico o no | **teorema demostrado** | `certificado_lema.py` / `certificado_lema.json` | los 6,338,272 arcos incluyen los no críticos; 0 fallos |
+| Corolario 3: `λ(e) ≥ 2` para todo puente | **teorema demostrado** | `certificado_lema.py` | `[u] ≠ [v]` en todo puente; certificado exhaustivo |
+| Corolario 4: todo bloque está en un camino `[v] ⇝ [u]` | **teorema demostrado** | `certificado_lema.py` | fuente y sumidero únicos en DAG finito |
+| Teorema 5: corte sin cadena ⇒ `λ ≥ 4`; `λ = 4` alcanzable | **teorema demostrado** | `teorema_diamante.py` / `teorema_diamante.json` | `k ≤ 3` sin cadena = 0; `k = 4`: 24/216 con testigo diamante; `n ≤ 4`: 11,912 cortes, 0 con `λ < 4` sin cadena; corpus 6,775 cortes, 0 |
+| Equivarianza de T2 | **teorema + verificación exacta** | `umbral.py` / `umbral_relativo.json` | `G'` con satélite mutuo por vértice; 149 paquetes, 21,672 nodos, 11,796 SCC, 0 fallos; calibración 6,775/6,775 bajo `Abs(2)` |
+| P3 (fuente/sumidero únicos, 100 %) | **identidad estructural** (Lema 1) | `certificado_lema.json` | ya no cuenta como evidencia empírica |
+| P5 (doblar `L` conserva `λ`/`cadena`/`lado`; fuerza relevo) | **identidad con guarda** | `umbral_relativo.json`, `tasa_relay.json` | identidad en la guarda `M > 0 ∧ en_L`; `relay` es compuerta `\|C\| ≥ 2` |
+
+**Tabla del certificado (`certificado_lema.json`).**
+
+| `n` | digrafos | fuertemente conexos | arcos | puentes | fallos |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 1 | 2 | 2 | 0 |
+| 3 | 64 | 18 | 78 | 48 | 0 |
+| 4 | 4,096 | 1,606 | 11,832 | 4,392 | 0 |
+| 5 | 1,048,576 | 565,080 | 6,326,360 | 1,351,120 | 0 |
+| **total** | **1,052,740** | **566,705** | **6,338,272** | **1,355,562** | **0** |
+
+En T3, los 408 cortes cumplen `fuente == [v]` y `sumidero == [u]` con el instrumento
+real (`geometria.scc_ids` y `geometria.condensacion`).
+
+**Umbral relativo (`umbral_relativo.json`, `tasa_relay.json`).**
+
+- 16 compuertas: 12 homogéneas (`|C| ≥ 1` y 11 relativas `|C| ≥ ⌈τ|L|⌉`, `τ` de
+  `1/100` a `1/2`) y 4 absolutas `|C| ≥ 2, 3, 4, 5`.
+- Bajo las 12 homogéneas, T2 no rompe ninguna de las 6,775 filas y dobla exactamente
+  los cuatro escalares.
+- Bajo `|C| ≥ 2`, T2 rompe 6,700/6,775 filas (98.89 %; T3 394/408 = 96.56 %); bajo
+  `|C| ≥ 3, 4, 5` rompe 74, 105 y 56 filas.
+- `relay` base: 6,775/6,775 bajo `|C| ≥ 1` (T3 408); 75 bajo `|C| ≥ 2` (T3 14); 42 bajo
+  `|C| ≥ 1/2|L|`.
+- Conclusión: la "destrucción del 96.6 % del relevo" es un artefacto de la compuerta
+  absoluta `|C| ≥ 2`, no una medida de fragilidad.
+
+---
+
+## 2. Línea de commits y adds
+
+| hito | commit(s) | aporte | prerregistro | estado epistémico |
+|---|---|---|---|---|
+| **M1** | `9523ed7` (tag `corte-m1-v1`) | Lema 1, certificado exhaustivo, umbral relativo, contrato de medida | — | teorema + identidad + artefacto metodológico |
+| **M1.1** | `c687e2f` | `CONTRATO_CLI.md`; precisión del mínimo `λ` de P2 y del truncado de `d2` | — | documental |
+| **M1.2** | `e456554` | `control_lam4.py/json`: dónde aparece `λ = 4` y con qué frecuencia (6,775 cortes; 123 `λ = 4`: 76 con cadena, 47 sin; T3 8 con cadena, 0 sin; test exacto hipergeométrico) | — | control empírico descriptivo |
+| **M1.3** | `1587fba` | `teorema_diamante.py/json`: teorema del mínimo (`sin cadena ⇒ λ ≥ 4`) y tres censos independientes | — | **teorema demostrado** + verificación exacta |
+| **M1.4** | `f7a060a` | `anatomia_lam4.py/json`: anatomía de los 47 `λ = 4` sin cadena y 76 con cadena; `nulo_grados.py/json`: nulo Maslov–Sneppen de grados preservados (57 paquetes, `R = 64`, semilla 20261228, `10·m` swaps) | — (control documentado en `LEMA` §5.1) | contraste empírico |
+| **M1.5** | `83c6a66` | `control_cola_pesada.py/json`: top-5 de wheels_29 (`twilio`, `stripe`, `prefect`, `wandb`, `pinecone`; 1,908 cortes) contra el nulo; `cruce_p1_hojas.py/json`: 344 enlaces de Pestaña 7, 507 arcos hoja confirmados en grafo sellado (8.60 % del `λ = 2` del corpus) | — (control documentado en `LEMA` §5.1) | contraste empírico |
+| **M1.6** | `806ac76` | `residuo_lam2_dc.py/json`: 5,891 cortes `λ = 2` por `dc` y firma `(in, out)`; reconciliación P7 vs wheels_29; correspondencia exacta con `M` de incidencia (`tr(M) = pure2 = 21`, `Σ_{i≠j} M_ij = chains = 946`, `leaves = 967`) | — (control documentado en `LEMA` §5.1) | contraste empírico + identidad de conteo |
+| **M1.7** | `21c10bf` → `43b1cc9` | cinco hipótesis pendientes y compuerta B | `PREREGISTRO_M1_7.md` | contrastes prerregistrados |
+| **M1.8** | `a5df7a7` → `1e7ad7f` | residuo doble de M1.7 sobre los 39 paquetes libres de M1.4 | `PREREGISTRO_M1_8.md` | contrastes prerregistrados |
+| **M1.9** | `55640d1` → `9801e32` | segundo nivel de la compuerta B: grados exactos `(i,o)`, `L_e`, `D_e`, `E`, `W`, `Q` | `PREREGISTRO_M1_9.md` | contrastes prerregistrados |
+| **M1.10** | `6835ec5` → `b77caec` | nulo emparejado por selección sobre los 14 paquetes de wheels_29 excluidos de M1.4 | `PREREGISTRO_M1_10.md` | contraste prerregistrado |
+| **M1.11** | `597a99e` → `ec33ef6` | polaridad de `lado` y reversión por escala en 57 paquetes (4,183 cortes reales) | `PREREGISTRO_M1_11.md` | contraste prerregistrado |
+| **M1.12** | `da8b453` → `abf6f32` | nulo extendido a 71 paquetes; escala, concentración de grado y unidad de paquete | `PREREGISTRO_M1_12.md` | contraste prerregistrado |
+| **M1.13** | `7580ff4` → `b1c1357` | censo de los 149 paquetes (9,536 réplicas), anatomía mecánica de `lado` en `λ = 2`, cota `λ = 4 ⇒ dc ≥ 3` | `PREREGISTRO_M1_13.md` | identidades/cotas exactas + contrastes de muestra |
+
+### 2.1 Resumen de veredictos M1.7–M1.13
+
+Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
+
+- **M1.7** (`43b1cc9`): `H_SIGNATURE_M` `VALIDADA` (29/29 paquetes, identidad de
+  conteo); `H_6_NOFORZADOS` `NO_FORZADO` (`T = 6`, media nula 1.8125, `p_ge = 1/65`);
+  `H_DC2_FAMILIA` `RECHAZA` (`wheels_29` `rho = +0.209609`, `p_le = 3505/4097`);
+  `H_ABS2_NULO` `FORZADA_POR_GRADOS` (real 99.760937 %, mediana nula 99.9037 %);
+  `H_LAMBDA4_CON` `DEPENDIENTE_DEL_AMBITO`; compuerta B
+  `ASIMETRIA_NO_FORZADA_POR_GRADOS` (`D = −809` real, nulo medio `−695.046875`,
+  `p_le = 1/65`).
+- **M1.8** (`1e7ad7f`): `H_PURE2_M14` `COMPATIBLE_CON_GRADOS` (`T = 9`, media nula
+  8.703125, `p_ge = 31/65`); `H_RESIDUO_LAM2_M14` `COMPATIBLE_CON_GRADOS` (`T = 10`,
+  media nula 3.65625, `p_ge = 2/65`); `H_RESIDUO_PURE2` `COMPATIBLE_CON_GRADOS`
+  (`J = 28`, media nula 21.0625, `p_ge = 9/65`); solape `SOLAPE_NO_EXCESIVO`
+  (`O = 2`, `P = 2962/9139`).
+- **M1.9** (`9801e32`): `H_B_EXCESO` `EXCESO_DE_GRADO_NO_FORZADO_POR_GRADOS`
+  (`E = 6,084` real, media nula 4,837.28125, `p_ge = 1/65`); `H_B_ASIM_PONDERADA`
+  `ASIMETRIA_PONDERADA_NO_FORZADA_POR_GRADOS` (`W = −722` real, media nula
+  `−448.28125`, `p_le = 1/65`; `D_{e=1}` extremo `p_le = 1/65`, `D_{e≥2}`
+  compatible `p_le = 4/65`); `H_B_MEZCLA`
+  `MEZCLA_CONCENTRADA_NO_FORZADA_POR_GRADOS` (`Q = 736,823` real, media nula
+  538,161.453125, `p_ge = 1/65`). Señal concentrada en wheels_29.
+- **M1.10** (`b77caec`): `1` `DEFICIT_LAMBDA4_CON_NO_EXPLICADO_POR_SELECCION`
+  (real `7/954 = 0.007337`, media nula seleccionada 0.023561, rango
+  `[0.016341, 0.038797]`, `p_le = 1/65`); `2`
+  `CONCENTRACION_EN_CON_NO_EXPLICADA_POR_SELECCION` (`p_le = 1/65`);
+  `3`–`5` `COMPATIBLE_CON_SELECCION` (entre ellos la tasa sin cadena de P2:
+  media nula seleccionada 0.071386, `p_ge = 2/65`); `6`
+  `EXCESO_NO_EXPLICADO_POR_SELECCION` (P1, `p_ge = 1/65`); `7`
+  `SUPRESION_CONCENTRADA_EN_CON_SOSTENIDA` (`R_cs_sel = 2.940847`). Sólo 44/64
+  réplicas coinciden en conjunto con el top-5 observado, 3 en orden.
+- **M1.11** (`ec33ef6`): primario `H_LADO_LAMBDA2_WHEELS`
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS`; secundarios `1_D_sin_wheels_29` y
+  `2_D_long_wheels_29` `CONTRASTE_MAYOR_QUE_GRADOS`; `3_p_sin_wheels_29` y
+  `4_p_long_wheels_29` `POLARIDAD_MAS_FORWARD_QUE_GRADOS`; `5_p_lam2_T3` y
+  `6_p_lam2_pypi_90` `COMPATIBLE_CON_GRADOS`; `7_p_lam2_agregado`
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS`; `8_D_sin_agregado` y `9_D_long_agregado`
+  `CONTRASTE_MAYOR_QUE_GRADOS`.
+- **M1.12** (`abf6f32`): primario `H_WHEELS_SIN_GIGANTES`
+  `POLARIDAD_MAS_FORWARD_QUE_GRADOS`; gigantes `anthropic`/`openai`
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS`; wheels_29 completo
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS`; wheels chicos (23) `POLARIDAD_MAS_FORWARD_QUE_GRADOS`;
+  rango grandes vs chicos `COMPATIBLE_CON_RANGO`; asociación de escala positiva en
+  57 paquetes (`n`, `m`, densidad) y en wheels_29 para densidad
+  (`ASOCIACION_POSITIVA`), compatible con permutación para `n`/`m` en wheels_29;
+  concentración vs nulo `CONCENTRACION_ASOCIADA_NEGATIVA` (3 covariables);
+  concentración vs residuo `RESIDUO_ASOCIADO_COMPATIBLE` (3 covariables).
+- **M1.13** (`b1c1357`): primario `H_CENSO_149_POLARIDAD`
+  `COMPATIBLE_CON_GRADOS` (`p_lam2 = −479/5891 = −0.081310`, media nula
+  `−0.073993`, rango `[−0.083104, −0.066472]`, `p_le = 3/65`); `2_p_lam2_wheels_29`
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS` (`p_le = 1/65`); `7_p_sin_cadena_149`
+  (`49/71`) y `8_p_long_con_cadena_149` (`118/529`)
+  `POLARIDAD_MAS_FORWARD_QUE_GRADOS` (`p_ge = 1/65`); `9`/`10` (`λ = 4` con/sin
+  cadena) `COMPATIBLE_CON_GRADOS`; `11_anatomia_lado_lam2_149` `ANATOMIA_EXACTA`;
+  `12_identidad_mecanica_lam2_149` `IDENTIDAD_MECANICA_EXACTA`;
+  `13_anatomia_lado_lam2_nulo_149` `ANATOMIA_EN_NULO_EXACTA`;
+  `14_anatomia_lambda4_dc_ge3_149` `COTA_DC_LAMBDA4_EXACTA` (real: 123 cortes
+  `λ = 4`, `dc_min = 3`, 0 violaciones; nulo: 13,448 cortes `λ = 4`, `dc_min = 3`,
+  0 violaciones). Todos los `1`–`6` de polaridad `λ = 2` por ámbito son compatibles
+  salvo wheels_29. El resto de secundarios y los agregados exactos están en
+  `hipotesis_m1_13.json`; `validaciones` y `secundarios` no tienen fallos.
+
+Ninguno de M1.4–M1.13 se promueve a ley empírica: **P1 y P2 siguen siendo las dos
+únicas leyes empíricas** (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5).
+
+---
+
+## 3. Hashes de scripts y salidas
+
+### 3.1 Núcleo y certificados base
+
+| archivo | sha256 | commit de origen |
+|---|---|---|
+| `geometria.py` | `b905415e3e719e4d11cf61a315c6969a153035a4730a6007638e8cc5b69636ef` | `9523ed7` |
+| `exacto.py` | `68a38bff923f7b81932f58d27010284389db79a2aa04e33b41dfcd4ea0f00f8d` | `9523ed7` |
+| `marco.py` | `053188c5a1de3883cc855a1dbd6bae2af0fb76c3bcaa617c77bd0b537b45e6d1` | `9523ed7` |
+| `certificado_lema.py` | `1d573cef02e62ea80d62383e325b2aa6d7b5bfc089cc910ea306473c00fbadcf` | `9523ed7` |
+| `certificado_lema.json` | `d881530e35f534659ca15206772dd55bfdef7f5183c8808a3d63c254205810ee` | `9523ed7` |
+| `umbral.py` | `3fd2fbcdb1e3020e43e484d9269f86058519a0ab9e9d56d989d7d4b94e49365f` | `9523ed7` |
+| `umbral_relativo.json` | `255a31a175635f70b58eeaa5fedb2dcb5a7635bc301d720ecb7eb300c8390ae9` | `9523ed7` |
+| `tasa_relay.py` | `e39cb653a659f51c5bae6753fff592bf6950b5fc89011d33c83dd26318f6d1dd` | `9523ed7` |
+| `tasa_relay.json` | `b89c0e01d6c4076d15e417e83cc1ca4958a77a596caec709d18999996da01d5f` | `9523ed7` |
+| `t1_fugas.py` | `478a7d04d938019de04d06ac8a5b2027af091cf17fd8ad438e9f5293d36db9ab` | `9523ed7` |
+| `t1_fugas.json` | `f1fa0a2d654895794e75399fab13bed16c963caf7619d4403365578099400033` | `9523ed7` |
+| `informe_umbral.py` | `1937db74fdafd30fe3063ae3e037ce5fb83160df4e20c6610b7f674c4a151c1d` | `9523ed7` |
+| `sellar.py` | `42038224c99ac45eceeab6dbb7b0a7423d2b51c80d453a7ee4d6a2e312130003` | `9523ed7` |
+| `control_lam4.py` | `d6900a00e55e50cdf0adb558b67cec8df123f3a75afad312ca22189f5aa1b612` | `e456554` |
+| `control_lam4.json` | `5e250eca457c7ae0de82d5bd6c131540e5ccc5a41e2976fafd6d3859912f492e` | `e456554` |
+| `teorema_diamante.py` | `46fe940bc967d58996f35650702278cbc0999ab4f261c1c70fd13baded4aec12` | `1587fba` |
+| `teorema_diamante.json` | `c89c837cca64562f66cc1dff9a5e788ce05ab53e1b58bcaa70cd135bec80e5ee` | `1587fba` |
+| `anatomia_lam4.py` | `b8ad68c4dbe741ef814041dc8fa0e7c7cd7678644afb1bf90f1b4af2f13f6c07` | `f7a060a` |
+| `anatomia_lam4.json` | `696d284da1fec4415743a19b39ebc2059058ad1fbf79cb3aa84b7ffabe44be4f` | `f7a060a` |
+| `nulo_grados.py` | `3dc69e6103df918ea113e91eacdbcaf7779029ea2c708598a0b1d467a4a73504` | `f7a060a` |
+| `nulo_grados.json` | `f1f82d328e59f385046b5fc3bd9795cc20ea31227a2300f2e2c6344fd1d43674` | `f7a060a` |
+| `control_cola_pesada.py` | `3a0f50835f6500739429e4e8875102b02fcc9b6386994df46a42a13b90073d68` | `83c6a66` |
+| `control_cola_pesada.json` | `d95e9ae3d4137eea7bd8258903f87e7db3962dc42e228df413a633311f846d38` | `83c6a66` |
+| `cruce_p1_hojas.py` | `e93b2aebd194033ec4a4718ba4c01bf46be2365cc2e07a8983d2375a452e12c2` | `83c6a66` |
+| `cruce_p1_hojas.json` | `baf8f02ffc0c9846c3a2f173d1dbf463aabf4c480de98f03e053e6ea590685b3` | `83c6a66` |
+| `residuo_lam2_dc.py` | `08dd3113a38aca691104d3a415aa6cca6b40f488061ba2fc2d60caeed793be4d` | `806ac76` |
+| `residuo_lam2_dc.json` | `85287810227abcbce7bccf476da38747717e5482b3190283ada02701291d44bb` | `806ac76` |
+
+### 3.2 Addendas prerregistradas (M1.7–M1.13)
+
+| hito | prerregistro | commit prerreg. | sha256 prerregistro | script | sha256 script | JSON | sha256 JSON | commit resultado |
+|---|---|---|---|---|---|---|---|---|
+| M1.7 | `PREREGISTRO_M1_7.md` | `21c10bf` | `f7351362bec2b6a37605b9c94593e07eefee0fc0701b2f8117c0bbc820bed800` | `hipotesis_m1_7.py` | `20505595ad2a3ed01770f5aa30eeb2f04b0d061d0a55140ad2e4c95946dba476` | `hipotesis_m1_7.json` | `2967721de353e8a004455ee692368ab7a232f8d5cb59ef5cb6c548e271183182` | `43b1cc9` |
+| M1.8 | `PREREGISTRO_M1_8.md` | `a5df7a7` | `192268ff7e0c9887493044ecbbe88b70db528464c4e6e4f5ba09f732a7b43090` | `hipotesis_m1_8.py` | `70c9d8dd46099e8bc41c81b1177e9e0f2df17befefd2c1390d0133959da8fd24` | `hipotesis_m1_8.json` | `4ac1175591a71089d233c4e22bfb5bff844c1898e633abbf9af7b7808a29034c` | `1e7ad7f` |
+| M1.9 | `PREREGISTRO_M1_9.md` | `55640d1` | `21aab602004b6887417116eb9300dfd449ba32cf9b2659a590dfa8ddd47ab0c9` | `hipotesis_m1_9.py` | `5b5e53c9eda6bb3b0d98f626e75d6448fbccddd1e76614e5ad18c80c40997903` | `hipotesis_m1_9.json` | `868e7dc19f28e1e2e1f45e91b9362bea379e5e15c46523c355c5ccdd1d82b795` | `9801e32` |
+| M1.10 | `PREREGISTRO_M1_10.md` | `6835ec5` | `6ff6d854716aeb25a5568f95bd870b11526a39844b3d2d0e057daeafd2ad09d0` | `hipotesis_m1_10.py` | `56eb49f856cefa6bdbebaa41156985acd356181b4f0ae19bbee81de672a19301` | `hipotesis_m1_10.json` | `9141c755ae42ea75855ca838e232b2e468aa2c69c6a07243a58ed8cba7573724` | `b77caec` |
+| M1.11 | `PREREGISTRO_M1_11.md` | `597a99e` | `bc6d096855994bc068f1657bd23747f8dc52bce5acc1367aa271215c7204098d` | `hipotesis_m1_11.py` | `983e5cdc096c2befef70b72f8332b743d29fa36df9e2f2a78251e6a0e4740c8f` | `hipotesis_m1_11.json` | `089458c5f27e15fad93d09e8429e8dc2758a5d27970c577609f5ff3450f2533c` | `ec33ef6` |
+| M1.12 | `PREREGISTRO_M1_12.md` | `da8b453` | `2a9e39e637b129736889104a7ca07dc2e5f035d1725b0ec8141edbbc9591ae31` | `hipotesis_m1_12.py` | `2e28bcfde6f7f2aaf3955d555ddf6cd95d6ab5dfbbf42df33f90a5f59513546d` | `hipotesis_m1_12.json` | `7e817a7c8c3168448466341883904ed1edb03a8b9507e86f52d0bba29aff801a` | `abf6f32` |
+| M1.13 | `PREREGISTRO_M1_13.md` | `7580ff4` | `faf87aaf7ed6b1c59ed6ffbdb35b89984f639706077d9f1211c3a8acb53251e6` | `hipotesis_m1_13.py` | `32ba91bbedca2bcc4016d14c30c41b08bf745fd5ceb54f73c1a3a47fead7e853` | `hipotesis_m1_13.json` | `1859147f73d3ce2e3e3b25a0b260d237314d0fd2b683fe1a51efaddcabc6f824` | `b1c1357` |
+
+Cada `hipotesis_m1_N.json` embebe el `sha256` de su script en `sha256_script` y cita
+su prerregistro en `preregistro.sha256`. Las validaciones de cada addenda reproducen
+exactamente los JSON previos que reutilizan y terminan con 0 fallos. Los JSON de
+`anatomia_lam4`, `nulo_grados`, `control_cola_pesada`, `cruce_p1_hojas`,
+`residuo_lam2_dc`, `teorema_diamante` y `certificado_lema` también embeben
+`sha256_script`; los JSON base del sello `9523ed7` (`umbral_relativo`, `tasa_relay`,
+`t1_fugas`, `control_lam4`) se verifican vía `MANIFIESTO.sha256`.
+
+Los hashes completos de los `.md` (`LEMA_PUENTE_FUENTE_SUMIDERO.md`,
+`UMBRAL_RELATIVO.md`, `CONTRATO_CLI.md`, `LEEME.md`, `NOTA_MATEMATICA_M1.md`,
+`REGISTRO_MATEMATICO.md`) y de este mismo archivo se consultan en
+`MANIFIESTO.sha256`; el sello cubre todos los archivos versionables del directorio.
+
+---
+
+## 4. Convenciones de verificación y sellado
+
+1. **Aritmética exacta.** Sólo `int` y `fractions.Fraction` en scripts y JSON; cero
+   `float`, cero `decimal`, cero red en la medición, cero reloj dentro de los
+   artefactos.
+2. **Determinismo.** Cada script de addenda produce byte a byte el mismo JSON en dos
+   corridas (incluido `sha256_script`); sin rutas absolutas locales en los JSON
+   (todas las fuentes se citan por ruta relativa).
+3. **Prerregistro.** Toda hipótesis nueva (M1.7–M1.13) se escribió y commiteó antes
+   de medir (`PREREGISTRO_M1_N.md` en un commit anterior al del contraste).
+4. **Sello.** `MANIFIESTO.sha256` cubre todos los archivos versionables salvo
+   `.gitignore` y el propio manifiesto; se escribe con
+   `PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py` y se verifica con
+   `sellar.py --check` (RC 0).
+5. **Perímetros.** Sólo lectura sobre los frentes externos; no se escriben hits,
+   tags ni commits fuera de `~/investigacion-relevo-marco`. El tag `corte-m1-v1`
+   permanece en `9523ed7`.
+6. **Estado epistémico.** Tabla completa en `NOTA_MATEMATICA_M1.md` §4. Los
+   contrastes de M1.4–M1.13 son resultados de muestra/prerregistrados; sólo P1 y P2
+   son leyes empíricas, y P2 sólo en su tasa.
+
+## 5. Reproducción
+
+```sh
+cd ~/investigacion-relevo-marco
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B certificado_lema.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B teorema_diamante.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --calibrar
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --medir
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B tasa_relay.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B control_lam4.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B anatomia_lam4.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B nulo_grados.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B control_cola_pesada.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B cruce_p1_hojas.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B residuo_lam2_dc.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_7.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_8.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_9.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_10.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_11.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_12.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_13.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
+```
+
+`certificado_lema.py --n 4` permite revisar el certificado exhaustivo en ~0.2 s;
+`--n 5` es el paso caro (`2^20` digrafos). Los tiempos de referencia de cada
+addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar que el
+`PREREGISTRO_M1_N.md` y su script sigan teniendo los hashes de §3.2.
+
+## 6. Límites y diferidos
+
+- **No publicado ni depositado.** No hay DOI ni Zenodo; el depósito queda diferido a
+  instrucción explícita.
+- **No re-extraído `import type`.** El extractor `extraer_ts.py` sigue aceptando
+  `import type`; corregirlo cambia `grafos_t3.json` y todos los números, es un corte
+  aparte.
+- **No hay CLI implementado.** Sólo existe su contrato (`CONTRATO_CLI.md`).
+- **Sin validación fuera de muestra.** Los contrastes comparten el corpus sellado y
+  el nulo de grados tiene `R = 64` (suelo `1/65`); los secundarios no llevan
+  corrección de multiplicidad.
+- **Identidades de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
+  `λ = 4 ⇒ dc ≥ 3` se verificaron exactamente en censo y nulo, pero no se enuncian
+  como teoremas generales para todo digrafo.
+- **Pendiente externo.** La corrección `25 → 40` en `~/platino-labs/AGENTS.md` sigue
+  diferida y fuera de este corte.

@@ -1,0 +1,416 @@
+# Nota matemática del corte M1
+
+## Lema del puente, teorema del mínimo y estado epistémico
+
+Este documento sintetiza el contenido matemático del corte **M1** de la línea de
+relevo. Es autocontenido: fija la notación, enuncia y demuestra los resultados
+teóricos, describe la certificación exacta y separa explícitamente lo que es
+**teorema**, lo que es **identidad estructural**, lo que es **ley empírica** y lo
+que es **observación de muestra**.
+
+- Corte base: tag `corte-m1-v1`, commit `9523ed7` (`M1: lema del puente certificado
+  y umbral relativo`).
+- Cierre de datos y addendas: `HEAD` de referencia `b1c1357` (`M1.13: censo de 149
+  paquetes, anatomía mecánica de lado y cota dc>=3; cierre`).
+- Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
+- Reproducción y límites operativos: `LEEME.md` §4–§6.
+
+Este documento no publica ni deposita nada, no modifica perímetros sellados y no
+introduce resultados nuevos fuera de los commits citados.
+
+---
+
+## 1. Convenciones y definiciones
+
+Sea `G = (V, E)` un digrafo finito, sin auto-lazos. Sea `L ⊆ V` un subconjunto
+fuertemente conexo no vacío y `E[L]` el conjunto de arcos de `E` con ambos extremos
+en `L`. Para un arco `e = (u, v) ∈ E[L]`, dirigido del extremo inicial `u` (cola) al
+extremo final `v` (cabeza), se denota
+
+- `L − e = (L, E[L] \ {e})`;
+- `[w]` la componente fuertemente conexa (SCC) de `w` en `L − e`;
+- `Cond(L − e)` el digrafo de bloques (condensación), con un arco `[a] → [b]`
+  si existe un arco `a → b` en `L − e` con `a` y `b` en bloques distintos;
+- `x ⇝ y` la existencia de un camino dirigido de longitud `≥ 0` en el digrafo
+  indicado.
+
+Un arco `e = (u, v) ∈ E[L]` es **puente** (o **arco crítico** de `L`) si `u` no
+alcanza a `v` en `L − e`. En la convención sellada del corte, un corte es un puente
+de la SCC `L` elegida por el marco, y `λ(e) = |SCC(L − e)|` es el número de bloques
+de la condensación.
+
+Para la lectura empírica se usan además:
+
+- `cadena = True` si `Cond(L − e)` tiene un único orden topológico, es decir, si en
+  todo paso de Kahn hay a lo sumo una fuente libre; de otro modo `cadena = False`.
+  Un corte **sin cadena** es aquel con `cadena = False`.
+- `M` es el bloque dominante de `L − e` que compite con la mayor SCC externa bajo
+  la compuerta `|C| ≥ 2`; `dc = |L − M|` si `M` queda dentro de `L` y `dc = |L|` si
+  `M` queda fuera.
+- `lado` es `forward_only` si el extremo inicial `u` del puente queda en `M`,
+  `return_only` si queda el extremo final `v`, y `both` en los demás casos
+  (incluido exilio o empate); es la convención sellada de `marco.desglose`.
+- Para `λ = 2` y `dc = 1`, el nodo perdido `w` tiene una **firma**
+  `(in_L(w), out_L(w))` —grados en `L`, no en `L − e`—. La firma `(1,1)` se divide
+  en dos subtipos que no deben confundirse:
+  - `2_ciclo`, si `pred(w) = succ(w)`;
+  - `cadena_simetrica`, si `pred(w) ≠ succ(w)`.
+- `Abs(2)` es la compuerta `|C| ≥ 2`; `C2` es el mayor bloque perdido que pasa la
+  compuerta; `relay = (C2 > 0)` y `terminal = (C2 = 0)`.
+
+La firma `(1,1)` **no** es sinónimo de `2_ciclo` ni de una tangente: es sólo el par
+de grados `(1,1)`, y se reparte entre `2_ciclo` y `cadena_simetrica`.
+
+---
+
+## 2. Resultados teóricos
+
+### 2.1 Lema 1 (lema del puente)
+
+> **Lema 1.** Sea `e = (u, v) ∈ E[L]` un puente de `L`. Entonces
+> `Cond(L − e)` tiene exactamente una fuente, el bloque `[v]`, y exactamente un
+> sumidero, el bloque `[u]`.
+
+**Demostración.**
+
+**Paso A.** `v ⇝ u` en `L − e`.
+Como `L` es fuertemente conexo, en `L` hay un camino `v ⇝ u`. Si no usa `e`, el
+enunciado es inmediato. Si lo usa, sea `v ⇝ u → v ⇝ u` su descomposición en la
+**primera** aparición de `e`; el prefijo `v ⇝ u` no usa `e` y por tanto es un camino
+en `L − e`.
+
+**Paso B.** Para todo `w ∈ L`, existe un camino `w ⇝ u` en `L − e`.
+En `L` hay un camino `w ⇝ u`. Si usa `e`, el prefijo hasta la primera aparición de
+`e` termina en `u` y no usa `e`; de nuevo es un camino en `L − e`.
+
+**Paso C.** Para todo `w ∈ L`, si `u ⇝ w` en `L − e`, entonces `w ∈ [u]`.
+Por el paso B aplicado a `w`, se tiene `w ⇝ u` en `L − e`; junto con `u ⇝ w`, ambos
+vértices están en la misma SCC de `L − e`.
+
+**Paso D.** `[u]` es sumidero.
+Si existiera un arco `a → b` de `L − e` con `a ∈ [u]` y `b ∉ [u]`, de `u ⇝ a` se
+seguiría `u ⇝ b`, y el paso C daría `b ∈ [u]`, contradicción. No hay arcos de
+`L − e` que salgan de `[u]` hacia otro bloque.
+
+**Paso E.** `[u] ≠ [v]`.
+Si fueran iguales, habría un camino `u ⇝ v` en `L − e`, contra la definición de
+puente.
+
+**Paso F.** `[v]` es fuente.
+Supongamos un arco `a → b` de `L − e` con `b ∈ [v]` y `a ∉ [v]`. De `a → b ⇝ v` se
+obtiene `a ⇝ v`. Por el paso A, `v ⇝ u` en `L − e`. Además `u ⇝ a` en `L − e`: el
+camino `u ⇝ a` de `L` o bien no usa `e`, o bien es de la forma
+`u ⇝ u → v ⇝ a`, y su prefijo no usa `e`. Componiendo, `v ⇝ u ⇝ a`, y entonces
+`a ∈ [v]`, contradicción.
+
+**Paso G.** `[v]` alcanza a todo bloque.
+Sea `w ∈ L`. En `L` hay un camino `v ⇝ w`. Si no usa `e`, ya es un camino en
+`L − e`. Si usa `e`, sea `v ⇝ u → v ⇝ w` la descomposición en la primera aparición
+de `e`: el prefijo `v ⇝ u` no usa `e` y el sufijo `v ⇝ w` usa una aparición menos de
+`e`. Por inducción sobre el número de apariciones de `e`, existe siempre un camino
+`v ⇝ w` en `L − e`.
+
+**Paso H.** Unicidad de la fuente.
+Sea `S` otra fuente de `Cond(L − e)`, `S ≠ [v]`, y `w ∈ S`. Por el paso G,
+`[v] ⇝ S`. Si el camino tuviera longitud `≥ 1`, `S` recibiría un arco y no sería
+fuente. Luego `S = [v]`.
+
+**Paso I.** Unicidad del sumidero.
+Sea `T` otro sumidero, `T ≠ [u]`, y `w ∈ T`. Por el paso B, `w ⇝ u` en `L − e`,
+luego `T ⇝ [u]`. Si el camino tuviera longitud `≥ 1`, saldría un arco de `T` y no
+sería sumidero. Luego `T = [u]`. ∎
+
+### 2.2 Teorema 2 (validez para todo arco)
+
+> **Teorema 2.** El lema vale para todo arco `e ∈ E[L]`, crítico o no. Si `e` no es
+> crítico, `L − e` sigue siendo fuertemente conexo y `Cond(L − e)` tiene un solo
+> bloque, que es a la vez `[u]` y `[v]`.
+
+**Demostración.** El paso A no usa la criticalidad: `v ⇝ u` en `L − e` se obtiene
+igual para todo `e`. Si `e` no es crítico, por definición `u ⇝ v` en `L − e`; junto
+con `v ⇝ u`, `L − e` es fuertemente conexo. Su condensación tiene entonces un único
+bloque, `L`, que coincide con `[u]` y con `[v]`, y es a la vez fuente y sumidero
+únicos. ∎
+
+### 2.3 Corolarios 3 y 4
+
+> **Corolario 3.** `λ(e) = |SCC(L − e)| ≥ 2` para todo puente. En particular
+> `λ = 1` no existe para un puente.
+
+**Demostración.** Si `e` es puente, el paso E da `[u] ≠ [v]`; hay al menos dos
+bloques. ∎
+
+> **Corolario 4.** Todo bloque de `L − e` está en un camino dirigido de `[v]` a
+> `[u]`. El reparto del abanico es siempre un embudo entre la cola y la cabeza del
+> puente.
+
+**Demostración.** Por los pasos G y H, `[v]` es la única fuente de `Cond(L − e)` y
+alcanza a todo bloque. Por los pasos B e I, `[u]` es el único sumidero y todo bloque
+alcanza a `[u]`. En un DAG finito, todo vértice es alcanzable desde alguna fuente y
+alcanza algún sumidero; aquí ambos son únicos, de modo que todo bloque está en un
+camino `[v] ⇝ [u]`. ∎
+
+### 2.4 Teorema 5 (mínimo `λ = 4` para cortes sin cadena)
+
+> **Teorema 5.** Sea `D = Cond(L − e)`, un DAG de `k` bloques, y `D'` el digrafo `D`
+> más el arco `[u] → [v]` (la imagen de `e`). Entonces `D'` es fuertemente conexo,
+> porque `L` lo es y todo camino de `L` se proyecta en `D'`. Si `k ≤ 3`, `D` es una
+> cadena. Luego
+>
+> **corte sin cadena ⇒ `λ ≥ 4`**,
+>
+> y `λ = 4` es alcanzable.
+
+**Demostración.** Por el Lema 1, `D` tiene una sola fuente `[v]`, un solo sumidero
+`[u]`, y `D'` se obtiene añadiendo el arco `[u] → [v]`. Se razona por casos sobre
+`k`.
+
+- `k = 1`: `D` es un único bloque; el orden topológico es trivialmente único.
+- `k = 2`: para que `D'` sea fuertemente conexo, `D` debe contener el arco
+  `[v] → [u]`, y añadir `[u] → [v]` cierra el 2-ciclo. `D` es una cadena de dos
+  bloques.
+- `k = 3`: `D'` fuerte exige un ciclo que pase por los tres bloques, es decir un
+  camino de dos arcos en `D` cerrado por el arco añadido. Cualquier otra forma deja
+  dos fuentes o dos sumideros, y un solo arco no puede arreglar ambas cosas sin
+  fusionar bloques. Por tanto `D` es una cadena de tres bloques.
+- `k = 4`: aparece el primer testigo, el **diamante**
+  `0 → 1, 0 → 2, 1 → 3, 2 → 3`, cerrado con `3 → 0`. Los bloques intermedios `1` y
+  `2` son incomparables; el orden topológico no es único y `D` no es una cadena.
+
+Así, `k ≤ 3` fuerza cadena, y el diamante prueba que la cota `λ ≥ 4` es ajustada. ∎
+
+### 2.5 Relación con la literatura y alcance de la novedad
+
+El Lema 1 es una proposición elemental sobre arcos críticos de un digrafo
+fuertemente conexo. Se relaciona con la teoría clásica de **puentes fuertes**
+(*strong bridges*) y con la estructura de **dominadores** en digrafos; no se
+reclama prioridad ni novedad de la proposición general. El Teorema 5 es una
+enumeración elemental de DAGs con `k ≤ 3` y un arco de cierre; tampoco se reclama
+novedad teórica para esa enumeración.
+
+El valor diferencial de este corte no está en la originalidad de los enunciados,
+sino en cuatro aportaciones reproducibles:
+
+1. una demostración completa y legible que cubre también los arcos no críticos;
+2. un **certificado exhaustivo** para todos los digrafos fuertemente conexos con
+   `n ≤ 5`, con una implementación independiente del instrumento de medida;
+3. la re-verificación del enunciado con el instrumento real sobre los 408 cortes de
+   T3;
+4. la **reclasificación epistémica** de P3 y P5 como identidades —y no como
+   evidencia empírica— junto con un registro de hashes, commits y prerregistros que
+   permite auditar cada paso.
+
+---
+
+## 3. Certificación exacta y verificación en el corpus
+
+### 3.1 Lema 1 y Teorema 2: certificado exhaustivo `n ≤ 5`
+
+`certificado_lema.py` (`sha256 1d573cef…fbadcf`) recorre **todos** los digrafos
+etiquetados sobre `n` vértices para `n = 2, 3, 4, 5`, se queda con los fuertemente
+conexos y comprueba, para **cada arco** —también los no críticos—, que:
+
+- la fuente única de `Cond(L − e)` es `[v]`;
+- el sumidero único es `[u]`;
+- no hay dos fuentes ni dos sumideros.
+
+La implementación del certificado es propia: calcula la clausura transitiva por
+máscaras de bits y lee las SCC de la alcanzabilidad mutua, sin reutilizar Tarjan ni
+el código de la medida. La tabla completa es:
+
+| `n` | digrafos | fuertemente conexos | arcos revisados | puentes | fallos |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 4 | 1 | 2 | 2 | 0 |
+| 3 | 64 | 18 | 78 | 48 | 0 |
+| 4 | 4,096 | 1,606 | 11,832 | 4,392 | 0 |
+| 5 | 1,048,576 | 565,080 | 6,326,360 | 1,351,120 | 0 |
+| **total** | **1,052,740** | **566,705** | **6,338,272** | **1,355,562** | **0** |
+
+El veredicto del certificado es `VERDE`. Se revisan 6,338,272 arcos, de los cuales
+1,355,562 son puentes (21.39 % del total). La salida está en
+`certificado_lema.json` (`sha256 d881530e…10ee`).
+
+**Nota de instrumentación.** La primera versión del certificado calculaba la
+clausura transitiva sin cierre reflexivo; un vértice con su única arista de entrada
+suprimida quedaba en un bloque unitario sin asignar (`comp = −1`) y el verificador
+reportaba fuentes y sumideros múltiples falsos en `n = 2` y `n = 3`. Se corrigió
+añadiendo la diagonal (`R[i] |= 1 << i`) y una aserción de que todo vértice queda
+asignado. Con el arreglo, los fallos son 0 en `n = 2..5` y los recuentos de puentes
+coinciden con una cuenta por fuerza bruta independiente. El episodio se documenta
+porque muestra que el verificador también debe verificarse.
+
+### 3.2 Lema 1 con el instrumento real (T3)
+
+Los 408 cortes de T3 medidos con `geometria.scc_ids` y `geometria.condensacion`
+—el mismo código que produce `cortes_t3.json`— satisfacen `fuente == [v]` y
+`sumidero == [u]` en 408/408 cortes, con `fuentes = 1` y `sumideros = 1` en todos
+ellos. La verificación es independiente del certificado exhaustivo y comprueba que
+la medida real usa correctamente el enunciado.
+
+### 3.3 Teorema 5: censos independientes
+
+`teorema_diamante.py` (`sha256 46fe940b…ec12`) calcula tres censos con
+implementaciones independientes y los contrasta entre sí:
+
+| censo | qué enumera | `λ < 4` sin cadena | primer `λ` sin cadena |
+|---|---|---:|---:|
+| digrafos `n ≤ 4` | 11,912 cortes `(L, e)` | **0** | 4 (24 testigos) |
+| abstracto `k ≤ 5` | DAG + 1 arco de cierre: 2 / 12 / 216 / 10,600 pares | **0** en `k ≤ 3` | 4 (24/216) |
+| corpus | 6,775 cortes de T3, wheels_29 y pypi_90 | **0** | 4 |
+
+En el censo abstracto, `k = 2` tiene 2 pares y 0 sin cadena; `k = 3`, 12 pares y 0
+sin cadena; `k = 4`, 216 pares y 24 sin cadena; `k = 5`, 10,600 pares y 2,920 sin
+cadena. El primer testigo en `k = 4` es el diamante `0→1, 0→2, 1→3, 2→3` cerrado
+con `3→0`. El censo del corpus coincide campo a campo con `control_lam4.json` y se
+contrasta con el mismo `marco.cortes_de_paquete` que produce los datos sellados.
+
+En el corpus sellado hay 6,775 cortes (T3 408, wheels_29 5,780, PyPI 587), 355 sin
+cadena (23 / 300 / 32) y 0 con `λ < 4`. La tasa agregada es 5.24 % y las tasas por
+familia son 5.64 % (T3), 5.19 % (wheels_29) y 5.45 % (pypi_90); el test exacto de
+homogeneidad T3 contra Python da `P(≥) = 0.388`, indistinguible. En T3 el mínimo de
+los cortes sin cadena es `λ = 5`; `λ = 4` existe en T3 en 8 cortes, pero todos con
+cadena.
+
+**Alcance del teorema.** El Teorema 5 fija el **mínimo** `λ ≥ 4`, no la frecuencia
+de `λ = 4`. No afirma que `λ = 4` sea común, ni que aparezca en toda familia, ni que
+la tasa de cortes sin cadena sea una constante universal.
+
+---
+
+## 4. Identidades estructurales, teoremas y leyes empíricas
+
+La distinción epistémica es parte del resultado del corte. La tabla siguiente fija
+qué es cada afirmación y qué no debe leerse en ella.
+
+| afirmación | estado epistémico | alcance y evidencia | lo que NO se afirma |
+|---|---|---|---|
+| Lema 1, Teorema 2, Corolarios 3–4 | **teorema demostrado** | todo digrafo finito; certificado exhaustivo `n ≤ 5` y 408/408 en T3 | no es una regularidad sobre software |
+| Teorema 5 (`sin cadena ⇒ λ ≥ 4`) | **teorema demostrado** | todo corte de un digrafo finito; censos `n ≤ 4`, `k ≤ 5` y corpus | no fija la frecuencia de `λ = 4` ni la tasa sin cadena |
+| Equivarianza de T2 | **teorema + verificación exacta** | `G'` con un satélite mutuo por vértice; 149 paquetes, 21,672 nodos, 11,796 SCC, 0 fallos | no afirma que T2 sea un doblado "correcto" de la figura |
+| P3 (fuente y sumidero únicos, 100 %) | **identidad estructural** (Lema 1) | consecuencia de la definición de puente | no es evidencia empírica a favor de `H_ABANICO` |
+| P5 (doblar `L` conserva `λ`/`cadena`/`lado` y fuerza relevo) | **identidad con guarda** | identidad en la guarda `M > 0 ∧ en_L`; el "relevo" es la compuerta `\|C\| ≥ 2` | no es una ley sobre fragilidad del software |
+| `H_SIGNATURE_M`: `leaves = tr(M) + Σ_{i≠j} M_ij = chains + pure2` | **identidad de conteo** | 29/29 paquetes de wheels_29, 0 discrepancias | no es una ley empírica |
+| `λ = 2, dc = 1 ⇒ cadena = True`, `terminal = True`, `C2 = 0` bajo `Abs(2)` | **identidad automática** | 309/5,065/459 cortes por familia y 1,578 del top-5 | no es hallazgo empírico |
+| firma `(>1, >1)` ausente en `λ = 2` | **identidad automática** | retirar una sola arista no puede aislar un nodo con `in > 1` y `out > 1`; 0 en todas las familias | no es una restricción empírica nueva |
+| anatomía mecánica de `lado` en `λ = 2` | **identidad estructural verificada exactamente** | censo 149 y 9,536 réplicas nulas: pares `(1,1)` balanceados, `(1,>1)` sólo `forward`, `(>1,1)` sólo `return`, resto en `dc ≥ 2`; 0 violaciones | no se enuncia como teorema general para todo digrafo |
+| `λ = 4 ⇒ dc ≥ 3` | **cota verificada exactamente en el censo y el nulo** | 123 cortes reales y 13,448 cortes nulos `λ = 4`, `dc_min = 3`, 0 violaciones | no se enuncia como teorema general |
+| **P1**: `λ = 2` en 80–90 % con cola pesada | **ley empírica** | T3 330/408 = 80.9 %; censo 5,891/6,775; residuo sobre el nulo de grados en T3, wheels y total | no es teorema ni se extrapola fuera de muestra |
+| **P2**: cortes sin cadena 4–7 %, siempre `λ ≥ 4` | **ley empírica sólo en la tasa** | la tasa 5.19–5.64 % es la única mitad falsable; `λ ≥ 4` es el Teorema 5 | no se puede "fallar" en `λ ≥ 4`; no es ley de frecuencia de `λ = 4` |
+| P4 (exilios ≤ 2 %, sólo con SCC externa) | consecuencia del marco, no ley | convención sellada | no se prueba aquí como ley empírica |
+| P6 (total por paquete dentro de 2σ) | **sin potencia** en T3 | no concluyente | no se eleva a ley |
+| M1.4–M1.13 (nulos, selección, polaridad, censo) | **contrastes empíricos prerregistrados y resultados de muestra** | ver `REGISTRO_MATEMATICO.md`; tamaños y p-valores exactos | **no** se promueven a ley empírica; P1 y P2 siguen siendo las dos únicas |
+
+### 4.1 Por qué P3 y P5 dejan de contar como evidencia
+
+P3 pedía `fuentes = sumideros = 1` y fuente/sumidero únicos en cada corte. El Lema
+1 muestra que esos campos son constantes en todo corte válido: medirlos no aporta
+evidencia sobre el software, sólo comprueba que el instrumento no está roto.
+
+P5 era la equivarianza de T1: doblar `L` transforma cada bloque `C` de `L − e` en
+`C ∪ sat(C)`, de tamaño exactamente `2|C|` y con el mismo nombre mínimo, de modo que
+`Cond(L' − e) ≅ Cond(L − e)`. Dentro de la guarda `M > 0 ∧ en_L`, esto conserva
+`λ`, `cadena` y `lado`, y dobla `M` y `dc`. El "relevo 100 %" no es una propiedad de
+fragilidad: bajo `|C| ≥ 1`, `relay` ya es 408/408 en T3 antes de doblar, porque todo
+puente deja al menos un bloque perdido. Bajo `|C| ≥ 2`, lo que ocurre es que el
+doblado promueve todo bloque unitario a tamaño par `≥ 2` y lo hace entrar en `C2`.
+La cifra publicada 14/408 en T3 es exactamente la fila de la compuerta `|C| ≥ 2`.
+
+### 4.2 El experimento de umbral
+
+`umbral.py` parametriza la compuerta en las cuatro decisiones de la medida sellada
+(`Abs(k)` y `Rel(τ)`), calibra contra los 6,775 cortes sellados con 0 discrepancias
+bajo `Abs(2)` y mide T2 y T1 en las distintas compuertas:
+
+- bajo las 12 compuertas homogéneas (`|C| ≥ 1` y las 11 relativas `|C| ≥ ⌈τ|L|⌉`,
+  `τ` de `1/100` a `1/2`), T2 no rompe ninguna de las 6,775 filas y dobla
+  exactamente los cuatro escalares;
+- bajo `|C| ≥ 2`, T2 rompe 6,700/6,775 filas (98.89 %; T3 394/408 = 96.56 %
+  truncado, 96.6 % a una decimal), y bajo `|C| ≥ 3, 4, 5` rompe 74, 105 y 56
+  filas, respectivamente: no es monótono en su propio parámetro;
+- la tasa base de `relay` vale 6,775/6,775 bajo `|C| ≥ 1` y 42/6,775 bajo
+  `|C| ≥ ½|L|`, sin doblar nada.
+
+Conclusión: la "destrucción del 96.6 % de relevo por T2" es un artefacto de la
+compuerta absoluta `|C| ≥ 2`, no una medida de fragilidad. T2 y `relay` quedan fuera
+de todo índice. El contrato del futuro CLI está en `CONTRATO_CLI.md`; el CLI no se
+implementa en este corte.
+
+---
+
+## 5. Evidencia empírica: qué sostiene y qué no
+
+El universo sellado tiene 149 paquetes (T3 30, wheels_29 29, pypi_90 90), de los
+cuales 110 son activos (30 / 27 / 53) y 39 inactivos (2 / 37). Los 149 paquetes
+producen 6,775 cortes reales: T3 408, wheels_29 5,780 y pypi_90 587.
+
+Los controles de M1.2–M1.13 se resumen en el registro. Para la lectura matemática
+importan cinco cautelas:
+
+1. **Nulo de grados y `R = 64`.** El nulo Maslov–Sneppen de grados preservados usa
+   `R = 64` réplicas por paquete y una semilla entera determinista; el suelo de los
+   p-valores Monte Carlo es `1/65`. Un `p = 1/65` significa "ninguna réplica alcanzó
+   el valor real", no un p-valor paramétrico.
+2. **Multiplicidad.** Las addendas reportan varios contrastes secundarios —14 en
+   M1.13, además de los de M1.7–M1.12— sin corrección de multiplicidad. Son
+   exploratorios y no se usan para declarar leyes.
+3. **Concentración en wheels_29.** Las señales de polaridad de `lado`, exceso de
+   grado y mezcla se concentran en wheels_29, y dentro de ella en los paquetes
+   grandes `anthropic` y `openai`; el censo completo de 149 paquetes da un primario
+   `COMPATIBLE_CON_GRADOS` (`p_lam2 = −479/5891 = −0.081310`, rango
+   `[−0.083104, −0.066472]`, `p_le = 3/65`).
+4. **Sin muestra externa.** Todos los contrastes usan el mismo corpus sellado. No
+   hay validación fuera de muestra ni predicción prospectiva sobre paquetes nuevos.
+5. **Lectura de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
+   `λ = 4 ⇒ dc ≥ 3` son identidades/cotas verificadas exactamente en los 149
+   paquetes reales y en las 9,536 réplicas nulas; no son leyes empíricas ni
+   teoremas generales.
+
+La conclusión epistémica del corte es: **un teorema** (Lema 1 y su extensión, más
+el Teorema 5), **dos leyes empíricas** (P1 y, sólo en su tasa, P2) y **un artefacto
+metodológico localizado** (la compuerta `|C| ≥ 2` que confundía T2 con fragilidad).
+Las identidades adicionales y los contrastes de M1.4–M1.13 precisan el alcance de
+esa conclusión, pero no crean leyes nuevas.
+
+---
+
+## 6. Lo que no se demuestra y queda diferido
+
+- No se demuestra P1 ni la tasa de P2: son leyes empíricas, no teoremas. El Teorema
+  5 sólo prueba la mitad `λ ≥ 4` de P2.
+- No se da una fórmula general para la frecuencia de `λ = 4`, ni se generaliza la
+  cota `λ = 4 ⇒ dc ≥ 3` más allá del censo y el nulo verificados.
+- No se formaliza la demostración en un asistente de pruebas. La prueba es
+  matemática, y el certificado es una verificación exhaustiva por código para
+  `n ≤ 5`, no una formalización en Coq/Lean.
+- No se corrige el extractor `import type`: re-extraer T3 sin arcos de tipo cambiaría
+  `grafos_t3.json` y con él todos los números; es un corte aparte.
+- No se implementa el CLI de fragilidad; sólo se fija su contrato en
+  `CONTRATO_CLI.md`.
+- No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
+  `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
+- No se publica ni se deposita nada; `.zenodo.json` permanece en estado preparado y
+  no depositado.
+
+---
+
+## 7. Reproducción y trazabilidad
+
+Todos los comandos se ejecutan con aritmética exacta (`int` y `Fraction`), sin red y
+sin `float`, y con `PYTHONDONTWRITEBYTECODE=1 python3.14 -B`.
+
+```sh
+cd ~/investigacion-relevo-marco
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B certificado_lema.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B teorema_diamante.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --calibrar
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --medir
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B informe_umbral.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
+```
+
+`certificado_lema.py` es el único paso caro: recorre los `2^20` digrafos de 5
+vértices y revisa cada arco de cada fuertemente conexo. `--n 4` sirve para revisar
+el método en unos 0.2 s. Los JSON de los certificados y de los contrastes llevan
+`sellar.py` para verificar la integridad del conjunto, y cada certificado incluye el
+`sha256` de su propio script. El índice completo de hashes, commits, scripts,
+prerregistros y salidas está en `REGISTRO_MATEMATICO.md`.
