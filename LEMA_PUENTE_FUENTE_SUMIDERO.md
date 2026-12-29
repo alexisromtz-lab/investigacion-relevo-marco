@@ -890,6 +890,79 @@ a las otras dos familias en su contraste primario. M1.11 no se promueve a ley
 empírica: P1 y P2 siguen siendo las dos únicas leyes empíricas; P3 y P5 son
 identidades, y el resultado de lado es una propiedad contrastada de la muestra.
 
+#### M1.12 — polaridad como función de escala y forma, no de familia
+
+M1.11 dejó una pregunta abierta: `p_lam2 = −430/1687` en wheels_29 podía ser una
+propiedad de la familia o el efecto de dos paquetes gigantes (`anthropic`,
+`openai`) que concentran cortes y grado. `PREREGISTRO_M1_12.md` (commit
+`da8b453`) fija la respuesta antes de medir. `hipotesis_m1_12.py`
+(`hipotesis_m1_12.json`) corre el nulo Maslov–Sneppen de M1.4 (`R = 64`, semilla
+`20261228`, `10·m` swaps aceptados) sobre los 71 paquetes con nulo disponible: los
+57 de la muestra M1.4 más los 14 adicionales de M1.10, midiendo `lado` con el
+mismo `max_out` y el desempate sellados. Se validan sin fallos la integridad y los
+autotests, los 71 reales contra `marco.cortes_de_paquete` (6,231 cortes: 4,183 de
+la muestra M1.4 y 2,048 adicionales), la reproducción exacta del nulo M1.4/M1.11 en
+los 57 paquetes (por paquete, por ámbito y `side_por_replica`) y la reproducción
+exacta de series y totales de M1.10 en los 14 adicionales. Dos corridas producen
+`hipotesis_m1_12.json` idéntico byte a byte (`cmp` RC 0).
+
+| contraste de nivel | real | media nula | rango nulo | `p_le` / `p_ge` | veredicto |
+|---|---:|---:|---|---|---|
+| 13 de wheels_29 sin gigantes (primario) | `127/365 = 0.347945` | `0.300946` | `[0.281027, 0.320588]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+| gigantes (`anthropic`+`openai`) | `−557/1322 = −0.421331` | `−0.391039` | `[−0.405179, −0.376954]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| `anthropic` contra su nulo propio | `−1/2 = −0.500000` | `−0.466963` | `[−0.486888, −0.452131]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| `openai` contra su nulo propio | `−167/542 = −0.308118` | `−0.281415` | `[−0.299798, −0.263473]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| media igual peso de gigantes | `−219/542 = −0.404059` | `−0.374189` | `[−0.387391, −0.360700]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| wheels_29 completo (29) | `−289/2537 = −0.113914` | `−0.102170` | `[−0.110640, −0.095519]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| grandes `n ≥ 500` (6) | `−793/4333 = −0.183014` | `−0.160316` | `[−0.172051, −0.151679]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| chicos `n < 500` (23) | `215/741 = 0.290148` | `0.238747` | `[0.213352, 0.259776]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+
+La prueba exacta de rangos entre los 6 grandes y los 21 chicos con `p_lam2`
+definido (`W = 142`, `296,010` combinaciones) da `p_le = 23173/98670 = 0.234853`
+y `p_ge = 230147/296010 = 0.777497`: `COMPATIBLE_CON_RANGO`. La separación entre
+los agregados es fuerte contra el nulo de grados, pero el rango por paquete no
+alcanza el umbral `1/65` con 27 paquetes definidos.
+
+Las permutaciones preinscritas (`R_PERM = 4096`, semilla
+`20261229|clave|r`, Kendall `K = C − D`) miden asociación con escala en la
+muestra de 57 y en la escalera de 29 paquetes, y concentración de grado en la
+muestra de 57:
+
+| prueba (ámbito) | covariable | `k_eff` | `K` | `gamma` | `p_le` / `p_ge` | veredicto |
+|---|---|---:|---:|---:|---|---|
+| escala 57 | `n` | 55 | 386 | `0.326013` | `4089/4097` / `10/4097` | `ASOCIACION_POSITIVA` |
+| escala 57 | `m` | 55 | 393 | `0.329421` | `4090/4097` / `9/4097` | `ASOCIACION_POSITIVA` |
+| escala 57 | densidad | 55 | 424 | `0.355704` | `4095/4097` / `3/4097` | `ASOCIACION_POSITIVA` |
+| escala 29 | `n` | 27 | 38 | `0.113095` | `3222/4097` / `879/4097` | `COMPATIBLE_CON_PERMUTACION` |
+| escala 29 | `m` | 27 | 57 | `0.168141` | `3627/4097` / `501/4097` | `COMPATIBLE_CON_PERMUTACION` |
+| escala 29 | densidad | 27 | 131 | `0.386430` | `4093/4097` / `8/4097` | `ASOCIACION_POSITIVA` |
+| concentración vs nulo medio 57 | cuota salida | 56 | −443 | `−0.318018` | `5/4097` / `4093/4097` | `CONCENTRACION_ASOCIADA_NEGATIVA` |
+| concentración vs nulo medio 57 | cuota entrada | 56 | −499 | `−0.358219` | `1/4097` / `1/1` | `CONCENTRACION_ASOCIADA_NEGATIVA` |
+| concentración vs nulo medio 57 | cuota total | 56 | −435 | `−0.311381` | `2/4097` / `4096/4097` | `CONCENTRACION_ASOCIADA_NEGATIVA` |
+| concentración vs residuo 57 | cuota salida | 55 | 34 | `0.026356` | `2485/4097` / `1626/4097` | `RESIDUO_ASOCIADO_COMPATIBLE` |
+| concentración vs residuo 57 | cuota entrada | 55 | −60 | `−0.046511` | `1340/4097` / `2769/4097` | `RESIDUO_ASOCIADO_COMPATIBLE` |
+| concentración vs residuo 57 | cuota total | 55 | −24 | `−0.018575` | `1812/4097` / `2299/4097` | `RESIDUO_ASOCIADO_COMPATIBLE` |
+
+La clasificación por paquete contra su nulo propio (`R = 64`) resume la forma de
+la muestra: en los 57 paquetes hay 2 extremos `return` (`anthropic`, `openai`),
+3 extremos `forward` (`dagster`, `dbt-core`, `gradio`), 50 compatibles y 2 sin
+datos; en los 71 hay 3 `return` (se añade `stripe`, `p_lam2 = −73/285`,
+`p_le = 1/65`), 4 `forward` (se añade `twilio`, `p_lam2 = 194/197`,
+`p_ge = 1/65`), 60 compatibles y 4 sin datos.
+
+**Lectura.** La polaridad de `lado` en `λ = 2` no es de familia: dentro de
+wheels_29 se invierte al quitar los dos gigantes (13 paquetes, `p_ge = 1/65`),
+cada gigante es extremo `return` también frente a su propio nulo, el agregado
+de los 6 grandes es `return` y el de los 23 chicos es `forward`. La señal no se
+reduce a tamaño en el rango por paquete (`COMPATIBLE_CON_RANGO`) y la asociación
+con escala es positiva en la muestra de 57 y sólo por densidad en la escalera de
+29; en la muestra de 57 la concentración de grado se asocia negativamente con el
+nulo medio (`p_le` hasta `1/4097`) pero no con el residuo real menos nulo
+(compatible en las tres cuotas). Eso apunta a que parte de la variación entre
+paquetes es forma de grados explicada por el nulo y que la polaridad extrema se
+concentra en los grandes; sigue siendo un resultado contrastado de esta muestra,
+no una ley empírica nueva: P1 y P2 continúan siendo las dos únicas.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -968,10 +1041,11 @@ python3.14 -B hipotesis_m1_8.py             # prerregistro M1.8: residuo doble d
 python3.14 -B hipotesis_m1_9.py             # prerregistro M1.9: segundo nivel de B y mezcla (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_10.py            # prerregistro M1.10: selección de cola pesada y lambda=4 (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_11.py            # prerregistro M1.11: polaridad de lado y nulo de grados extendido (~4–6 min, 8 procesos)
+python3.14 -B hipotesis_m1_12.py            # prerregistro M1.12: escala, concentración y unidad de paquete (~7 min, 8 procesos)
 ```
 
-`hipotesis_m1_8.py`, `hipotesis_m1_9.py`, `hipotesis_m1_10.py` e
-`hipotesis_m1_11.py` son deterministas
+`hipotesis_m1_8.py`, `hipotesis_m1_9.py`, `hipotesis_m1_10.py`,
+`hipotesis_m1_11.py` e `hipotesis_m1_12.py` son deterministas
 (dos corridas, `cmp` RC 0) y no escriben fuera de este directorio.
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.

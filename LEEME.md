@@ -148,6 +148,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_11.md` | prerregistro congelado antes de ejecutar M1.11: polaridad de lado por estrato (`lam2`, `long`, `sin`), estadísticos `p_x`/`D_sin`/`D_long`, reproducción del nulo M1.4 extendido y reglas de veredicto (`commit 597a99e`) |
 | `hipotesis_m1_11.py` | contraste prerregistrado de polaridad de lado y reversión por escala; extiende el camino rápido con `lado`, valida reales y reproduce exacto el nulo M1.4; sólo `int`/`Fraction` |
 | `hipotesis_m1_11.json` | su salida: validaciones 0 fallos, reales y nulo por ámbito y estrato, diagnóstico por paquete, primario `H_LADO_LAMBDA2_WHEELS`, nueve secundarios, veredictos y `sha256_script` (`LEMA` §5.1, M1.11) |
+| `PREREGISTRO_M1_12.md` | prerregistro congelado antes de ejecutar M1.12: nulo extendido a 71 paquetes, polaridad sin gigantes, escala, concentración, rangos exactos y permutaciones (`commit da8b453`) |
+| `hipotesis_m1_12.py` | contraste prerregistrado de escala, concentración y unidad de paquete; extiende el nulo de grados a los 71 paquetes y reproduce exactos M1.4, M1.10 y M1.11; sólo `int`/`Fraction` |
+| `hipotesis_m1_12.json` | su salida: validaciones 0 fallos, 71 paquetes con nulo y contraste propio, primario `H_WHEELS_SIN_GIGANTES`, doce secundarios, permutaciones, extremos y `sha256_script` (`LEMA` §5.1, M1.12) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -199,14 +202,15 @@ python3.14 -B hipotesis_m1_8.py           # residuo doble de M1.7, escribe hipot
 python3.14 -B hipotesis_m1_9.py           # proyección de segundo nivel de B, escribe hipotesis_m1_9.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_10.py          # selección de cola pesada y lambda=4, escribe hipotesis_m1_10.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_11.py          # polaridad de lado y nulo de grados extendido, escribe hipotesis_m1_11.json (~4–6 min, 8 procesos)
+python3.14 -B hipotesis_m1_12.py          # escala, concentración y unidad de paquete, escribe hipotesis_m1_12.json (~7 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
-`hipotesis_m1_10.py` e `hipotesis_m1_11.py` son deterministas: dos corridas producen
-JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
+`hipotesis_m1_10.py`, `hipotesis_m1_11.py` e `hipotesis_m1_12.py` son deterministas:
+dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
 incidencia en solo lectura y no escriben fuera de este directorio.
@@ -250,6 +254,10 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   M1.11 reutiliza exactamente esa muestra M1.4 y sus 64 réplicas, extendiendo el
   camino rápido con la polaridad `lado`; no amplía la muestra ni convierte la
   asimetría observada en ley empírica (P1 y P2 siguen siendo las dos únicas).
+  M1.12 reejecuta el nulo sobre 71 paquetes (los 57 de M1.4 más los 14 de M1.10)
+  para separar escala y composición dentro de wheels_29; no llega a los 149
+  paquetes del corpus ni a más réplicas, y la inversión de polaridad al quitar
+  los gigantes no se promueve a ley empírica.
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
