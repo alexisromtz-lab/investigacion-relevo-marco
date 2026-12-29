@@ -1,0 +1,154 @@
+{
+ "abstracto": {
+  "2": {
+   "no_cadena": 0,
+   "pares": 2,
+   "testigo": null
+  },
+  "3": {
+   "no_cadena": 0,
+   "pares": 12,
+   "testigo": null
+  },
+  "4": {
+   "no_cadena": 24,
+   "pares": 216,
+   "testigo": {
+    "dag": [
+     "0->1",
+     "0->2",
+     "1->3",
+     "2->3"
+    ],
+    "e": "3->0"
+   }
+  },
+  "5": {
+   "no_cadena": 2920,
+   "pares": 10600,
+   "testigo": {
+    "dag": [
+     "0->1",
+     "0->2",
+     "1->3",
+     "2->3",
+     "3->4"
+    ],
+    "e": "4->0"
+   }
+  }
+ },
+ "censo_digrafos": {
+  "2": {
+   "cortes": 2,
+   "lam4_con_cadena": 0,
+   "lam4_sin_cadena": 0,
+   "sin_cadena_lam_menor_4": 0
+  },
+  "3": {
+   "cortes": 78,
+   "lam4_con_cadena": 0,
+   "lam4_sin_cadena": 0,
+   "sin_cadena_lam_menor_4": 0
+  },
+  "4": {
+   "cortes": 11832,
+   "lam4_con_cadena": 192,
+   "lam4_sin_cadena": 24,
+   "sin_cadena_lam_menor_4": 0
+  }
+ },
+ "censo_lam_menor_4": 0,
+ "compuerta": "|C|>=2",
+ "control_cruzado": {
+  "coincide": true,
+  "control": "control_lam4.json",
+  "fallos": []
+ },
+ "corpus": {
+  "agregado": {
+   "cortes": 6775,
+   "lam4_sin_cadena": 47,
+   "sin_cadena": 355,
+   "sin_cadena_lam_menor_4": 0
+  },
+  "contrastes": {
+   "T3_vs_python": {
+    "T3": "23/408",
+    "p_ge": "0.387826",
+    "p_ge_exacta": "1804948700050687665450706927580238868875638526798079933700686132671629156463799128609246455625935828745482815975420008752971591904511878764251056439517098247506058442269687116312494325916479221437114523354178245963244892127261194387972462608941995603987380161714828419110299932978913198741626950367535877753717293107333750242645518482770648712193639490184818948740439032662353826226566096487247818179542734804114308186733016109508262112374858347308664395706791485636547510548472429287724069684063/4654005543829747372612724752357042280813490806124458807903455204708546083366653203026943616204510324258837318141173782544047552546456016392473116142932615807203926778258142652442200704312609493792192128093573483746763290947415653521861137474227671390700906704506033580127129145803427728743995219166362909757042382209581223542469644474446965245895816966581172259629945231098880929798585344574830264488551609850889775630364447448038742673862527876512269715835497935504712931422306977484202556559703",
+    "p_le": "0.694626",
+    "p_le_exacta": "3232794470880201848488608225595219096385822620537267131341009352269240551763568872317535464339213990765941299120432593848892870044691797907570089119460249595273139040929663927180632280911711332932686440175613835054414856499447728632268194127148206817449374612473388471092340455682090906665063664891599303016589664919865357330060064886350450407385304273069692283325992373878913946832777073104676709245162963367808819088273367233709518350562490621650853495002037098826984369278262670436022601644120/4654005543829747372612724752357042280813490806124458807903455204708546083366653203026943616204510324258837318141173782544047552546456016392473116142932615807203926778258142652442200704312609493792192128093573483746763290947415653521861137474227671390700906704506033580127129145803427728743995219166362909757042382209581223542469644474446965245895816966581172259629945231098880929798585344574830264488551609850889775630364447448038742673862527876512269715835497935504712931422306977484202556559703",
+    "python": "332/6367"
+   },
+   "tasa_sin_cadena": {
+    "T3": {
+     "cortes": 408,
+     "sin_cadena": 23,
+     "tasa": "0.056372"
+    },
+    "pypi_90": {
+     "cortes": 587,
+     "sin_cadena": 32,
+     "tasa": "0.054514"
+    },
+    "wheels_29": {
+     "cortes": 5780,
+     "sin_cadena": 300,
+     "tasa": "0.051903"
+    }
+   }
+  },
+  "familias": {
+   "T3": {
+    "cortes": 408,
+    "lam4_sin_cadena": 0,
+    "lam_mediana_sin_cadena": 7,
+    "lam_min_sin_cadena": 5,
+    "sin_cadena": 23,
+    "sin_cadena_lam_menor_4": 0
+   },
+   "pypi_90": {
+    "cortes": 587,
+    "lam4_sin_cadena": 3,
+    "lam_mediana_sin_cadena": 6,
+    "lam_min_sin_cadena": 4,
+    "sin_cadena": 32,
+    "sin_cadena_lam_menor_4": 0
+   },
+   "wheels_29": {
+    "cortes": 5780,
+    "lam4_sin_cadena": 44,
+    "lam_mediana_sin_cadena": 7,
+    "lam_min_sin_cadena": 4,
+    "sin_cadena": 300,
+    "sin_cadena_lam_menor_4": 0
+   }
+  }
+ },
+ "definicion": "corte sin cadena = la condensacion de L - e no es una cadena (mas de una fuente libre en algun paso). Misma definicion que control_lam4.py y geometria.py.",
+ "enunciado": "si D = condensacion de L - e es un DAG de k nodos y D + e es fuertemente conexo, entonces k <= 3 implica que D es una cadena; luego corte sin cadena => lambda >= 4, y lambda = 4 es alcanzable",
+ "experimento": "teorema del minimo: lambda <= 3 obliga a cadena",
+ "fuentes": {
+  "T3": {
+   "anidado": null,
+   "commit_corte": "bf1f580",
+   "cortes": "investigacion-relevo-t3/cortes_t3.json",
+   "grafos": "investigacion-relevo-t3/datos/grafos_t3.json"
+  },
+  "pypi_90": {
+   "anidado": true,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json"
+  },
+  "wheels_29": {
+   "anidado": false,
+   "commit_corte": "c3e0b65",
+   "cortes": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+   "grafos": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json"
+  }
+ },
+ "primer_k_sin_cadena": 4,
+ "sha256_script": "46fe940bc967d58996f35650702278cbc0999ab4f261c1c70fd13baded4aec12"
+}

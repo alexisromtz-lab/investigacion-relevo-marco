@@ -14,10 +14,12 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van dos addenda
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van tres addenda
   sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
-  precisiones: mínimo de `λ` en P2 y truncado de `d2`), y **M1.2**, un control nuevo
-  sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`).
+  precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
+  sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), y **M1.3**,
+  el teorema que explica ese control (`teorema_diamante.py`: `λ ≥ 4` es obligación, no
+  regularidad).
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -32,14 +34,15 @@ no eran falsables, porque se siguen de la definición. El cómputo honesto queda
 | predicción | enunciado | estado tras M1 |
 |---|---|---|
 | **P1** | `λ = 2` en 80–90 % con cola pesada | **ley empírica** (T3: 330/408 = 80.9 %) |
-| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica** (T3: 23/408 = 5.64 %, mínimo `λ = 5`; `λ = 4` sí aparece en T3, pero nunca sin cadena; ver `LEMA` §5.1) |
+| **P2** | sin cadena 4–7 %, siempre con `λ ≥ 4` | **ley empírica a medias** (T3: 23/408 = 5.64 %, mínimo `λ = 5`): el `λ ≥ 4` es **teorema** (`LEMA` §5.2), sólo la tasa es falsable y resulta invariante entre familias (5.19–5.64 %, `P = 0.39`); `λ = 4` sí aparece en T3, pero nunca sin cadena (ver `LEMA` §5.1) |
 | **P3** | fuente y sumidero únicos, 100 % | **teorema** (`LEMA_PUENTE_FUENTE_SUMIDERO.md` §2) |
 | **P4** | exilios ≤ 2 %, sólo con SCC externa | consecuencia del marco externo, no ley |
 | **P5** | doblar `L` conserva `λ`/cadena/lado y fuerza relevo | **identidad**: equivarianza de la figura en la guarda `M>0 ∧ en_L`; el "relevo 100 %" es `\|C\| ≥ 2` |
 | **P6** | total por paquete dentro de 2σ | `SIN POTENCIA` en T3, sigue sin potencia |
 
 La frase con la que se puede publicar el corte: **un teorema, dos leyes y un artefacto
-metodológico localizado**.
+metodológico localizado** — con la precisión de M1.3: de P2 sólo la tasa es ley, y esa
+tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 
 ## 2. Artefactos
 
@@ -56,6 +59,8 @@ metodológico localizado**.
 | `tasa_relay.json` | su salida |
 | `control_lam4.py` | control de `λ = 4`: tabla `λ=4 × cadena` por familia y test exacto hipergeométrico |
 | `control_lam4.json` | su salida (`LEMA` §5.1) |
+| `teorema_diamante.py` | teorema del mínimo: censo de digrafos `n ≤ 4`, censo abstracto `k ≤ 5` y recuento propio del corpus, contrastado con `control_lam4.json` |
+| `teorema_diamante.json` | su salida (`LEMA` §5.2) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -96,6 +101,7 @@ python3.14 -B umbral.py --calibrar        # 6,775 cortes sellados, campo a campo
 python3.14 -B umbral.py --medir           # compuertas, T2 y T1, escribe umbral_relativo.json
 python3.14 -B tasa_relay.py               # tasa base por compuerta, escribe tasa_relay.json
 python3.14 -B control_lam4.py            # λ = 4 contra cadena, test exacto (~21 s)
+python3.14 -B teorema_diamante.py        # teorema del mínimo + censos (~28 s)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```

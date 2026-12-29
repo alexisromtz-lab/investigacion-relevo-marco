@@ -189,15 +189,16 @@ verifica.
    bloques y siempre hay algún bloque perdido: el bit es constante `1`. Su tasa publicada
    (14/408 en T3) mide el umbral, no el software. `UMBRAL_RELATIVO.md` §8 la
    tabula para 16 compuertas.
-4. **Quedan dos leyes empíricas.** P1 (`λ = 2` en 80–90 % con cola pesada) y P2
-   (cortes sin cadena 4–7 %, todos con `λ ≥ 4`) son las únicas predicciones que
-   podrían fallar y que por tanto informan. Se sostienen en T3 (P1: 330/408 = 80.9 %;
-   P2: 23/408 = 5.64 %) y siguen siendo el contrato del corte. `λ ≥ 4` es el literal
-   de la predicción, no el mínimo observado: en T3 los 23 cortes sin cadena tienen
-   `λ = 5` o más. Y `λ = 4` **sí** existe en T3 —8 cortes, todos con cadena—; lo que
+4. **Quedan dos leyes empíricas, y una es más delgada de lo que parecía.** P1
+   (`λ = 2` en 80–90 % con cola pesada) y P2 (cortes sin cadena 4–7 %, todos con
+   `λ ≥ 4`) son las únicas predicciones que podrían fallar y que por tanto informan.
+   Se sostienen en T3 (P1: 330/408 = 80.9 %; P2: 23/408 = 5.64 %) y siguen siendo el
+   contrato del corte. Pero de las dos mitades de P2 la segunda **no puede fallar**:
+   `corte sin cadena ⇒ λ ≥ 4` es teorema (§5.2), así que el único contenido falsable
+   de P2 es la tasa. `λ = 4` **sí** existe en T3 —8 cortes, todos con cadena—; lo que
    T3 no tiene es un corte **sin cadena** con `λ = 4`, que es otra afirmación y se
-   mide en el punto 6. Las tres familias suman 355/6,775 cortes sin cadena (5.24 %),
-   todas dentro de la banda 4–7 %.
+   mide en §5.1. Las tres familias suman 355/6,775 cortes sin cadena (5.24 %), todas
+   dentro de la banda 4–7 %.
 5. **El artefacto metodológico se localiza.** Lo que el corte T3 llamó "T2 destruye
    el 96.6 % de los bits de relevo" no es una medida de fragilidad: es el efecto de
    una compuerta no homogénea sobre una figura que se dobla de forma equivariante.
@@ -218,11 +219,16 @@ test **exacto** hipergeométrico (`control_lam4.json`; `math.comb` y `Fraction`,
 | PyPI | 15/555 (2.70 %) | 3/32 (9.38 %) | 0.98 | 0.987 |
 | **total** | 76/6,420 (1.18 %) | 47/355 (13.24 %) | 6.45 | — |
 
-Leída así, la "anomalía de T3" se deshace. Con la tasa propia de T3, en 23 cortes sin
-cadena se esperan `0.45` con `λ = 4`, y ver cero es el desenlace más probable
-(`P = 0.626`): no hay carencia que explicar. El `P ≈ 0.03` que se obtiene al suponer
-que T3 hereda el 14.67 % condicional de wheels usa el nulo equivocado —compara T3 con
-otra familia en vez de consigo misma— y no es un test de T3.
+Leída así, la "anomalía de T3" se deshace: con su propia tasa se esperan `0.45` cortes
+con `λ = 4` entre los 23 sin cadena, y ver cero es el desenlace más probable
+(`P = 0.626`), así que no hay carencia que explicar.
+
+El `P = 0.034` que sale al contrastar `0/23` con los `47/332` de Python **no es un nulo
+equivocado**: es un test de dos muestras válido sobre la misma estratificación (cortes
+sin cadena), y responde a otra pregunta —¿se parece T3 a Python?—, no a la de carencia
+—¿es raro `0/23` bajo la tasa propia de T3?—. Las dos lecturas conviven porque miden
+cosas distintas, y **ninguna decide**: lo que decide es que la celda `λ = 4` está en el
+borde inferior del soporte, y eso es teorema (§5.2).
 
 Lo que sí queda en pie es lo inverso: **en Python `λ = 4` se concentra en los cortes
 sin cadena**, `44/300` frente a `53/5,480` (wheels: `P(X ≥ 44) = 9.9·10⁻³²` exacto) y
@@ -243,6 +249,63 @@ Tres precisiones para no sobreleer el control:
   las SCC de cada paquete: si el azar reproduce el 13.24 %, `λ = 4` mide dispersión y
   no arquitectura. No se corre aquí, por contrato (`CONTRATO_CLI.md` §5).
 
+### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
+
+`control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
+regularidad afortunada: es una obligación. `teorema_diamante.py` lo demuestra y lo
+censa (`teorema_diamante.json`).
+
+> **Teorema 5.** Sea `D = Cond(L − e)`, un DAG de `k` bloques, y `D'` el digrafo `D`
+> más el arco `[u] → [v]` (la imagen de `e`). Entonces `D'` es fuertemente conexo,
+> porque `L` lo es y todo camino de `L` se proyecta en `D'`. Si `k ≤ 3`, `D` es una
+> cadena. Luego **corte sin cadena ⇒ `λ ≥ 4`**, y `λ = 4` es alcanzable.
+
+Por casos, con `D` acíclico y un solo arco añadido a la condensación:
+
+- `k = 1`: una sola SCC; la condensación trivial es cadena.
+- `k = 2`: el único cierre fuerte con un arco es el 2-ciclo, y el DAG de dos nodos con
+  un arco es un camino. Con cero arcos, `D'` no puede ser fuerte.
+- `k = 3`: `D'` fuerte exige un ciclo que toque los tres bloques, es decir un camino
+  de dos arcos (cadena) cerrado por `e`. Cualquier otra forma deja dos fuentes o dos
+  sumideros, y un arco no arregla ambas cosas sin fusionar bloques.
+- `k = 4`: aparece el primer testigo, el **diamante** `0→1, 0→2, 1→3, 2→3` cerrado con
+  `3→0`: dos bloques intermedios incomparables, uno arriba y uno abajo.
+
+| censo | qué enumera | `λ < 4` sin cadena | primer `λ` no cadena |
+|---|---|---:|---:|
+| digrafos `n ≤ 4` | 11,912 cortes `(L, e)` | **0** | 4 (24 testigos) |
+| abstracto `k ≤ 5` | DAG + 1 arco fuerte: 2/12/216/10,600 pares | **0** en `k ≤ 3` | 4 (24/216) |
+| corpus | 6,775 cortes de T3, wheels y PyPI | **0** | 4 |
+
+Los tres censos se calcularon con implementaciones independientes: el del corpus usa
+`marco.cortes_de_paquete` (el mismo código de los cortes sellados) y se contrasta campo
+a campo contra `control_lam4.json`, abortando si no coincide.
+
+**Lo que esto cambia es P2, no T3.** Con `λ ≥ 4` garantizado por estructura, P2 se queda
+con una sola mitad falsable: la tasa de cortes sin cadena. Y esa tasa **no distingue
+familias**:
+
+| familia | sin cadena | tasa | mínimo `λ` | mediana `λ` |
+|---|---:|---:|---:|---:|
+| T3 | 23/408 | 5.64 % | 5 | 7 |
+| PyPI | 32/587 | 5.45 % | 4 | 6 |
+| wheels | 300/5,780 | 5.19 % | 4 | 7 |
+| **total** | 355/6,775 | 5.24 % | 4 | 7 |
+
+Test exacto de homogeneidad T3 contra Python (23/408 frente a 332/6,367):
+`P(≥) = 0.388`, `P(≤) = 0.695`. Indistinguibles.
+
+De ahí la lectura correcta de §5.1: el `0/23` de T3 no es una carencia, es la ausencia
+del **testigo mínimo** —T3 no tiene ningún corte sin cadena con cuatro bloques, y el
+mínimo de los suyos es `λ = 5`— mientras esos 23 cortes se reparten en `λ = 5…29` con
+mediana 7, igual que wheels y a un paso de PyPI (6). La diferencia de `λ = 4` es una
+celda de borde, no una ley.
+
+Una precisión para no pasarse de largo: `λ = 4` **con** cadena sí es común en T3 (8
+cortes, escaleras de cuatro bloques). Lo que T3 no tiene es el diamante. Si eso es
+arquitectura o dispersión sigue siendo la pregunta abierta de §5.1, y su juez es el
+nulo de grados, no este teorema.
+
 ## 6. Reproducción
 
 ```sh
@@ -250,6 +313,8 @@ cd ~/investigacion-relevo-marco
 python3.14 -B certificado_lema.py           # exhaustivo n=2..5 + T3; escribe certificado_lema.json
 python3.14 -B certificado_lema.py --n 4     # atajo (~0.2 s) para revisar el método
 python3.14 -B umbral.py --calibrar          # 6,775 cortes sellados, campo a campo
+python3.14 -B control_lam4.py               # tabla lambda=4 x cadena (~21 s)
+python3.14 -B teorema_diamante.py           # teorema del mínimo + censo n<=4 (~28 s)
 ```
 
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`

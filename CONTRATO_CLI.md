@@ -16,7 +16,7 @@ localizado*— se traduce al CLI así:
 | componente | papel en el CLI | criterio |
 |---|---|---|
 | **P1**: `λ = 2` en 80–90 % con cola pesada | métrica empírica | puede fallar; informa |
-| **P2**: sin cadena 4–7 %, todo `λ ≥ 4` | métrica empírica | puede fallar; informa |
+| **P2**: sin cadena 4–7 %, todo `λ ≥ 4` | métrica empírica **a medias** | sólo la tasa puede fallar e informa; `λ ≥ 4` es teorema (§4) y no se reporta como señal |
 | **lema del puente** | invariante *fail-closed* | si falla, el medidor está roto: **abortar** |
 | **T2 / `relay`** | **fuera** | depende de la compuerta, no del paquete |
 | **P3, P5** | fuera | identidades estructurales, no medidas |
@@ -70,6 +70,15 @@ y en PyPI (3); en T3 existe `λ = 4` en 8 cortes, pero **todos con cadena** (`LE
 4–7 %. El CLI debe reportar el mínimo observado, no repetir el literal de la predicción
 como si fuera una medición, y no debe tratar `λ = 4` como valor "ajeno" a una familia:
 lo que P2 afirma es la implicación `sin cadena ⇒ λ ≥ 4`, no la frecuencia de `λ = 4`.
+
+Y esa implicación **no es una predicción: es un teorema**. `λ ≤ 3` obliga a condensación
+en cadena, así que ningún corte sin cadena puede tener `λ = 2` ni `λ = 3`; el mínimo es
+`λ = 4` y su testigo es el diamante de cuatro bloques (`LEMA` §5.2, `teorema_diamante.py`).
+Consecuencia contractual: el CLI **no puede vender `λ ≥ 4` como señal** —se cumple por
+construcción— ni deducir de su ausencia en una familia ninguna inferencia sobre el
+software. La única señal de P2 que el CLI puede reportar es la **tasa** de cortes sin
+cadena (5.19–5.64 % en las tres familias), y debe decir que esa tasa es la misma en
+Python y en TypeScript.
 
 Reproducción (aritmética entera, sin red, ~45 s con `Abs(2)`; `λ` no depende de la
 compuerta porque cuenta las SCC de `L − e`):
