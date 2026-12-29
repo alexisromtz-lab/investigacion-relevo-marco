@@ -56,6 +56,17 @@ que la línea ya midió. Concretamente:
   `p_ge = 9/65`) y solape de paquetes `SOLAPE_NO_EXCESIVO` (`O = 2`,
   `P = 2962/9139`): ni el exceso de `pure2` ni el residuo `λ = 2` sin bloque
   unitario superan el umbral `1/65`, y no se concentran en los mismos paquetes.
+  **M1.9** (`PREREGISTRO_M1_9.md`, `hipotesis_m1_9.py`) proyecta la compuerta B al
+  par exacto de grados `(in, out)` del nodo perdido en `λ = 2, dc = 1`, con niveles
+  `L_e`, desequilibrio `D_e`, exceso total `E`, asimetría ponderada `W` y mezcla
+  `Q = Σ_p D_p²` sobre el mismo nulo validado exactamente contra `nulo_grados.json`,
+  H6 y la compuerta B: `H_B_EXCESO` `EXCESO_DE_GRADO_NO_FORZADO_POR_GRADOS`
+  (`E = 6,084` real, media nula `4,837.28125`, `p_ge = 1/65`),
+  `H_B_ASIM_PONDERADA` `ASIMETRIA_PONDERADA_NO_FORZADA_POR_GRADOS` (`W = -722` real,
+  media nula `-448.28125`, `p_le = 1/65`; `D_{e=1}` extremo `p_le = 1/65`,
+  `D_{e≥2}` compatible `p_le = 4/65`) y `H_B_MEZCLA`
+  `MEZCLA_CONCENTRADA_NO_FORZADA_POR_GRADOS` (`Q = 736,823` real, media nula
+  `538,161.453125`, `p_ge = 1/65`); la señal se concentra en wheels_29.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -113,6 +124,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_8.md` | prerregistro congelado antes de ejecutar M1.8: residuo doble de M1.7, umbrales, ámbito de 39 libres y solape (`commit a5df7a7`) |
 | `hipotesis_m1_8.py` | contraste prerregistrado del residuo doble: `H_PURE2_M14`, `H_RESIDUO_LAM2_M14`, `H_RESIDUO_PURE2` y solape; valida M1.4, el nulo y H6; sólo `int`/`Fraction` |
 | `hipotesis_m1_8.json` | su salida: veredictos, nulos validados, totales de 57 paquetes, solape hipergeométrico exacto y `sha256_script` (`LEMA` §5.1, M1.8) |
+| `PREREGISTRO_M1_9.md` | prerregistro congelado antes de ejecutar M1.9: grados exactos `(i,o)`, niveles `L_e`/`D_e`, exceso `E`, asimetría ponderada `W`, mezcla `Q` y umbrales (`commit 55640d1`) |
+| `hipotesis_m1_9.py` | contraste prerregistrado de la proyección de segundo nivel de B; valida M1.4/M1.6, el nulo, H6 y la compuerta B nula; sólo `int`/`Fraction` |
+| `hipotesis_m1_9.json` | su salida: tres veredictos, tablas exactas `c_{1,k}`/`c_{k,1}`/`L_e`/`D_e`, `D_p` por paquete, validaciones y `sha256_script` (`LEMA` §5.1, M1.9) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -161,16 +175,17 @@ python3.14 -B cruce_p1_hojas.py           # P1 contra las 344 hojas de Pestaña 
 python3.14 -B residuo_lam2_dc.py          # λ=2 por dc y firma; P7 vs wheels_29 y M de incidencia (~46 s CPU, M1.6)
 python3.14 -B hipotesis_m1_7.py           # cinco hipótesis y compuerta B, escribe hipotesis_m1_7.json (~8 min, 8 procesos)
 python3.14 -B hipotesis_m1_8.py           # residuo doble de M1.7, escribe hipotesis_m1_8.json (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_9.py           # proyección de segundo nivel de B, escribe hipotesis_m1_9.json (~4–8 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
-`residuo_lam2_dc.py`, `hipotesis_m1_7.py` e `hipotesis_m1_8.py` son deterministas:
-dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido
-incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`, `hipotesis_m1_7.py` e
-`hipotesis_m1_8.py` leen Pestaña 7 y/o la pestaña de incidencia en solo lectura y
-no escriben fuera de este directorio.
+`residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py` e `hipotesis_m1_9.py`
+son deterministas: dos corridas producen JSON idénticos byte a byte (`sha256_script`
+embebido incluido). `cruce_p1_hojas.py`, `residuo_lam2_dc.py`, `hipotesis_m1_7.py`,
+`hipotesis_m1_8.py` e `hipotesis_m1_9.py` leen Pestaña 7 y/o la pestaña de incidencia
+en solo lectura y no escriben fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -216,7 +231,12 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   `H_RESIDUO_PURE2`; la señal de B se concentra en wheels_29, y T3 y
   PyPI quedan dentro del rango nulo. M1.8 no amplía la muestra ni las réplicas: los
   39 libres de M1.4 no superan el umbral `1/65` en ninguno de los tres contrastes y
-  su solape de paquetes es compatible con independencia. El cruce P7 se limita a los grafos sellados y
+  su solape de paquetes es compatible con independencia; M1.9 reutiliza el mismo nulo
+  validado contra `nulo_grados.json`, H6 y la compuerta B, y extiende la firma al par
+  exacto de grados sin ampliar muestra ni réplicas. Sus tres contrastes superan el
+  umbral en el agregado pero la señal se concentra en wheels_29 (T3 y pypi_90 quedan
+  dentro del rango nulo en `E`, `W` y `Q` salvo el `p_ge = 16/65` de PyPI en `E`) y
+  nada se promueve a ley empírica. El cruce P7 se limita a los grafos sellados y
   no convierte los 13 enlaces `2_cycle` en 13 nodos: P7 cuenta enlaces (pares de
   arcos) y wheels_29 nodos hoja.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).

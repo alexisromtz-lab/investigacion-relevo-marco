@@ -703,6 +703,75 @@ grados**: ni el exceso de `pure2` en los libres ni el de `λ = 2` sin bloque uni
 ni su agregado `J`, superan el umbral preregistrado `1/65`, y su solape de paquetes
 es compatible con independencia.
 
+#### M1.9 — proyección de segundo nivel de la compuerta B
+
+`hipotesis_m1_9.py` (`hipotesis_m1_9.json`) ejecuta el prerregistro congelado en
+`PREREGISTRO_M1_9.md` (commit `55640d1`) antes de medir. Extiende la firma binaria
+`(in, out)` de la compuerta B al par exacto de grados `(i, o)` del nodo unitario
+perdido `w` en los cortes `λ = 2, dc = 1`, con familias `c_{1,k}`, `c_{k,1}`, niveles
+`L_e`, desequilibrio firmado `D_e`, exceso total `E = Σ e·L_e`, asimetría ponderada
+`W = Σ e·D_e` y mezcla por paquete `Q = Σ_p D_p²`. Antes de contrastar valida: el
+instrumento (`autotest_rapido`, 120 casos, 0 fallos), la muestra M1.4 real contra
+`nulo_grados.json`, `residuo_lam2_dc.json` e `hipotesis_m1_7.json` (`4,183` cortes,
+`3,735` `λ = 2`, `3,705` firmas `dc = 1` = `3,735 − 30`, `mayor_mayor = 0`, `22`
+`pure2` y `10` residuales, partición exacta `c_{i,o}` y `c_{i,o} = 0` si
+`i > 1, o > 1`, 0 fallos), el nulo de grados M1.4 reproducido exactamente (`R = 64`,
+semilla `20261228`, 57 paquetes, estadísticas, medias, swaps y fijos, 0 fallos), H6 de
+M1.7 y las 64 entradas de `compuerta_B > firmas_por_replica` junto con los resúmenes
+`D`/`A` globales y por familia de M1.7 (0 fallos). El ámbito primario son los 57
+paquetes; se reportan también los 39 libres (los fijos sólo añaden constantes
+idénticas en real y nulo).
+
+| # | hipótesis | veredicto | dato clave |
+|---|---|---|---|
+| 1 | `H_B_EXCESO` | `EXCESO_DE_GRADO_NO_FORZADO_POR_GRADOS` | `E = 6,084` real; nulo media `154793/32 = 4,837.28125`; rango `[4571, 5101]`; `p_ge = 1/65` |
+| 2 | `H_B_ASIM_PONDERADA` | `ASIMETRIA_PONDERADA_NO_FORZADA_POR_GRADOS` | `W = -722` real; nulo media `-14345/32 = -448.28125`; rango `[-691, -233]`; `p_le = 1/65` |
+| 2 | `D_{e=1}` (secundario) | `EXTREMO_NO_FORZADO_POR_GRADOS` | `-531` real; nulo media `-442.109375`; `p_le = 1/65` |
+| 2 | `D_{e≥2}` (secundario) | `COMPATIBLE_CON_GRADOS` | `-278` real; nulo media `-252.9375`; `p_le = 4/65` |
+| 3 | `H_B_MEZCLA` | `MEZCLA_CONCENTRADA_NO_FORZADA_POR_GRADOS` | `Q = 736,823` real; nulo media `34442333/64 = 538,161.453125`; rango `[501956, 589553]`; `p_ge = 1/65` |
+
+**1. `H_B_EXCESO`.** El exceso de grado total de los nodos perdidos es `6,084` real
+frente a una media nula de `4,837.28125` (mínimo `4,571`, máximo `5,101`, mediana
+inferior `4,826`, `p_ge = 1/65`, `p_le = 1/1`): las 64 réplicas quedan por debajo,
+`EXCESO_DE_GRADO_NO_FORZADO_POR_GRADOS`. Sobre los 39 libres, `E = 6,079` frente a
+`4,832.28125` (`[4566, 5096]`, `p_ge = 1/65`). Por familia (real / media nula /
+`p_ge`): T3 `311 / 218.53125 / 1/65`; pypi_90 `217 / 205.046875 / 16/65`;
+wheels_29 `5,556 / 4,413.703125 / 1/65`. La tabla exacta muestra que el exceso se
+concentra en el nivel de exceso 2 y en las colas largas: `c_{1,5} = 66` (media nula
+`57.1875`), `c_{1,9} = 24` (`16.84375`), `c_{1,23} = 3` (`0.359375`), con `c_{1,1} =
+1,494` (`1,426.25`).
+
+**2. `H_B_ASIM_PONDERADA`.** `W = -722` real frente a media nula `-448.28125` (mínimo
+`-691`, máximo `-233`, mediana inferior `-461`, `p_le = 1/65`, `p_ge = 1/1`):
+`ASIMETRIA_PONDERADA_NO_FORZADA_POR_GRADOS`. Sobre los 39 libres, `W = -721` frente a
+`-447.28125` (`[-690, -232]`, `p_le = 1/65`). Por familia (real / media nula / `p`):
+T3 `73 / 51.96875 / p_le = 11/13`; pypi_90 `75 / 66.765625 / p_le = 10/13`;
+wheels_29 `-870 / -567.015625 / p_le = 1/65`. Los contrastes secundarios separan el
+nivel 1 de los altos: `D_{e=1} = c_{1,2} - c_{2,1} = -531` frente a `-442.109375`
+(`[-467, -419]`, `p_le = 1/65`, `EXTREMO_NO_FORZADO_POR_GRADOS`), mientras
+`D_{e≥2} = -278` frente a `-252.9375` (`[-295, -224]`, `p_le = 4/65`,
+`COMPATIBLE_CON_GRADOS`). Por familia, `D_{e=1}` es extremo sólo en wheels_29
+(`-533 / -446.3125 / p_le = 1/65`), y `D_{e≥2}` sólo en wheels_29
+(`-327 / -289.671875 / p_le = 1/65`), mientras T3 (`p_ge = 3/65`) y pypi_90
+(`p_ge = 3/65`) quedan dentro. La asimetría de B queda así explicada por el primer
+nivel de exceso en el agregado, con wheels_29 cargando ambos niveles.
+
+**3. `H_B_MEZCLA`.** `Q = 736,823` real frente a media nula `538,161.453125` (mínimo
+`501,956`, máximo `589,553`, mediana inferior `536,387`, `p_ge = 1/65`):
+`MEZCLA_CONCENTRADA_NO_FORZADA_POR_GRADOS`. Sobre los 39 libres, `Q = 736,820` frente
+a `538,158.453125` (`p_ge = 1/65`). Por familia (real / media nula / `p_ge`): T3
+`384 / 203.640625 / 1/65`; pypi_90 `189 / 129.765625 / 4/65`; wheels_29
+`736,250 / 537,828.046875 / 1/65`. Signos de `D_p` en los 57 paquetes: 20 positivos,
+9 negativos, 28 ceros (libres: 19/7/13). Contribuyentes por `|D_p|`:
+`wheels_29.anthropic` `-780` (nulo medio `-669.640625`), `wheels_29.openai` `-335`
+(`-279.5`), `wheels_29.mlflow` `85` (`72.796875`), `wheels_29.dagster` `68`
+(`59.375`), `wheels_29.gradio` `54` (`40.09375`), `wheels_29.dbt-core` `24`
+(`17.03125`), `T3.astro:packages/astro` `19` (`13.359375`), `wheels_29.sqlalchemy`
+`16` (`17.984375`), `pypi_90.coverage` `9` (`7.046875`), `pypi_90.anyio` `7`
+(`4.359375`). La asimetría está más concentrada entre paquetes de lo que produce el
+nulo de grados, y de nuevo wheels_29 domina `Q`. Ningún contraste de M1.9 se
+promueve a ley empírica: P1 y P2 siguen siendo las dos únicas leyes empíricas.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -778,7 +847,9 @@ python3.14 -B cruce_p1_hojas.py             # P1 contra las 344 hojas de Pestañ
 python3.14 -B residuo_lam2_dc.py            # anatomía de lambda=2 (dc, firma) y cruce con P7/incidencia (~46 s CPU)
 python3.14 -B hipotesis_m1_7.py             # prerregistro M1.7: cinco hipótesis y compuerta B (~8 min, 8 procesos)
 python3.14 -B hipotesis_m1_8.py             # prerregistro M1.8: residuo doble de M1.7 (~4–8 min, 8 procesos)
+python3.14 -B hipotesis_m1_9.py             # prerregistro M1.9: segundo nivel de B y mezcla (~4–8 min, 8 procesos)
 ```
 
-`certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
+`hipotesis_m1_8.py` e `hipotesis_m1_9.py` son deterministas (dos corridas, `cmp` RC 0)
+y no escriben fuera de este directorio. `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.
