@@ -342,8 +342,10 @@ Lo que el nulo deja en pie:
   grados, pequeño en magnitud.
 - **P2 (tasa sin cadena)**: el nulo la reproduce dentro de la muestra en T3
   (`P(≥) = 44/65`), PyPI (`26/65`) y total (`4/65`, no concluyente); sólo wheels queda
-  algo alta (`2/65`). La tasa falsable de P2 no separa a los grafos reales del nulo de
-  grados, coherente con la lectura de §5.2.
+  algo alta (`2/65`). En la muestra, la tasa falsable de P2 no separa a los grafos
+  reales del nulo de grados, coherente con la lectura de §5.2; pero en la cola pesada
+  (M1.5) sí lo hace, y en dirección real > nulo (9.90 % frente a 7.02 %,
+  `P(≥) = 1/65`), así que la tasa 4–7 % no es homogénea entre paquetes.
 
 Limitaciones declaradas: `R = 64` fija el suelo del Monte Carlo en `1/65`; la muestra
 es la mitad de los paquetes activos y excluye `twilio`/`stripe` en wheels, por lo que
@@ -351,6 +353,110 @@ la tasa sin cadena muestral de wheels es menor que la del corpus; 18 paquetes qu
 fijos por rigidez de grados (idénticos en real y nulo). Ninguna de las conclusiones
 depende de esos fijos: el sentido y la magnitud del déficit se sostienen en wheels y
 en T3, y el teorema §5.2 se cumple en todas las réplicas.
+
+#### M1.5 — sesgo muestral, cola pesada y cruce de P1 con las hojas de Pestaña 7
+
+La muestra de M1.4 (15 de 27 paquetes activos en wheels) dejaba fuera 2,048 cortes de
+wheels: 195/2,048 (9.52 %) sin cadena y 24 de los 26 `λ = 4` sin cadena de wheels,
+concentrados en `twilio` (120 sin cadena), `stripe` (35), `prefect` (15), `wandb`
+(14) y `pinecone` (5); los otros 9 paquetes excluidos aportan 6 sin cadena en 140
+cortes. Para que el veredicto no dependa de ese sesgo, M1.5 fija a priori un control
+de cola pesada —esos 5 paquetes, el top-5 de wheels por `|sin cadena|`; el control es
+condicional a ese conjunto, no una muestra aleatoria— y corre el mismo nulo
+Maslov–Sneppen (`R = 64`, `splitmix64`, `10·m` swaps, misma derivación de semilla y
+misma validación: 120 casos 0 fallos, 5 paquetes 0 fallos, `sin λ < 4 = 0`): 1,908
+cortes reales, 189 sin cadena, 24 `λ = 4` sin cadena, 14 con cadena, 1,581 `λ = 2`
+(`control_cola_pesada.py`, `control_cola_pesada.json`).
+
+| ámbito top-5 | real | nulo medio [mín–máx] | `P(≤)` | `P(≥)` |
+|---|---:|---:|---:|---:|
+| `λ=4 sin / sin cadena` | 12.69 % | 19.17 % [11.94–26.47] | **4/65** | 62/65 |
+| `λ=4 sin / cortes` | 1.25 % | 1.34 % [0.84–1.89] | **4/13** | 46/65 |
+| `λ=4 con / cortes` | 0.73 % | 2.34 % [1.63–3.23] | **1/65** | 65/65 |
+| `λ=2 / cortes` | 82.86 % | 78.36 % [76.53–80.09] | 65/65 | **1/65** |
+| `sin cadena / cortes` | 9.90 % | 7.02 % [5.79–8.00] | 65/65 | **1/65** |
+
+En recuento de `λ = 4` sin cadena: real **24** frente a nulo medio 25.47. El déficit
+de `λ = 4` sin cadena sobrevive débil en el agregado top-5 (enriquecimiento
+`P(≤) = 4/65`; tasa `4/13`; recuento 24 frente a 25.47), y en `twilio` (12 frente a
+13.67) y `prefect` (1 frente a 4.23, `P(≤) = 2/65`), pero `stripe` invierte (9 frente
+a 4.19, `P(≥) = 2/65`; enriquecimiento 25.71 % frente a 51.03 %). La lectura de M1.4
+—los grafos reales suprimen `λ = 4` respecto del nulo— se sostiene como tendencia
+agregada, no paquete a paquete.
+
+| paquete | cortes | `λ=2` real vs nulo (`P(≥)`) | `sin cadena` real vs nulo (`P(≥)`) | `λ=4 sin` real / nulo medio | hojas P7 |
+|---|---:|---:|---:|---:|---|
+| `twilio` | 568 | 69.36 % vs 58.32 % (`1/65`) | 21.12 % vs 17.34 % (`1/65`) | 12 / 13.67 | no |
+| `stripe` | 939 | 91.05 % vs 91.53 % (`48/65`) | 3.72 % vs 0.87 % (`1/65`) | 9 / 4.19 | no |
+| `prefect` | 211 | 82.46 % vs 76.43 % (`2/65`) | 7.10 % vs 6.60 % (`5/13`) | 1 / 4.23 | sí (39 enlaces) |
+| `wandb` | 142 | 80.98 % vs 76.62 % (`6/65`) | 9.85 % vs 5.55 % (`4/65`) | 2 / 2.77 | sí (19 enlaces) |
+| `pinecone` | 48 | 89.58 % vs 75.44 % (`1/13`) | 10.41 % vs 8.99 % (`4/13`) | 0 / 0.61 | no |
+
+Aquí P1 (`λ = 2`) sobrevive en el agregado (`P(≥) = 1/65`); por paquete, `twilio`
+(`1/65`) y `prefect` (`2/65`) quedan por debajo de 0.05, `wandb` (`6/65`) y
+`pinecone` (`1/13` = 5/65) son positivos pero no concluyentes, y `stripe` no muestra
+residuo (91.05 % frente a 91.53 %). La tasa sin cadena de P2 **no** es invariante en
+la cola pesada: el real (9.90 %) supera al nulo (7.02 %, `P(≥) = 1/65`) y al promedio
+del corpus (355/6,775), y esa dirección también aparece en paquetes sueltos
+(`twilio`, `stripe`, `wandb`). Es decir, en los paquetes que más cortes sin cadena
+concentran los grafos reales **añaden** cortes sin cadena respecto de sus grados; la
+"invariante 4–7 %" es un promedio entre paquetes muy heterogéneos, no una tasa que
+los grados expliquen.
+
+**Cruce de P1 con las hojas de Pestaña 7.** `cruce_p1_hojas.py`
+(`cruce_p1_hojas.json`) lee en solo lectura Pestaña 7 y reconstruye exactamente sus
+344 enlaces hoja `F→R idénticos`: 331 cadenas `x→w→y` y 13 2-ciclos `x↔w`
+(coincide `total`, `por_tipo`, `por_tipo_pkg` y ejemplos de
+`fase2_radiografia_resultado.json`), repartidos en 16 paquetes. Cada enlace es un par
+de arcos `a = u→w` (`forward_only`) y `b = w→v` (`return_only`) con `dc = (1,1)`,
+`C2 = (0,0)`, `terminal` y `lost = {w}`, luego cada arco es un corte con
+`M = L \ {w}` (`n−1` nodos) y `L−e` con exactamente dos SCC: `λ = 2`. Que una hoja
+sea `λ = 2` es **definición**, no un hallazgo empírico; lo empírico es el residuo P1
+sobre el nulo.
+
+El cruce estructural contra los grafos sellados alcanza a 12 de los 16 paquetes:
+
+- **78 enlaces corpus** (4 paquetes: `dbt-core` 17, `prefect` 39, `sentry-sdk` 3,
+  `wandb` 19) usan el mismo `grafos_29.json` que wheels_29 (idéntico byte a byte,
+  `sha256 9f8f687e…`): **78/78 enlaces = 156/156 arcos** se confirman como hojas
+  (`lam=2`, `cadena`, `dc=1`, `C2=0`, `terminal`, lado esperado).
+- **249 enlaces de proyección** (8 paquetes en wheels_29: `openai` 171, `anthropic`
+  65, `huggingface_hub` 6, `aiohttp` 2, `httpx` 2; 3 en pypi_90: `anyio` 1, `jinja2`
+  1, `typer` 1) usan un grafo de site-packages distinto del sellado: las
+  coincidencias son estructurales. Se confirman **137/249 enlaces completos**
+  (`openai` 102/171, `anthropic` 29/65, `httpx` 2/2, `huggingface_hub` 2/6,
+  `jinja2` 1/1, `typer` 1/1; `aiohttp` 0/2, `anyio` 0/1) y en total **351/498
+  arcos** de proyección; el resto es arco no puente, fuera de `L`, ausente en el
+  grafo o sin mapear por nombres. Aparte, 17 enlaces de 4 paquetes (`click`,
+  `litellm`, `pydantic`, `torch`) no tienen grafo sellado y no se cruzan.
+- **Total: 507 arcos hoja distintos confirmados** en grafo sellado (215 enlaces
+  completos), el **8.60 %** de los 5,891 cortes `λ = 2` del corpus. La familia de
+  hojas de Pestaña 7 pesa, como mucho, un 8.6 % de P1 en el corpus.
+
+**¿Es P1 "las hojas"? No.** El residuo de P1 sobre el nulo es empírico y no se agota
+en las hojas:
+
+- En la muestra M1.4, los 6 paquetes con al menos un arco hoja confirmado (`aiohttp`,
+  `anthropic`, `anyio`, `dbt-core`, `jinja2`, `openai`) aportan 2,995/4,183 cortes
+  (71.59 %) y 2,765/3,735 `λ = 2` (74.02 %), con tasa `λ = 2` 92.32 % frente a
+  81.64 % en los 51 paquetes sin enlace P7; pero las hojas confirmadas son
+  374/2,765 = 13.52 % de su `λ = 2`. `nulo_grados.json` no guarda nulo `λ = 2` por
+  paquete en la muestra (sólo por ámbito), así que ahí no se atribuye el residuo a
+  las hojas.
+- `T3` no comparte ningún paquete con Pestaña 7 (0 enlaces) y conserva el residuo
+  (+6.03 pp, `P(≥) = 1/65`).
+- En el control top-5, que sí tiene nulo por paquete, `prefect` y `wandb` (con
+  hojas) dan +6.03 pp (`P(≥) = 2/65`) y +4.36 pp (`P(≥) = 6/65`), mientras `twilio`
+  (+11.03 pp, `P(≥) = 1/65`) y `pinecone` (+14.14 pp, `P(≥) = 1/13`) no tienen
+  hojas y `stripe` (sin hojas) no tiene residuo (−0.48 pp, `P(≥) = 48/65`).
+
+Conclusión de M1.5: P1 conserva un residuo empírico sobre el nulo de grados (+5.28 pp
+en la muestra agregada M1.4, `+5.279883` exacto, `P(≥) = 1/65`; +4.49 pp en el
+control top-5; +6.03 pp en T3), pero no es la firma de las hojas de Pestaña 7 —éstas
+son una clase geométrica de `λ = 2` por definición y explican como mucho el 8.6 % del
+`λ = 2` del corpus—; el residuo aparece en paquetes con y sin hojas. La tasa de P2 sí
+separa del nulo en la cola pesada (real > nulo, `P(≥) = 1/65`), lo que debilita la
+lectura de la tasa 4–7 % como invariante homogénea entre paquetes.
 
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
@@ -420,6 +526,10 @@ python3.14 -B certificado_lema.py --n 4     # atajo (~0.2 s) para revisar el mé
 python3.14 -B umbral.py --calibrar          # 6,775 cortes sellados, campo a campo
 python3.14 -B control_lam4.py               # tabla lambda=4 x cadena (~21 s)
 python3.14 -B teorema_diamante.py           # teorema del mínimo + censo n<=4 (~28 s)
+python3.14 -B anatomia_lam4.py              # anatomía de los 123 cortes lambda=4
+python3.14 -B nulo_grados.py                # nulo de grados, 64 réplicas (~4.5–5.5 min)
+python3.14 -B control_cola_pesada.py        # nulo en la cola pesada top-5 de wheels
+python3.14 -B cruce_p1_hojas.py             # P1 contra las 344 hojas de Pestaña 7 (solo lectura)
 ```
 
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`

@@ -14,17 +14,23 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van cuatro
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van cinco
   addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
   el teorema que explica ese control (`teorema_diamante.py`: `λ ≥ 4` es obligación, no
-  regularidad), y **M1.4**, la anatomía de los 47 cortes `λ = 4` sin cadena
+  regularidad), **M1.4**, la anatomía de los 47 cortes `λ = 4` sin cadena
   (`anatomia_lam4.py`) y el nulo de grados preservados (`nulo_grados.py`) que cierra la
   pregunta abierta de `LEMA` §5.1: el enriquecimiento de `λ = 4` entre cortes sin
   cadena queda **por debajo** del nulo de grados (`P(≤) = 1/65` en T3, wheels, PyPI y
   total), no es señal arquitectónica positiva; sólo P1 (`λ = 2`) deja un residuo real
-  de 4–6 puntos sobre el nulo.
+  de 4–6 puntos sobre el nulo. **M1.5** añade el control de cola pesada
+  (`control_cola_pesada.py`: los 5 paquetes de wheels con más cortes sin cadena,
+  1,908 cortes, mismo nulo; P1 sobrevive en el agregado top-5, el déficit de
+  `λ = 4` sin cadena se sostiene débil y la tasa sin cadena de P2 supera al nulo en la
+  cola pesada) y el cruce de P1 con las 344 hojas de Pestaña 7
+  (`cruce_p1_hojas.py`: 507 arcos hoja confirmados en grafo sellado, 8.60 % del
+  `λ = 2` del corpus; el residuo de P1 no se agota en las hojas).
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -70,6 +76,10 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `anatomia_lam4.json` | su salida (`LEMA` §5.1, M1.4) |
 | `nulo_grados.py` | nulo Maslov–Sneppen de grados preservados sobre SCC selladas: muestra estratificada fija, 64 réplicas por paquete, PRNG entero y contraste con `control_lam4.json`/`anatomia_lam4.json` |
 | `nulo_grados.json` | su salida: tasas reales vs nulo por familia y agregado, con `P` exactos (`LEMA` §5.1, M1.4) |
+| `control_cola_pesada.py` | control de cola pesada: nulo de grados sobre el top-5 de wheels fuera de la muestra (`twilio`, `stripe`, `prefect`, `wandb`, `pinecone`), con `control_cruzado` contra `anatomia_lam4.json`/`nulo_grados.json` |
+| `control_cola_pesada.json` | su salida: 1,908 cortes reales, nulo por ámbito y por paquete, `P` exactos (`LEMA` §5.1, M1.5) |
+| `cruce_p1_hojas.py` | cruce en solo lectura de P1 con las hojas de Pestaña 7: reconstruye los 344 enlaces, confirma los arcos hoja en los grafos sellados y mide la categoría con/sin hoja en la muestra M1.4 y en el top-5 |
+| `cruce_p1_hojas.json` | su salida: 507 arcos hoja confirmados (8.60 % del `λ = 2` del corpus), cruce estructural y residuo P1 por categoría (`LEMA` §5.1, M1.5) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -113,12 +123,16 @@ python3.14 -B control_lam4.py            # λ = 4 contra cadena, test exacto (~2
 python3.14 -B teorema_diamante.py        # teorema del mínimo + censos (~28 s)
 python3.14 -B anatomia_lam4.py           # anatomía de los 123 cortes λ = 4 (~30–50 s)
 python3.14 -B nulo_grados.py             # nulo de grados, 64 réplicas (~4.5–5.5 min, 8 procesos)
+python3.14 -B control_cola_pesada.py      # nulo en el top-5 de wheels fuera de la muestra (M1.5)
+python3.14 -B cruce_p1_hojas.py           # P1 contra las 344 hojas de Pestaña 7, solo lectura (~23 s)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
-`anatomia_lam4.py` y `nulo_grados.py` son deterministas: dos corridas producen JSON
-idénticos byte a byte (`sha256_script` embebido incluido).
+`anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py` y `cruce_p1_hojas.py`
+son deterministas: dos corridas producen JSON idénticos byte a byte (`sha256_script`
+embebido incluido). `cruce_p1_hojas.py` lee Pestaña 7 en solo lectura y no escribe
+fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -149,4 +163,11 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   y ya decide la pregunta de `LEMA` §5.1 (el enriquecimiento observado queda por debajo
   del nulo de grados; P1 conserva un residuo de 4–6 puntos). Quedan fuera la muestra
   completa y los paquetes con grados rígidos, documentados en `nulo_grados.json`.
+- **No** convierte el control de cola pesada M1.5 en una muestra aleatoria: el top-5
+  de wheels (`twilio`, `stripe`, `prefect`, `wandb`, `pinecone`) se fija a priori por
+  ser la cola que concentra cortes sin cadena y el control es condicional a ese
+  conjunto; deja fuera 140 cortes de los otros 9 paquetes excluidos de la muestra.
+  Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
+  `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
+  `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
