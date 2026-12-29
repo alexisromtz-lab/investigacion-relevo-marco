@@ -963,6 +963,82 @@ paquetes es forma de grados explicada por el nulo y que la polaridad extrema se
 concentra en los grandes; sigue siendo un resultado contrastado de esta muestra,
 no una ley empírica nueva: P1 y P2 continúan siendo las dos únicas.
 
+#### M1.13 — censo de 149 paquetes, anatomía mecánica de `lado` y cota `dc ≥ 3` en `λ = 4`
+
+M1.12 dejó el nulo en 71 paquetes. `PREREGISTRO_M1_13.md` (commit `7580ff4`)
+congela antes de medir el censo completo: `hipotesis_m1_13.py`
+(`hipotesis_m1_13.json`) corre el mismo nulo Maslov–Sneppen de grados+lado de
+M1.4/M1.11/M1.12 (`R = 64`, semilla `20261228`, `10·m` swaps aceptados) sobre
+los **149** paquetes sellados (`T3` 30, `wheels_29` 29, `pypi_90` 90:
+`149 × 64 = 9,536` réplicas por paquete). Los 39 inactivos (`n = 1, m = 0`: 2 de
+`wheels_29` y 37 de `pypi_90`) no abortan: aportan `N = 0` al censo y el nulo
+devuelve el grafo sin cortes. Se validan sin fallos la integridad y los tres
+autotests, los 149 reales contra `marco.cortes_de_paquete` (6,775 cortes: 4,183
+de la muestra M1.4, 6,231 en los 71 cubiertos, 544 en los 78 nuevos; multiconjunto
+`(λ, cadena, lado, dc, firma, subtipo)` exacto y reproducción de
+`residuo_lam2_dc.json`), el nulo M1.4/M1.11 en los 57, el nulo M1.10 en los 14,
+el nulo M1.12 en los 71 y la consistencia de las 9,536 réplicas. Dos corridas
+producen `hipotesis_m1_13.json` idéntico byte a byte (`cmp` RC 0).
+
+| contraste de nivel | real | media nula | rango nulo | `p_le` / `p_ge` | veredicto |
+|---|---:|---:|---|---|---|
+| censo 149 (primario) | `−479/5891 = −0.081310` | `−0.073993` | `[−0.083104, −0.066472]` | `3/65` / `63/65` | `COMPATIBLE_CON_GRADOS` |
+| T3 (30) | `13/165 = 0.078787` | `0.064538` | `[0.016181, 0.110344]` | `56/65` / `2/13` | `COMPATIBLE_CON_GRADOS` |
+| wheels_29 (29) | `−289/2537 = −0.113914` | `−0.102170` | `[−0.110640, −0.095519]` | `1/65` / `1/1` | `POLARIDAD_MAS_RETURN_QUE_GRADOS` |
+| pypi_90 (90) | `73/487 = 0.149897` | `0.129318` | `[0.098398, 0.161147]` | `62/65` / `4/65` | `COMPATIBLE_CON_GRADOS` |
+| nuevos 78 | `2/19 = 0.105263` | `0.091013` | `[0.051597, 0.132701]` | `58/65` / `8/65` | `COMPATIBLE_CON_GRADOS` |
+| activos 110 | `−479/5891 = −0.081310` | `−0.073993` | `[−0.083104, −0.066472]` | `3/65` / `63/65` | `COMPATIBLE_CON_GRADOS` |
+| muestra 71 | `−527/5435 = −0.096964` | `−0.087457` | `[−0.097081, −0.080110]` | `2/65` / `64/65` | `COMPATIBLE_CON_GRADOS` |
+| sin cadena 149 | `49/71 = 0.690140` | `0.529240` | `[0.437956, 0.600719]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+| `λ ≥ 3` con cadena 149 | `118/529 = 0.223062` | `0.132668` | `[0.075268, 0.179916]` | `1/1` / `1/65` | `POLARIDAD_MAS_FORWARD_QUE_GRADOS` |
+| `λ = 4` con cadena 149 | `6/19 = 0.315789` | `0.262813` | `[0.086614, 0.425806]` | `51/65` / `3/13` | `COMPATIBLE_CON_GRADOS` |
+| `λ = 4` sin cadena 149 | `27/47 = 0.574468` | `0.412807` | `[0.086206, 0.629629]` | `12/13` / `6/65` | `COMPATIBLE_CON_GRADOS` |
+
+La descomposición mecánica de `λ = 2` en las seis categorías fijadas
+(`dc = 1` y firma `(1,1)` separada en `2_ciclo` / `cadena_simetrica`; `(1, >1)`;
+`(>1, 1)`; `(>1, >1)`; `dc ≥ 2`) es exacta en los 149 paquetes y en las 9,536
+réplicas del nulo: 0 violaciones de las condiciones (a)–(d) y `desviación
+mecánica = 0` en todos los agregados.
+
+| categoría `λ = 2` (censo 149) | `N` | `F` | `R` | `B` | `S = F − R` |
+|---|---:|---:|---:|---:|---:|
+| `dc1_1_1_2ciclo` | 84 | 42 | 42 | 0 | 0 |
+| `dc1_1_1_cadena_simetrica` | 2,194 | 1,097 | 1,097 | 0 | 0 |
+| `dc1_1_mayor` | 1,536 | 1,536 | 0 | 0 | 1,536 |
+| `dc1_mayor_1` | 2,019 | 0 | 2,019 | 0 | −2,019 |
+| `dc1_mayor_mayor` | 0 | 0 | 0 | 0 | 0 |
+| `dc_ge2` | 58 | 11 | 7 | 40 | 4 |
+| **total** | **5,891** | **2,686** | **3,165** | **40** | **−479** |
+
+La identidad mecánica `S_mecanico_esperado = (N−B)_{dc1_1_mayor} −
+(N−B)_{dc1_mayor_1} + S_{dc_ge2}` coincide exactamente con `S_lam2` en cada
+paquete y en los agregados (`T3`: `90 − 63 − 1 = 26`; `wheels_29`:
+`1275 − 1856 + 3 = −578`; `pypi_90`: `171 − 100 + 2 = 73`; censo:
+`1536 − 2019 + 4 = −479`). En las 9,536 réplicas del nulo tampoco hay
+`dc1_mayor_mayor` ni desviación. La cota `λ = 4 ⇒ dc ≥ 3` se sostiene en real
+(123 cortes, `dc_min = 3`, 0 violaciones) y en el nulo (13,448 cortes `λ = 4`,
+`dc_min = 3`, 0 violaciones; media 210.125 por réplica).
+
+La clasificación de cada paquete frente a sus 64 réplicas propias da en el censo
+149: 3 extremos `return` (todos de `wheels_29`: `anthropic`, `openai`, `stripe`),
+4 extremos `forward` (todos de `wheels_29`: `dagster`, `dbt-core`, `gradio`,
+`twilio`), 101 compatibles y 41 sin datos (los 39 inactivos más `funcy` y
+`marshmallow`, que tienen `N_lam2 = 0`). En los 78 nuevos no hay ningún extremo
+(41 compatibles, 37 sin datos); los 71 cubiertos reproducen exactamente M1.12
+(3/4/60/4).
+
+**Lectura.** El censo completo no mueve el veredicto agregado de `λ = 2`:
+`p_lam2 = −479/5891` queda dentro del rango nulo (`p_le = 3/65`), y la señal
+`return` de `wheels_29` (`p_le = 1/65`) sigue siendo de esa familia, no del censo
+ni de los 78 nuevos. Sin cadena (`49/71`) y `λ ≥ 3` con cadena (`118/529`) del
+censo completo sí quedan más `forward` que el nulo (`p_ge = 1/65`), y `λ = 4`
+con y sin cadena son compatibles. La asimetría de `lado` en `λ = 2` deja de ser
+un residuo a explicar: es una **identidad mecánica exacta** —pares `(1,1)`
+balanceados, `(1, >1)` sólo `forward`, `(>1, 1)` sólo `return` y el resto en
+`dc ≥ 2`— que se cumple igual en real y en nulo; y `dc ≥ 3` para `λ = 4` se
+comporta como cota estructural también bajo el nulo. Anatomía e identidad, no
+ley empírica nueva: P1 y P2 siguen siendo las dos únicas.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -1042,10 +1118,11 @@ python3.14 -B hipotesis_m1_9.py             # prerregistro M1.9: segundo nivel d
 python3.14 -B hipotesis_m1_10.py            # prerregistro M1.10: selección de cola pesada y lambda=4 (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_11.py            # prerregistro M1.11: polaridad de lado y nulo de grados extendido (~4–6 min, 8 procesos)
 python3.14 -B hipotesis_m1_12.py            # prerregistro M1.12: escala, concentración y unidad de paquete (~7 min, 8 procesos)
+python3.14 -B hipotesis_m1_13.py            # prerregistro M1.13: censo de 149 paquetes y anatomía de lado (~35-45 min, 8 procesos)
 ```
 
 `hipotesis_m1_8.py`, `hipotesis_m1_9.py`, `hipotesis_m1_10.py`,
-`hipotesis_m1_11.py` e `hipotesis_m1_12.py` son deterministas
+`hipotesis_m1_11.py`, `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas
 (dos corridas, `cmp` RC 0) y no escriben fuera de este directorio.
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.

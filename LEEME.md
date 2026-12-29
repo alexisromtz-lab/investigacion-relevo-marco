@@ -82,6 +82,23 @@ que la línea ya midió. Concretamente:
   `COMPATIBLE_CON_SELECCION`), `λ = 4 sin cadena` y su enriquecimiento son
   compatibles, y P1 (`λ = 2`) mantiene el exceso (`p_ge = 1/65`). La selección
   condicional explica la cola de P2, no el déficit de `λ = 4 con cadena`.
+  **M1.13** (`PREREGISTRO_M1_13.md`, `hipotesis_m1_13.py`) completa el censo:
+  corre el nulo de grados+lado sobre los **149** paquetes sellados (`T3` 30,
+  `wheels_29` 29, `pypi_90` 90; `149 × 64 = 9,536` réplicas; los 39 inactivos
+  `n = 1, m = 0` aportan `N = 0` sin abortar), reproduce exactos los 6,775
+  cortes reales y los nulos M1.4/M1.11 (57 paquetes), M1.10 (14) y M1.12 (71).
+  El primario `H_CENSO_149_POLARIDAD` da `COMPATIBLE_CON_GRADOS` (`p_lam2 =
+  −479/5891 = −0.081310`, media nula `−0.073993`, rango `[−0.083104,
+  −0.066472]`, `p_le = 3/65`); la señal `wheels_29` sigue siendo
+  `POLARIDAD_MAS_RETURN_QUE_GRADOS` (`p_le = 1/65`), y en el censo completo
+  `sin cadena` (`49/71`) y `λ ≥ 3 con cadena` (`118/529`) son
+  `POLARIDAD_MAS_FORWARD_QUE_GRADOS` (`p_ge = 1/65`), mientras `λ = 4` con y
+  sin cadena son compatibles. La anatomía de `λ = 2` es identidad mecánica
+  exacta en los 149 y en las 9,536 réplicas (0 violaciones, desviación 0): los
+  pares `(1,1)` se balancean, `(1, >1)` sólo es `forward`, `(>1, 1)` sólo
+  `return` y `B` sólo aparece en `dc ≥ 2`; la cota `λ = 4 ⇒ dc ≥ 3` se sostiene
+  en real (123 cortes) y en el nulo (13,448 cortes `λ = 4`, 0 violaciones). No
+  es ley empírica nueva: P1 y P2 siguen siendo las dos únicas.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -151,6 +168,9 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_12.md` | prerregistro congelado antes de ejecutar M1.12: nulo extendido a 71 paquetes, polaridad sin gigantes, escala, concentración, rangos exactos y permutaciones (`commit da8b453`) |
 | `hipotesis_m1_12.py` | contraste prerregistrado de escala, concentración y unidad de paquete; extiende el nulo de grados a los 71 paquetes y reproduce exactos M1.4, M1.10 y M1.11; sólo `int`/`Fraction` |
 | `hipotesis_m1_12.json` | su salida: validaciones 0 fallos, 71 paquetes con nulo y contraste propio, primario `H_WHEELS_SIN_GIGANTES`, doce secundarios, permutaciones, extremos y `sha256_script` (`LEMA` §5.1, M1.12) |
+| `PREREGISTRO_M1_13.md` | prerregistro congelado antes de ejecutar M1.13: censo de 149 paquetes, descomposición mecánica de `lado` en `λ = 2`, anatomía en real y nulo, cota `dc ≥ 3` en `λ = 4` y reproducciones (`commit 7580ff4`) |
+| `hipotesis_m1_13.py` | contraste prerregistrado del censo 149; extiende el nulo de grados+lado a 149 paquetes (`149 × 64`), descompone `λ = 2` por `dc`/firma/subtipo y reproduce exactos M1.4, M1.10, M1.11 y M1.12; sólo `int`/`Fraction` |
+| `hipotesis_m1_13.json` | su salida: validaciones 0 fallos, censo 149, descomposición mecánica real y nula, resumen de extremos, primario `H_CENSO_149_POLARIDAD`, catorce secundarios, veredictos y `sha256_script` (`LEMA` §5.1, M1.13) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -203,13 +223,14 @@ python3.14 -B hipotesis_m1_9.py           # proyección de segundo nivel de B, e
 python3.14 -B hipotesis_m1_10.py          # selección de cola pesada y lambda=4, escribe hipotesis_m1_10.json (~4–8 min, 8 procesos)
 python3.14 -B hipotesis_m1_11.py          # polaridad de lado y nulo de grados extendido, escribe hipotesis_m1_11.json (~4–6 min, 8 procesos)
 python3.14 -B hipotesis_m1_12.py          # escala, concentración y unidad de paquete, escribe hipotesis_m1_12.json (~7 min, 8 procesos)
+python3.14 -B hipotesis_m1_13.py          # censo de 149 paquetes y anatomía de lado, escribe hipotesis_m1_13.json (~35–45 min, 8 procesos)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
-`hipotesis_m1_10.py`, `hipotesis_m1_11.py` e `hipotesis_m1_12.py` son deterministas:
+`hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
@@ -257,7 +278,11 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   M1.12 reejecuta el nulo sobre 71 paquetes (los 57 de M1.4 más los 14 de M1.10)
   para separar escala y composición dentro de wheels_29; no llega a los 149
   paquetes del corpus ni a más réplicas, y la inversión de polaridad al quitar
-  los gigantes no se promueve a ley empírica.
+  los gigantes no se promueve a ley empírica. M1.13 sí llega a los 149 paquetes
+  con 64 réplicas cada uno, pero mantiene el mismo `R` y semilla del nulo de
+  grados; su anatomía de `lado` en `λ = 2` y su cota `dc ≥ 3` en `λ = 4` son
+  identidades estructurales verificadas también en el nulo, no leyes empíricas
+  nuevas (P1 y P2 siguen siendo las dos únicas).
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
