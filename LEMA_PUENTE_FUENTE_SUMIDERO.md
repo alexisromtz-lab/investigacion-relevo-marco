@@ -458,6 +458,110 @@ son una clase geométrica de `λ = 2` por definición y explican como mucho el 8
 separa del nulo en la cola pesada (real > nulo, `P(≥) = 1/65`), lo que debilita la
 lectura de la tasa 4–7 % como invariante homogénea entre paquetes.
 
+#### M1.6 — anatomía de `λ = 2`: `dc`, firma `(in, out)` y correspondencia con `M`
+
+`residuo_lam2_dc.py` (`residuo_lam2_dc.json`) descompone los 5,891 cortes `λ = 2` de
+las tres familias selladas (330 T3, 5,074 wheels_29, 487 pypi_90) por número de nodos
+perdidos `dc` y, cuando `dc = 1`, por la firma `(in(w), out(w))` del nodo perdido `w`
+en `L` (grados en `L`, no en `L − e`):
+
+- `(1,1)`: `w` se aísla con una sola arista; subtipo `2_ciclo` si `pred(w) == succ(w)`
+  y `cadena_simetrica` si `pred(w) != succ(w)`.
+- `(1,>1)` y `(>1,1)`: sólo la arista entrante (respectivamente saliente) de `w` es
+  puente.
+- `(>1,>1)`: imposible retirando una sola arista (comprobado `= 0` en las tres
+  familias y en el top-5).
+
+| familia | `λ=2` | `dc=1` | `dc≥2` | `(1,1)` | `(1,>1)` | `(>1,1)` | `(>1,>1)` | nodos `(1,1)` | `2_ciclo` | `cadena_simetrica` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T3 | 330 | 309 (93.636363 %) | 21 | 156 | 90 | 63 | 0 | 78 | 10 | 68 |
+| wheels_29 | 5,074 | 5,065 (99.822625 %) | 9 | 1,934 | 1,275 | 1,856 | 0 | 967 | 21 | 946 |
+| pypi_90 | 487 | 459 (94.250513 %) | 28 | 188 | 171 | 100 | 0 | 94 | 11 | 83 |
+
+Tres identidades automáticas, no hallazgos: con `λ = 2, dc = 1` se cumple siempre
+`cadena = True`, `terminal = True` y `C2 = 0` bajo `Abs(2)` (los 309/5,065/459 cortes
+`dc = 1` de cada familia, y los 1,578 del top-5); `(>1,>1)` no puede aislar `w`
+retirando una sola arista; y el nodo perdido es el único `x ∈ g["ln"]` con
+`tam2[comp2[x]] == 1`. La descomposición no es uniforme: `dc ≥ 2` pesa 6.36 % en T3 y
+5.75 % en PyPI pero sólo 0.18 % (9/5,074) en wheels_29.
+
+**Top-5 de wheels (donde vive el residuo de P1).** En los 5 paquetes de M1.5
+(1,908 cortes, 1,581 `λ = 2`), `dc = 1` es 1,578 (99.81 %) y `dc ≥ 2` sólo 3
+(`prefect` 1, `wandb` 2); las firmas son `(1,1)` 526, `(1,>1)` 649, `(>1,1)` 403 y
+`(>1,>1)` 0. Los 263 nodos `(1,1)` son **todos `cadena_simetrica`** (0 `2_ciclo`), y
+los 116 arcos P7 confirmados en el top-5 son todos `cadena_simetrica` (58 enlaces en
+`prefect` 39 y `wandb` 19).
+
+| paquete | `λ=2` | `(1,1)` | `(1,>1)` | `(>1,1)` | `dc≥2` | nodos `(1,1)` | arcos P7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `twilio` | 394 | 0 | 391 | 3 | 0 | 0 | 0 |
+| `stripe` | 855 | 374 | 131 | 350 | 0 | 187 | 0 |
+| `prefect` | 174 | 78 | 66 | 29 | 1 | 39 | 78 |
+| `wandb` | 115 | 38 | 56 | 19 | 2 | 19 | 38 |
+| `pinecone` | 43 | 36 | 5 | 2 | 0 | 18 | 0 |
+
+En wheels_29 los 21 nodos `2_ciclo` están en 6 paquetes: `qdrant-client` 10,
+`uvicorn` 5, `huggingface_hub` 3, `cohere` 1, `dagster` 1 y `mlflow` 1; en T3 los 10
+se reparten en `vue` 4, `hono` 2, `query` 2, `astro` 1, `nest` 1; en pypi_90 los 11 en
+`tenacity` 4 y `dill`, `jinja2`, `jsonschema`, `pyrsistent`, `quart`, `taskiq`,
+`websockets` con 1 cada uno.
+
+**Reconciliación Pestaña 7 (13 `2_cycle`) contra wheels_29 (21 nodos `2_ciclo`).** No
+son el mismo universo ni la misma unidad: P7 cuenta **enlaces** hoja (cada enlace es
+un par de arcos `a = u→w`, `b = w→v`; 344 enlaces = 331 `chain` + 13 `2_cycle`), y
+wheels_29 cuenta **nodos** hoja `(1,1)` `dc = 1`. Los 13 enlaces `2_cycle` de P7 se
+reparten en `huggingface_hub` 6 (en wheels_29) y 7 fuera de wheels_29 (`torch` 5,
+`jinja2` 1, `litellm` 1); los 21 nodos `2_ciclo` de wheels_29 son 15 forzados por
+estrella (`qdrant-client` 10, `uvicorn` 5; un solo hub con `in_L = out_L = n_L − 1`)
+y 6 no forzados (`huggingface_hub` 3, `cohere` 1, `dagster` 1, `mlflow` 1). Sólo
+`huggingface_hub` coincide en ambos conjuntos: de los 6 enlaces P7 `2_cycle` del
+paquete, 2 pares completos se confirman en el grafo sellado
+(`huggingface_hub._commit_api`–`huggingface_hub.lfs` y
+`huggingface_hub.hf_api`–`huggingface_hub.utils.endpoint_helpers`, 4 arcos) y
+coinciden con 2 de los 3 pares `pure2` sellados (el tercero,
+`huggingface_hub.utils`–`huggingface_hub.utils._telemetry`, no está en P7); los otros
+4 enlaces P7 son proyección sobre el grafo instalado.
+
+En wheels_29, P7 confirma 502 arcos de sus 324 enlaces: **423** sobre
+`cadena_simetrica` (212 nodos: 211 con ambos arcos y 1 arco suelto), **4** sobre
+`2_ciclo` (2 nodos, ambos arcos) y **75** asimétricos (firmas `(2,1)` 67, `(3,1)` 4,
+`(1,2)` 4; `openai` 66, `anthropic` 6, `aiohttp` 2, `huggingface_hub` 1). La
+cobertura P7 sobre el `(1,1)` de wheels_29 es **427/1,934 = 22.078593 %** de arcos y
+**213/967 = 22.026887 %** de nodos con ambos arcos (211/946 = 22.304439 % de las
+cadenas simétricas; 2/21 = 9.523809 % de los `2_ciclo`).
+
+**Correspondencia con `M` de la pestaña de incidencia.** Con
+`M_ij = #{w ∈ L_A : pred(w)=i, succ(w)=j}`, `L_A = {w : indeg=outdeg=1 en la SCC base
+y base\w fuertemente conexa}`, la validación exacta sobre los 29 paquetes de
+wheels_29 (versiones 29/29 idénticas, `grafos_29` `sha256 9f8f687e…` idéntico al
+sellado) da:
+
+- `tr(M) = Σ_i M_ii = pure2 = 21` → nodos `2_ciclo`;
+- `Σ_{i≠j} M_ij = chains = 946` → nodos `cadena_simetrica`;
+- `leaves = chains + pure2 = 967` → nodos `(1,1)` `dc = 1`; `M_entries` 629,
+  `max_diag`, `max_secante` (nombres literales del JSON de incidencia) y
+  `pairs_pure2` coinciden paquete a paquete. Única salvedad de `base_n`:
+  `mercadopago` y `safetensors` tienen `scc_count 0` y `base_n 0` en incidencia; aquí
+  `L` es el nodo trivial (`n_L = 1`, 0 cortes, `M` 0/0/0), que coincide.
+
+El nulo Maslov–Sneppen de incidencia (semilla `20261222`, 100 réplicas,
+`attempts_factor 10`, distinto del nulo de M1.4: `R = 64`, semilla `20261228`) separa
+los dos orígenes de los 21 `2_ciclo`: `qdrant-client` (10) y `uvicorn` (5) quedan
+exactamente reproducidos por grados (`10/10` y `5/5`, 100/100 réplicas ≥ real), es
+decir son forzados por estrella; los 6 no forzados tienen `pure2` real frente a
+media y réplicas ≥ real: `huggingface_hub` 3 / 0.73 / 6, `dagster` 1 / 0.04 / 4,
+`mlflow` 1 / 0.19 / 17, `cohere` 1 / 0.81 / 62.
+
+**Lectura de M1.6.** En el top-5, donde M1.5 localizó el residuo de P1 sobre el nulo,
+los 526 cortes `(1,1)` son todos `cadena_simetrica`: el residuo de P1 no se explica
+por `2_ciclo`. En wheels_29, los 21 `2_ciclo` se concentran en 6 paquetes y 15 de
+ellos son forzados por grados (estrella); el nulo de incidencia sólo deja por encima
+a `huggingface_hub`, `dagster` y `mlflow` en la cola (`6/100`, `4/100`, `17/100`), y
+no a `cohere` (`62/100`). La reconciliación 13 vs 21 queda cerrada: P7 cuenta enlaces
+`2_cycle` (13, la mitad fuera de wheels_29 o sobre grafos instalados) y wheels_29
+cuenta nodos `2_ciclo` (21, 15 de ellos forzados por estrella), con solapamiento
+confirmado de 2 pares completos en `huggingface_hub`.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -530,6 +634,7 @@ python3.14 -B anatomia_lam4.py              # anatomía de los 123 cortes lambda
 python3.14 -B nulo_grados.py                # nulo de grados, 64 réplicas (~4.5–5.5 min)
 python3.14 -B control_cola_pesada.py        # nulo en la cola pesada top-5 de wheels
 python3.14 -B cruce_p1_hojas.py             # P1 contra las 344 hojas de Pestaña 7 (solo lectura)
+python3.14 -B residuo_lam2_dc.py            # anatomía de lambda=2 (dc, firma) y cruce con P7/incidencia (~46 s CPU)
 ```
 
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`

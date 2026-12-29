@@ -14,7 +14,7 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van cinco
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van seis
   addenda sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
@@ -30,7 +30,14 @@ que la línea ya midió. Concretamente:
   `λ = 4` sin cadena se sostiene débil y la tasa sin cadena de P2 supera al nulo en la
   cola pesada) y el cruce de P1 con las 344 hojas de Pestaña 7
   (`cruce_p1_hojas.py`: 507 arcos hoja confirmados en grafo sellado, 8.60 % del
-  `λ = 2` del corpus; el residuo de P1 no se agota en las hojas).
+  `λ = 2` del corpus; el residuo de P1 no se agota en las hojas). **M1.6** descompone
+  los 5,891 cortes `λ = 2` por `dc` y firma `(in, out)` del nodo perdido
+  (`residuo_lam2_dc.py`: `dc = 1` domina en wheels_29 con 99.82 %; en el top-5 las
+  263 hojas `(1,1)` son todas `cadena_simetrica`, 0 `2_ciclo`), reconcilia los 13
+  enlaces `2_cycle` de Pestaña 7 con los 21 nodos `2_ciclo` de wheels_29 (15 forzados
+  por estrella, 6 no forzados; 2 pares completos de `huggingface_hub` coinciden) y
+  valida exactamente la correspondencia `tr(M) = pure2 = 21`,
+  `Σ_{i≠j} M_ij = chains = 946`, `leaves = 967` con la pestaña de incidencia.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -80,6 +87,8 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `control_cola_pesada.json` | su salida: 1,908 cortes reales, nulo por ámbito y por paquete, `P` exactos (`LEMA` §5.1, M1.5) |
 | `cruce_p1_hojas.py` | cruce en solo lectura de P1 con las hojas de Pestaña 7: reconstruye los 344 enlaces, confirma los arcos hoja en los grafos sellados y mide la categoría con/sin hoja en la muestra M1.4 y en el top-5 |
 | `cruce_p1_hojas.json` | su salida: 507 arcos hoja confirmados (8.60 % del `λ = 2` del corpus), cruce estructural y residuo P1 por categoría (`LEMA` §5.1, M1.5) |
+| `residuo_lam2_dc.py` | descomposición de `λ = 2` por `dc` y firma `(in, out)` del nodo perdido; reconciliación P7 (13 enlaces `2_cycle`) vs wheels_29 (21 nodos `2_ciclo`) y correspondencia exacta con `M` de la pestaña de incidencia (solo lectura) |
+| `residuo_lam2_dc.json` | su salida: familias, control top-5, reconciliación P7 y subsección `M` con nulo de incidencia (`LEMA` §5.1, M1.6) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -125,14 +134,16 @@ python3.14 -B anatomia_lam4.py           # anatomía de los 123 cortes λ = 4 (~
 python3.14 -B nulo_grados.py             # nulo de grados, 64 réplicas (~4.5–5.5 min, 8 procesos)
 python3.14 -B control_cola_pesada.py      # nulo en el top-5 de wheels fuera de la muestra (M1.5)
 python3.14 -B cruce_p1_hojas.py           # P1 contra las 344 hojas de Pestaña 7, solo lectura (~23 s)
+python3.14 -B residuo_lam2_dc.py          # λ=2 por dc y firma; P7 vs wheels_29 y M de incidencia (~46 s CPU, M1.6)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
-`anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py` y `cruce_p1_hojas.py`
-son deterministas: dos corridas producen JSON idénticos byte a byte (`sha256_script`
-embebido incluido). `cruce_p1_hojas.py` lee Pestaña 7 en solo lectura y no escribe
-fuera de este directorio.
+`anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`
+y `residuo_lam2_dc.py` son deterministas: dos corridas producen JSON idénticos byte a
+byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py` y `residuo_lam2_dc.py`
+leen Pestaña 7 y la pestaña de incidencia en solo lectura y no escriben fuera de este
+directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -170,4 +181,10 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   Tampoco cruza los 17 enlaces de Pestaña 7 cuyos 4 paquetes (`click`, `litellm`,
   `pydantic`, `torch`) no tienen grafo sellado, ni convierte las hojas en hallazgo:
   `hoja ⇒ λ = 2` es definición (`LEMA` §5.1, M1.5).
+- **No** contrasta las firmas asimétricas `(1,>1)` / `(>1,1)` ni los 6 `2_ciclo` no
+  forzados contra un nulo propio de firmas: M1.6 describe y valida identidades, y el
+  nulo de incidencia (semilla `20261222`, 100 réplicas) sólo cubre los 6 paquetes con
+  `pure2` de wheels_29; no se mezcla con el nulo de grados de M1.4 (`R = 64`). El
+  cruce P7 se limita a los grafos sellados y no convierte los 13 enlaces `2_cycle`
+  en 13 nodos: P7 cuenta enlaces (pares de arcos) y wheels_29 nodos hoja.
 - **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
