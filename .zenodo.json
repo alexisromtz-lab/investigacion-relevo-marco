@@ -1,0 +1,38 @@
+{
+  "title": "Relevo M1 (marco): lema del puente certificado, P1 y P2 como únicas leyes empíricas en T3 y umbral relativo — falsación, robustez y CLI determinista",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Corte <strong>M1</strong> de la línea de relevo (etiqueta <code>corte-m1-v1</code>, commit <code>9523ed7</code>) con las addendas M1.1–M1.15 y M2 OOS (cierre en <code>b61e221</code>). No mide una familia nueva de software: ordena lo ya medido y separa teorema, identidad y ley empírica.</p><p><strong>Lema del puente (teorema demostrado):</strong> para todo puente <code>e = (u, v)</code> de una SCC <code>L</code>, la condensación <code>Cond(L − e)</code> tiene exactamente una fuente, el bloque <code>[v]</code>, y exactamente un sumidero, el bloque <code>[u]</code>. Certificado exhaustivo <code>n = 2..5</code>: 1,052,740 digrafos, 566,705 fuertemente conexos, 6,338,272 arcos, 1,355,562 puentes, 0 fallos; 408/408 en T3. P3 y P5 se reclasifican como identidades estructurales, no como hallazgos sobre software; P1 y P2 quedan como las dos únicas leyes empíricas en el grafo T3 sellado: P1 <code>λ = 2</code> 330/408 = 80.9 %; P2 sin cadena 23/408 = 5.64 %, con <code>λ ≥ 4</code> como teorema (mínimo observado <code>λ = 5</code> en T3).</p><p><strong>Umbral relativo:</strong> la frase «T2 destruye el 96.6 % del relevo» se convierte en experimento con compuerta parametrizable <code>|C| ≥ k</code> y <code>|C| ≥ ⌈τ|L|⌉</code>: bajo <code>|C| ≥ 2</code> rompe 6,700/6,775 (98.89 % en total; 394/408 = 96.56 % en T3), pero bajo <code>|C| ≥ 1</code> y las 11 compuertas relativas no rompe ninguna de las 6,775 filas; bajo <code>|C| ≥ 3, 4, 5</code> rompe 74, 105 y 56, no monótona en su propio parámetro. T2 y <code>relay</code> quedan fuera del índice porque su valor lo fija la compuerta, no el paquete.</p><p><strong>Robustez y falsación:</strong> M1.15 re-extrae T3 sin aristas solo-tipo (10,039 aristas selladas → 7,983 de valor, 79.52 %; 194 cortes): P1 <code>FALSADA</code> (146/194 = 75.25 %, fuera de 80–90 %) y P2 <code>FALSADA</code> (17/194 = 8.76 %, fuera de 4–7 %), <code>veredicto_global = T3_CAMBIA_CON_LEY_FALSADA</code>. M2 OOS prueba P1 y P2 fuera de muestra en 9 paquetes retenidos de <code>estados65</code>: primario <code>G_all</code> P1 141/182 = 77.47 % <code>FALSADA</code>, P2 15/182 = 8.24 % <code>FALSADA</code>; secundario <code>G_valor</code> P1 85/133 = 63.90 %, P2 17/133 = 12.78 %; global <code>NINGUNA_SOBREVIVE</code>. Ambos resultados negativos se documentan tal cual, con corrida oficial única y regla de parada, sin abrir variantes ni promover leyes nuevas.</p><p><strong>CLI de fragilidad (contrato M1.1):</strong> <code>cli_fragilidad.py</code> implementa P1 y P2 como métricas con denominador, excluye T2/<code>relay</code> y mantiene la guarda <em>fail-closed</em> del lema del puente siempre activa. Sobre los 6,775 cortes sellados: P1 5,891/6,775 = 86.95 %, P2 sin cadena 355/6,775 = 5.23 %, guarda 6,775/6,775 con 0 fallos, 0 fallos de validación y salida determinista byte a byte.</p><p><strong>Reproducibilidad:</strong> solo biblioteca estándar de Python; aritmética exacta con <code>int</code> y <code>fractions.Fraction</code>; sin <code>float</code>, sin red y sin reloj en los artefactos y decisiones. Manifiesto <code>MANIFIESTO.sha256</code> y verificador <code>sellar.py --check</code>. Textos, datos y manifiestos: CC BY 4.0; código: GPL-3.0-or-later. Repositorio: https://github.com/alexisromtz-lab/investigacion-relevo-marco</p>",
+  "language": "spa",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Román Martínez, José Alexis",
+      "affiliation": "Platino Labs",
+      "orcid": "0009-0001-9116-075X"
+    }
+  ],
+  "keywords": [
+    "dependency graphs",
+    "strong bridges",
+    "condensation DAG",
+    "exact arithmetic",
+    "empirical laws",
+    "falsification",
+    "out-of-sample validation",
+    "threshold variation",
+    "fail-closed guard",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/alexisromtz-lab/investigacion-relevo-marco",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corte M1 (corte-m1-v1, 9523ed7) con addendas M1.1–M1.15 y M2 OOS hasta b61e221. Verificacion local: sellar.py --check 65 archivos, 0 fallos; CLI --self-test RC 0 sobre 6,775 cortes. Tag corte-m1-v1 sin mover. Sin float, sin red, sin reloj en artefactos; repo sin dependencias externas."
+}
