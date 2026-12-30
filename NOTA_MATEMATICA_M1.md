@@ -18,7 +18,10 @@ que es **observación de muestra**.
   `NOTA_M3_THETA.md` (reducción transitiva, exceso `μ` y familia theta; las tres
   hipótesis se falsan, sin ley empírica nueva); prerregistro M4 ancho: `d535f1e`;
   cierre M4: `NOTA_M4_ANCHO.md` (ancho del poset de alcanzabilidad de la
-  condensación; las tres hipótesis se falsan, sin ley empírica nueva).
+  condensación; las tres hipótesis se falsan, sin ley empírica nueva);
+  prerregistro M5 cota: `20c32e3`; cierre M5: `NOTA_M5_COTA.md` (cota general
+  `w(P(H)) ≤ μ(H) + 1`, dirección `P ∈ E_M5 ⇒ δ = 0` y refutación de C5-E con un
+  testigo de T3; sin ley empírica nueva).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -310,6 +313,7 @@ qué es cada afirmación y qué no debe leerse en ella.
 | M2 OOS (validación fuera de muestra) | **contraste externo prerregistrado; resultado negativo** | 9 paquetes retenidos de `estados65`: `G_all` 725 nodos / 2,229 aristas / 182 cortes, `G_valor` 2,009 aristas / 133 cortes; P1 y P2 `FALSADA` en ambos; guarda 315/315; global `NINGUNA_SOBREVIVE` | no se promueve a ley empírica; no cambia T3/M1.15; no se reinterpreta; no abre variante; se detiene |
 | M3 theta (reducción transitiva y exceso `μ`) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `H = Hasse(Cond(L − e))`, `μ = |E(H)| − (λ − 1)`; Proposiciones 1–5 verificadas 6,775/6,775; 96 theta en 355 no-cadena (`96/355 = 27.04 %`); T3 8/23, wheels_29 79/300, pypi_90 9/32; `λ ≥ 5` 49/308 = 15.90 %; tres hipótesis `NO_DOMINA_*` | `μ = 0 ⇔ cadena` y `μ = 1 ⇔ theta` son teoremas; no se promueve ley empírica; no reabre M1.15/M2; no se ajusta definición ni se abre variante; se detiene |
 | M4 ancho (ancho del poset de alcanzabilidad) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `w(P)` del poset de alcanzabilidad de `Cond(L − e)` por Dilworth; Proposiciones 1–5 verificadas 6,775/6,775 con 355 certificados; 96 ancho 2 en 355 no-cadena (`96/355 = 27.04 %`), `w_max = 1,134`; T3 8/23, wheels_29 79/300, pypi_90 9/32; `μ ≥ 2`: 0/259; tres hipótesis `NO_DOMINA_ANCHO2` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_ANCHO2` | `w = 1 ⇔ cadena`, `theta ⇒ w = 2`, `2 ≤ w ≤ λ − 2`, `λ = 4` no-cadena `⇒ w = 2` y `w = 2 ⇏ μ = 1` (dos testigos) son teoremas/identidades; `w = 2 ⇔ theta` en el corpus (96/96) es observación descriptiva, no ley; no se promueve ley empírica; no reabre M1.15/M2/M3; no se ajusta definición ni se abre variante; se detiene |
+| M5 cota (cota por exceso de bifurcación y clase `E_M5`) | **teorema/identidad + refutación prerregistrada** | `w(P(H)) ≤ μ(H) + 1`, `δ = μ + 1 − w`; Proposición 1 demostrada para todo DAG finito simple con fuente y sumidero únicos; Proposición 2 `P ∈ E_M5 ⇒ δ = 0`; Proposición 3 refuta C5-E con el testigo `T3:nest:packages/common:index.ts→pipes/index.ts` (`λ = 17`, `μ = 9`, `w = 10`, `δ = 0`, `P ∉ E_M5`); corpus 6,775/6,775 con 0 violaciones; `n ≤ 5`: 10,831 DAGs válidos sin violaciones C5, 10,831/10,831 en `E_M5`; `C5_E_CORPUS = REFUTADA` (1 falso negativo) | la cota C5 es teorema; C5-E queda refutada en el corpus; la confirmación en `n ≤ 5` es observación finita, no equivalencia general; `E_M5` no se modifica tras ver los datos; no se promueve ley empírica; no reabre M1.15/M2/M3/M4; no se ajusta definición ni se abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -425,10 +429,14 @@ sobre el ancho `w(P)` del poset de alcanzabilidad de la condensación
 anticadena) y la falsación de sus tres hipótesis empíricas (96 ancho 2 en 355
 no-cadena, 27.04 %; `0/259` con `μ ≥ 2`); la coincidencia `w = 2 ⇔ theta` en el
 corpus (96/96) es descriptiva y los testigos de `w = 2` con `μ ≥ 2` de la
-Proposición 5 no aparecen en la muestra. Tampoco declara ley nueva ni reabre
-M1.15/M2/M3. Las identidades adicionales y los contrastes de M1.4–M1.15, M2 OOS,
-M3 theta y M4 ancho precisan el alcance de esa conclusión, pero no crean leyes
-nuevas.
+Proposición 5 no aparecen en la muestra. M5 cota demuestra la cota general
+`w(P(H)) ≤ μ(H) + 1` (Proposición 1) y la dirección `P ∈ E_M5 ⇒ δ = 0`
+(Proposición 2), y refuta C5-E con un testigo de T3 (Proposición 3); en la
+enumeración `n ≤ 5` no hay violaciones de C5 ni discrepancias de C5-E, pero esa
+confirmación es una observación finita, no una equivalencia general. Tampoco
+declara ley nueva ni reabre M1.15/M2/M3/M4. Las identidades adicionales y los
+contrastes de M1.4–M1.15, M2 OOS, M3 theta, M4 ancho y M5 cota precisan el
+alcance de esa conclusión, pero no crean leyes nuevas.
 
 ---
 
@@ -474,6 +482,14 @@ nuevas.
   M1.15/M2 OOS/M3 theta. La coincidencia `w = 2 ⇔ theta` en el corpus (96/96) es
   una observación descriptiva, no una ley: la Proposición 5 exhibe DAG con
   `μ ≥ 2` y `w = 2` fuera de la muestra.
+- M5 cota no se extiende a una clase `E_M5` distinta ni a un corpus nuevo: usa la
+  cota `w(P(H)) ≤ μ(H) + 1`, la holgura `δ = μ + 1 − w` y la clase recursiva
+  `E_M5` fijadas en `PREREGISTRO_M5_COTA.md` antes de medir. La Proposición 1
+  demuestra la cota para todo DAG finito simple con fuente y sumidero únicos y la
+  Proposición 2 demuestra `P ∈ E_M5 ⇒ δ = 0`; C5-E queda refutada en el corpus
+  por el testigo de T3 y la confirmación en `n ≤ 5` (10,831 DAGs válidos) es una
+  observación finita, no una equivalencia general. No se modifica `E_M5` tras ver
+  los datos, no se abre variante ad hoc y no se reabre M1.15/M2/M3/M4.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
 - Publicación y depósito realizados el 2026-12-29: repositorio
@@ -500,6 +516,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m3_theta.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m4_ancho.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m5_cota.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check

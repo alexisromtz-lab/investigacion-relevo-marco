@@ -171,6 +171,24 @@ que la línea ya midió. Concretamente:
   en los 259 cortes con `μ ≥ 2`, `w = 2` en 0. Las tres hipótesis quedan
   falsadas (`NO_DOMINA_ANCHO2`, `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_ANCHO2`); no
   se declara ley nueva y no se abre variante. Detalle en `NOTA_M4_ANCHO.md`.
+  **M5 cota** (`PREREGISTRO_M5_COTA.md`, commit `20c32e3`) demuestra la cota
+  general `w(P(H)) ≤ μ(H) + 1` para todo DAG finito simple con fuente y
+  sumidero únicos (Proposición 1) y contrasta la caracterización de igualdad
+  `w = μ + 1 ⇔ P(H) ∈ E_M5` (C5-E) sobre los mismos 149 paquetes / 6,775 cortes
+  y en la enumeración exhaustiva de DAGs válidos `1 ≤ n ≤ 5`; validaciones 0
+  fallos (integridad, reproducción 75,094 campos sin discrepancias, coherencia
+  M3 y M4 355 cortes / 1,420 campos cada una, guarda 6,775/6,775, identidades
+  `μ = μ_out = μ_in` 6,775/6,775, autotests 10/10, determinismo). Resultado
+  oficial de corrida única: `C5_CORPUS = IDENTIDAD_VERIFICADA` (6,775/6,775, 0
+  violaciones, `holgura_min = 0`, `holgura_max = 1,114`, `w_max = 1,134`,
+  `μ_max = 2,247`); `C5_DAGS_N5 = SIN_CONTRAEJEMPLO` (10,831 DAGs válidos, 0
+  violaciones); `C5_E_DAGS_N5 = CONFIRMADA` (10,831/10,831); `C5_E_CORPUS =
+  REFUTADA` (6,747 igualdades, 6,746 en `E_M5`, 6,774 aciertos, 0 falsos
+  positivos, 1 falso negativo: el testigo `T3:nest:packages/common:index.ts→
+  pipes/index.ts`, `λ = 17`, `μ = 9`, `w = 10`, `δ = 0`, `P ∉ E_M5`). La
+  dirección `P ∈ E_M5 ⇒ δ = 0` queda demostrada (Proposición 2); `E_M5` no se
+  modifica tras ver los datos, no se abre variante ad hoc y no se declara ley
+  empírica nueva. Detalle en `NOTA_M5_COTA.md`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -265,6 +283,10 @@ detiene conforme a la regla de parada.
 | `hipotesis_m4_ancho.py` | contraste prerregistrado de M4: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula el ancho por emparejamiento máximo y certificados de cadenas/anticadena, identidades y coherencia con M3; sólo `int`/`Fraction`, escribe `hipotesis_m4_ancho.json` (sha256 `327ec909…1f8481`) |
 | `hipotesis_m4_ancho.json` | su salida: validaciones 0 fallos, 96 ancho 2 / 355 no-cadena, tres hipótesis `NO_DOMINA_ANCHO2` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_ANCHO2`, histogramas de `w` y `μ`, tablas por `λ`, familia y paquete y `sha256_script` (sha256 `6f258a58…7a63da`) |
 | `NOTA_M4_ANCHO.md` | nota de cierre M4: definiciones congeladas, demostraciones de `w = 1 ⇔ cadena`, `theta ⇒ w = 2`, `2 ≤ w ≤ λ − 2`, `λ = 4 ⇒ w = 2`, `w = 2 ⇏ μ = 1`, resultado oficial y límites |
+| `PREREGISTRO_M5_COTA.md` | prerregistro congelado antes de ejecutar M5: cota `w(P(H)) ≤ μ(H) + 1`, holgura `δ = μ + 1 − w`, clase recursiva `E_M5`, caracterización de igualdad C5-E, validaciones y regla de parada (`commit 20c32e3`, sha256 `f1afae04…69561b`) |
+| `hipotesis_m5_cota.py` | contraste prerregistrado de M5: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H`, `μ`, `w` por emparejamiento máximo y `δ`, decide `E_M5`, verifica C5 y C5-E en corpus y en DAGs `1 ≤ n ≤ 5`; sólo `int`/`Fraction`, escribe `hipotesis_m5_cota.json` (sha256 `2e3f51be…591045`) |
+| `hipotesis_m5_cota.json` | su salida: validaciones 0 fallos, `C5_CORPUS = IDENTIDAD_VERIFICADA`, `C5_DAGS_N5 = SIN_CONTRAEJEMPLO`, `C5_E_DAGS_N5 = CONFIRMADA`, `C5_E_CORPUS = REFUTADA` (1 falso negativo), histogramas de `δ` y `w`, tablas por familia, paquete y `n≤5`, autotests 10/10 y `sha256_script` (sha256 `a1574bbd…16503d8`) |
+| `NOTA_M5_COTA.md` | nota de cierre M5: definiciones congeladas, demostración de C5, dirección suficiente de C5-E, testigo T3 que refuta C5-E, resultado oficial, validaciones, límites y reproducción |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -403,6 +425,17 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   descriptiva, no ley: los testigos de la Proposición 5 no aparecen en la
   muestra. No se ajustan definiciones, corpus ni umbral `1/2` tras ver los
   datos, no se declara ley nueva y no se abre variante.
+- **No** convierte M5 cota en ley empírica ni reabre M1.15/M2 OOS/M3 theta/M4
+  ancho: `hipotesis_m5_cota.py` demuestra la cota general `w(P(H)) ≤ μ(H) + 1`
+  (Proposición 1) y contrasta la caracterización de igualdad C5-E con la clase
+  recursiva `E_M5` congelada en `PREREGISTRO_M5_COTA.md`. Sobre los 6,775 cortes
+  sellados, C5 se cumple sin violaciones (`holgura_min = 0`, `holgura_max =
+  1,114`); C5-E queda refutada por un falso negativo en `T3` (`λ = 17`, `μ = 9`,
+  `w = 10`, `δ = 0`, `P ∉ E_M5`), mientras que en la enumeración exhaustiva de
+  DAGs válidos `1 ≤ n ≤ 5` (10,831) no hay violaciones ni discrepancias. La
+  confirmación en `n ≤ 5` es una observación finita, no una equivalencia
+  general. No se modifica `E_M5` tras ver los datos, no se ajustan definiciones
+  ni se abre variante ad hoc; se detiene según la regla de parada.
 - **No** cambia el contrato del CLI ni implementa `import type`: el contrato de
   `CONTRATO_CLI.md` (P1 y P2 como métricas, lema del puente como guarda
   *fail-closed*, T2/`relay` fuera por depender de la compuerta) se implementa tal
