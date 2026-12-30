@@ -26,12 +26,16 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
   cota `w(P(H)) ≤ μ(H) + 1` y caracterización de igualdad `E_M5`); cierre M5 con
   `hipotesis_m5_cota.py`, `hipotesis_m5_cota.json`, `NOTA_M5_COTA.md` y la
   actualización documental.
+- Addenda M6 holgura: prerregistro congelado en `64a774e` (`PREREGISTRO_M6_HOLGURA.md`,
+  descomposición exacta `δ = δ_arb + κ`, caracterización de `δ_arb = 0` y criterio
+  de igualdad C6.3); cierre M6 con `hipotesis_m6_holgura.py`,
+  `hipotesis_m6_holgura.json`, `NOTA_M6_HOLGURA.md` y la actualización documental.
 - CLI de fragilidad: implementación del contrato de M1.1 (`CONTRATO_CLI.md`) en
   `cli_fragilidad.py` / `cli_fragilidad.json`, con guarda del lema siempre activa
   y aceptación sobre los 6,775 cortes sellados.
-- `HEAD` de referencia de este registro: `20c32e3` (`M5 cota: prerregistro de la
-  cota w <= mu+1 y caracterizacion de igualdad`), más los commits de cierre M2,
-  CLI, M3, M4 y M5 que contienen este archivo.
+- `HEAD` de referencia de este registro: `64a774e` (`M6 holgura: prerregistro de
+  la descomposicion exacta`), más los commits de cierre M2, CLI, M3, M4, M5 y M6
+  que contienen este archivo.
 - Estado: **publicado y depositado** (2026-12-29) en
   https://github.com/alexisromtz-lab/investigacion-relevo-marco, DOI de versión
   `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`), versión `1.0.0`
@@ -109,9 +113,10 @@ real (`geometria.scc_ids` y `geometria.condensacion`).
 | **M3 theta** | `61c71df` → cierre M3 | reducción transitiva `H` de `Cond(L − e)`, exceso `μ = |E(H)| − (λ − 1)` y familia theta (`μ = 1`) sobre 149 paquetes / 6,775 cortes: 96 theta en 355 no-cadena (`27.04 %`); tres hipótesis falsadas (`NO_DOMINA_THETA`, `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_THETA`); Proposiciones 1–5 verificadas 6,775/6,775 | `PREREGISTRO_M3_THETA.md` | contraste prerregistrado; teoremas/identidades + resultado empírico negativo; regla de parada aplicada |
 | **M4 ancho** | `d535f1e` → cierre M4 | ancho `w(P)` del poset de alcanzabilidad de `Cond(L − e)` sobre 149 paquetes / 6,775 cortes: 96 ancho 2 en 355 no-cadena (`27.04 %`), 0/259 con `μ ≥ 2`; tres hipótesis falsadas (`NO_DOMINA_ANCHO2`, `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_ANCHO2`); Proposiciones 1–5 y 355 certificados de ancho | `PREREGISTRO_M4_ANCHO.md` | contraste prerregistrado; teoremas/identidades + resultado empírico negativo; regla de parada aplicada |
 | **M5 cota** | `20c32e3` → cierre M5 | cota `w(P(H)) ≤ μ(H) + 1` y holgura `δ = μ + 1 − w` sobre 149 paquetes / 6,775 cortes y DAGs válidos `1 ≤ n ≤ 5` (10,831): `C5_CORPUS = IDENTIDAD_VERIFICADA` (0 violaciones), `C5_DAGS_N5 = SIN_CONTRAEJEMPLO`, `C5_E_DAGS_N5 = CONFIRMADA`, `C5_E_CORPUS = REFUTADA` (1 falso negativo en T3); Proposiciones 1–3 | `PREREGISTRO_M5_COTA.md` | teorema/identidad + refutación prerregistrada; sin ley empírica nueva; regla de parada aplicada |
+| **M6 holgura** | `64a774e` → cierre M6 | descomposición exacta `δ = δ_arb + κ` con `L* = n − ν_T` (T6.1), `δ_arb = 0 ⇔ a_FM = 0` (T6.2) y `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C` (C6.3) sobre 149 paquetes / 6,775 cortes y DAGs válidos `1 ≤ n ≤ 5` (10,831): `T6_1_CORPUS`/`T6_1_DAGS_N5 = IDENTIDAD_VERIFICADA`, `T6_2_CORPUS`/`T6_2_DAGS_N5 = CONFIRMADA`, `C6_3_CORPUS`/`C6_3_DAGS_N5 = CONFIRMADA` (6,775/6,775, 6,747/6,747, 10,831/10,831); Proposiciones 1–3 | `PREREGISTRO_M6_HOLGURA.md` | teoremas demostrados + certificados exactos; sin ley empírica nueva; regla de parada aplicada |
 | **CLI** | cierre CLI | `cli_fragilidad.py/json`: implementación de `CONTRATO_CLI.md` (M1.1): P1 y P2 con denominador, guarda *fail-closed* del lema siempre activa, T2/`relay` fuera; aceptación 6,775 cortes y guarda 6,775/6,775 (T3 408/408) | — (contrato en M1.1, `c687e2f`) | implementación del contrato; sin hipótesis nueva ni cambio de P1/P2 |
 
-### 2.1 Resumen de veredictos M1.7–M1.15, M2 OOS, M3 theta, M4 ancho y M5 cota
+### 2.1 Resumen de veredictos M1.7–M1.15, M2 OOS, M3 theta, M4 ancho, M5 cota y M6 holgura
 
 Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
 
@@ -250,6 +255,23 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   modifica tras ver los datos, no se abre variante ad hoc y no se declara ley
   empírica nueva. La confirmación de C5-E en `n ≤ 5` es una observación finita,
   no una equivalencia general.
+- **M6 holgura** (cierre M6): `T6_1_CORPUS = IDENTIDAD_VERIFICADA` y
+  `T6_1_DAGS_N5 = IDENTIDAD_VERIFICADA` (6,775/6,775 cortes con `L* = n − ν_T`,
+  `δ = δ_arb + κ`, `δ_arb ≥ 0`, `κ ≥ 0`, `w = n − ν_C` y 6,775 arborescencias
+  certificadas; 10,831/10,831 DAGs válidos `1 ≤ n ≤ 5`); `T6_2_CORPUS =
+  CONFIRMADA` y `T6_2_DAGS_N5 = CONFIRMADA` (26 cortes con `F→M`, 6,749 sin
+  `F→M`, 6,775/6,775 confirmados; 10,831/10,831 en `n ≤ 5`); `C6_3_CORPUS =
+  CONFIRMADA` y `C6_3_DAGS_N5 = CONFIRMADA` (6,747 igualdades, 6,747 criterio,
+  6,775 aciertos, 0 FP, 0 FN; 10,831/10,831 en `n ≤ 5`, todos con `δ = 0`).
+  Globales: `δ` `0..1,114`, `δ_arb` `0..944`, `κ` `0..170`, `ν_T` `1..747`;
+  26 cortes con `F→M` y 6 cortes con `κ > 0`. Validaciones 0 fallos:
+  integridad, reproducción 75,094 campos, coherencia M3 y M4 (355 cortes /
+  1,420 campos cada una), coherencia M5 (355 cortes / 2,130 campos), guarda
+  del Lema 1 6,775/6,775, autotests sintéticos 11/11 y determinismo (0 `float`,
+  0 rutas absolutas). Las Proposiciones 1–3 (descomposición exacta,
+  caracterización de `δ_arb = 0` y criterio exacto C6.3) son teoremas
+  demostrados; no se reabre M1.15/M2/M3/M4/M5 y no se declara ley empírica
+  nueva.
 
 - **CLI de fragilidad** (contrato M1.1, cierre CLI): `cli_fragilidad.py`
   implementa `CONTRATO_CLI.md` sin cambiar el contrato ni medir una hipótesis
@@ -266,17 +288,19 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   absolutas). `λ` no depende de la compuerta; `T2`, `relay`, P3 y P5 quedan
   fuera de la salida.
 
-Ninguno de M1.4–M1.15, M2 OOS, M3 theta, M4 ancho ni M5 cota se promueve a ley
-empírica. Tras M1.15 no se declara ley empírica nueva: P1 y P2, que eran las dos
-únicas leyes empíricas del corte M1 sobre el grafo T3 sellado (P2 sólo en su tasa;
-`λ ≥ 4` es el Teorema 5), quedan `FALSADA` en la variante de extracción solo-valor
-de M1.15 y el corte se detiene. M2 OOS mantiene el resultado negativo fuera de
-muestra, M3 theta añade teoremas/identidades sobre el Hasse de `Cond(L − e)` junto
-con la falsación de sus tres hipótesis empíricas, M4 ancho añade teoremas/identidades
-sobre el ancho del poset de alcanzabilidad junto con la falsación de sus tres
-hipótesis, y M5 cota demuestra la cota general `w(P(H)) ≤ μ(H) + 1` (Proposición 1)
-y refuta la caracterización de igualdad C5-E con un testigo de T3, sin reabrir
-M1.15/M2/M3/M4 ni declarar ley nueva.
+Ninguno de M1.4–M1.15, M2 OOS, M3 theta, M4 ancho, M5 cota ni M6 holgura se
+promueve a ley empírica. Tras M1.15 no se declara ley empírica nueva: P1 y P2,
+que eran las dos únicas leyes empíricas del corte M1 sobre el grafo T3 sellado
+(P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5), quedan `FALSADA` en la variante
+de extracción solo-valor de M1.15 y el corte se detiene. M2 OOS mantiene el
+resultado negativo fuera de muestra, M3 theta añade teoremas/identidades sobre
+el Hasse de `Cond(L − e)` junto con la falsación de sus tres hipótesis empíricas,
+M4 ancho añade teoremas/identidades sobre el ancho del poset de alcanzabilidad
+junto con la falsación de sus tres hipótesis, M5 cota demuestra la cota general
+`w(P(H)) ≤ μ(H) + 1` (Proposición 1) y refuta la caracterización de igualdad
+C5-E con un testigo de T3, y M6 holgura demuestra la descomposición exacta
+`δ = δ_arb + κ`, la caracterización `δ_arb = 0 ⇔ a_FM = 0` y el criterio exacto
+de igualdad C6.3, sin reabrir M1.15/M2/M3/M4/M5 ni declarar ley nueva.
 
 ---
 
@@ -314,7 +338,7 @@ M1.15/M2/M3/M4 ni declarar ley nueva.
 | `residuo_lam2_dc.py` | `08dd3113a38aca691104d3a415aa6cca6b40f488061ba2fc2d60caeed793be4d` | `806ac76` |
 | `residuo_lam2_dc.json` | `85287810227abcbce7bccf476da38747717e5482b3190283ada02701291d44bb` | `806ac76` |
 
-### 3.2 Addendas prerregistradas (M1.7–M1.15, M2 OOS, M3 theta, M4 ancho y M5 cota)
+### 3.2 Addendas prerregistradas (M1.7–M1.15, M2 OOS, M3 theta, M4 ancho, M5 cota y M6 holgura)
 
 | hito | prerregistro | commit prerreg. | sha256 prerregistro | script | sha256 script | JSON | sha256 JSON | commit resultado |
 |---|---|---|---|---|---|---|---|---|
@@ -330,6 +354,7 @@ M1.15/M2/M3/M4 ni declarar ley nueva.
 | M3 theta | `PREREGISTRO_M3_THETA.md` | `61c71df` | `d87b85b5a22074f281c79c41c5a64ae917cb3684cc81e20df226cdc398838f21` | `hipotesis_m3_theta.py` | `d6841ca39c6976d83d5b3e9631cf3a1eee8d5fade9c525b4e82b7b63ffb35eab` | `hipotesis_m3_theta.json` | `88cf7bab2bcf0f9a8a6c0cc02f97e7124648eaae7de4b4c95f79f572fa1cc47f` | cierre M3 |
 | M4 ancho | `PREREGISTRO_M4_ANCHO.md` | `d535f1e` | `69b9feb7ca4853cca37c230c6de32f80b269a166a5149c2c42ab18de5fc80135` | `hipotesis_m4_ancho.py` | `327ec909f852fb90566440f6b47832255a1d3cb2c89dd292a8c068fe3a1f8481` | `hipotesis_m4_ancho.json` | `6f258a58689695967c0cf4f599c2f201fb1e8bd4feed242f01ca1e39f74a63da` | cierre M4 |
 | M5 cota | `PREREGISTRO_M5_COTA.md` | `20c32e3` | `f1afae041d06c095914ec33460dd5845a3b02e24e351937fc13549794769561b` | `hipotesis_m5_cota.py` | `2e3f51be0bc9ba6395430f2b109d93f09b18067f926eb4676a729f57d4591045` | `hipotesis_m5_cota.json` | `a1574bbdc43535e5fe242deca096422233b19ebcbeedf49d4b2aada6816503d8` | cierre M5 |
+| M6 holgura | `PREREGISTRO_M6_HOLGURA.md` | `64a774e` | `acd8156b27490e854ded6479114caa20126c7f2695f86cf01f335ae1aeca886e` | `hipotesis_m6_holgura.py` | `d6c091c4276eeaec3d043fbfebe3d2b5963f5dd7869a152a16ee43e26ee92beb` | `hipotesis_m6_holgura.json` | `4c9f7b0f80c647156d33bd21a91044ca58209cae3bdf2d3597ff9a411097e92e` | cierre M6 |
 
 M1.15 añade además el extractor y el grafo solo-valor (`sha256` completos):
 
@@ -376,8 +401,9 @@ Los hashes completos de los `.md` (`LEMA_PUENTE_FUENTE_SUMIDERO.md`,
    corridas (incluido `sha256_script`); sin rutas absolutas locales en los JSON
    (todas las fuentes se citan por ruta relativa).
 3. **Prerregistro.** Toda hipótesis nueva (M1.7–M1.15, M2 OOS, M3 theta, M4 ancho,
-   M5 cota) se escribió y commiteó antes de medir (`PREREGISTRO_M1_N.md` o su
-   prerregistro propio en un commit anterior al del contraste).
+   M5 cota, M6 holgura) se escribió y commiteó antes de medir
+   (`PREREGISTRO_M1_N.md` o su prerregistro propio en un commit anterior al del
+   contraste).
 4. **Sello.** `MANIFIESTO.sha256` cubre todos los archivos versionables salvo
    `.gitignore` y el propio manifiesto; se escribe con
    `PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py` y se verifica con
@@ -390,7 +416,8 @@ Los hashes completos de los `.md` (`LEMA_PUENTE_FUENTE_SUMIDERO.md`,
    las dos únicas leyes empíricas del corte M1 sobre el grafo T3 sellado (P2 sólo en
    su tasa); M1.15 las da `FALSADA` en la variante solo-valor y no declara ley nueva.
    M3 theta, M4 ancho y M5 cota añaden teoremas/identidades y refutaciones
-   prerregistradas sin declarar ley empírica nueva.
+   prerregistradas sin declarar ley empírica nueva; M6 holgura añade los
+   teoremas T6.1, T6.2 y C6.3 y sus certificados exactos, sin ley empírica nueva.
 
 ## 5. Reproducción
 
@@ -420,6 +447,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m3_theta.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m4_ancho.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m5_cota.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m6_holgura.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
@@ -504,6 +532,19 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
   general; `E_M5` no se modifica tras ver los datos, no se abre variante ad hoc,
   no se declara ley empírica nueva y no se reabre M1.15/M2/M3/M4; el tag
   `corte-m1-v1` no se mueve.
+- **M6 holgura no declara ley empírica.** `hipotesis_m6_holgura.py` /
+  `hipotesis_m6_holgura.json` y `NOTA_M6_HOLGURA.md` estudian la descomposición
+  `δ = δ_arb + κ` con `L* = n − ν_T`, la caracterización `δ_arb = 0 ⇔ a_FM = 0`
+  y el criterio exacto de igualdad `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C`. Las
+  Proposiciones 1–3 son teoremas demostrados para todo DAG finito simple con
+  fuente y sumidero únicos y reducción transitiva; en el corpus se verifican
+  6,775/6,775 identidades con arborescencias certificadas, 26 cortes con `F→M`
+  y 6,749 sin `F→M`, y 6,747 igualdades con criterio y 6,775 aciertos; en
+  `n ≤ 5`, 10,831 DAGs válidos sin discrepancias. Límites: C6.3 no caracteriza
+  estructuralmente la condición `ν_T = ν_C`, no da una fórmula para la
+  distribución de `δ`, `δ_arb` o `κ`, no caracteriza topologías de software, no
+  modifica `E_M5` ni reabre C5-E, no se declara ley empírica nueva y no se
+  reabre M1.15/M2/M3/M4/M5; el tag `corte-m1-v1` no se mueve.
 - **Identidades de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
   `λ = 4 ⇒ dc ≥ 3` se verificaron exactamente en censo y nulo, pero no se enuncian
   como teoremas generales para todo digrafo.

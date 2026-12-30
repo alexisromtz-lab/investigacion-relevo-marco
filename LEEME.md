@@ -189,6 +189,25 @@ que la línea ya midió. Concretamente:
   dirección `P ∈ E_M5 ⇒ δ = 0` queda demostrada (Proposición 2); `E_M5` no se
   modifica tras ver los datos, no se abre variante ad hoc y no se declara ley
   empírica nueva. Detalle en `NOTA_M5_COTA.md`.
+  **M6 holgura** (`PREREGISTRO_M6_HOLGURA.md`, commit `64a774e`) demuestra la
+  descomposición exacta `δ = δ_arb + κ` con `L*(H) = n − ν_T(H)`,
+  `δ_arb = μ + 1 − L*` y `κ = ν_C − ν_T` (T6.1), la caracterización
+  `δ_arb = 0 ⇔ a_FM = 0` (T6.2) y el criterio exacto de igualdad
+  `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C` (C6.3) sobre los mismos 149 paquetes / 6,775
+  cortes y en la enumeración exhaustiva `1 ≤ n ≤ 5`; validaciones 0 fallos
+  (integridad, reproducción 75,094 campos sin discrepancias, coherencia M3/M4
+  1,420 campos cada una y M5 2,130 campos, guarda 6,775/6,775, T6.1 6,775
+  identidades y 6,775 arborescencias certificadas, T6.2 26 con `F→M` / 6,749
+  sin `F→M`, C6.3 6,747/6,747 criterio y 6,775 aciertos, `n≤5` 10,831/10,831,
+  autotests 11/11, determinismo). Resultado oficial de corrida única:
+  `T6_1_CORPUS = IDENTIDAD_VERIFICADA`, `T6_1_DAGS_N5 = IDENTIDAD_VERIFICADA`,
+  `T6_2_CORPUS = CONFIRMADA`, `T6_2_DAGS_N5 = CONFIRMADA`,
+  `C6_3_CORPUS = CONFIRMADA`, `C6_3_DAGS_N5 = CONFIRMADA`; `δ` varía en
+  `0..1,114` (`δ_arb` `0..944`, `κ` `0..170`, `ν_T` `1..747`), 26 cortes con
+  `F→M` y 6 cortes con `κ > 0`; los 10,831 DAGs válidos `n ≤ 5` tienen todos
+  `δ = 0`. T6.1, T6.2 y C6.3 son teoremas demostrados; no se declara ley nueva,
+  no se reabre M1.15/M2 OOS/M3/M4/M5 y no se abre variante. Detalle en
+  `NOTA_M6_HOLGURA.md`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -287,6 +306,10 @@ detiene conforme a la regla de parada.
 | `hipotesis_m5_cota.py` | contraste prerregistrado de M5: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H`, `μ`, `w` por emparejamiento máximo y `δ`, decide `E_M5`, verifica C5 y C5-E en corpus y en DAGs `1 ≤ n ≤ 5`; sólo `int`/`Fraction`, escribe `hipotesis_m5_cota.json` (sha256 `2e3f51be…591045`) |
 | `hipotesis_m5_cota.json` | su salida: validaciones 0 fallos, `C5_CORPUS = IDENTIDAD_VERIFICADA`, `C5_DAGS_N5 = SIN_CONTRAEJEMPLO`, `C5_E_DAGS_N5 = CONFIRMADA`, `C5_E_CORPUS = REFUTADA` (1 falso negativo), histogramas de `δ` y `w`, tablas por familia, paquete y `n≤5`, autotests 10/10 y `sha256_script` (sha256 `a1574bbd…16503d8`) |
 | `NOTA_M5_COTA.md` | nota de cierre M5: definiciones congeladas, demostración de C5, dirección suficiente de C5-E, testigo T3 que refuta C5-E, resultado oficial, validaciones, límites y reproducción |
+| `PREREGISTRO_M6_HOLGURA.md` | prerregistro congelado antes de ejecutar M6: `L* = n − ν_T`, descomposición `δ = δ_arb + κ`, caracterización `δ_arb = 0 ⇔ a_FM = 0`, criterio exacto C6.3, validaciones y regla de parada (`commit 64a774e`, sha256 `acd8156b…eca886e`) |
+| `hipotesis_m6_holgura.py` | contraste prerregistrado de M6: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H`, `μ`, `w`, `ν_T`, `ν_C`, `L*`, `δ_arb`, `κ` y `a_FM`, certifica una arborescencia mínima y verifica T6.1, T6.2 y C6.3 en corpus y en `n ≤ 5`; sólo `int`/`Fraction`, escribe `hipotesis_m6_holgura.json` (sha256 `d6c091c4…6ee92beb`) |
+| `hipotesis_m6_holgura.json` | su salida: validaciones 0 fallos, `T6_1_CORPUS`/`T6_1_DAGS_N5 = IDENTIDAD_VERIFICADA`, `T6_2_CORPUS`/`T6_2_DAGS_N5 = CONFIRMADA`, `C6_3_CORPUS`/`C6_3_DAGS_N5 = CONFIRMADA`, resúmenes por corpus, familia y paquete, 355 cortes no-cadena con `ν_T`, `L*`, `δ_arb`, `κ`, `a_FM`, autotests 11/11 y `sha256_script` (sha256 `4c9f7b0f…7e92e`) |
+| `NOTA_M6_HOLGURA.md` | nota de cierre M6: definiciones congeladas, demostraciones de T6.1, T6.2 y C6.3, testigos de separación, resultado oficial, enumeración `n ≤ 5`, validaciones, límites y reproducción |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -349,6 +372,8 @@ python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe h
 python3.14 -B hipotesis_m2_oos.py         # validación fuera de muestra P1/P2 (M2 OOS), escribe hipotesis_m2_oos.json
 python3.14 -B hipotesis_m3_theta.py       # reducción transitiva, μ y familia theta (M3), escribe hipotesis_m3_theta.json (~50 s)
 python3.14 -B hipotesis_m4_ancho.py       # ancho del poset de alcanzabilidad (M4), escribe hipotesis_m4_ancho.json
+python3.14 -B hipotesis_m5_cota.py        # cota por exceso de bifurcación y E_M5 (M5), escribe hipotesis_m5_cota.json
+python3.14 -B hipotesis_m6_holgura.py     # descomposición δ = δ_arb + κ y criterio C6.3 (M6), escribe hipotesis_m6_holgura.json
 python3.14 -B cli_fragilidad.py --self-test  # CLI: guarda sintética + T3 (contrato M1.1)
 python3.14 -B cli_fragilidad.py           # CLI: P1/P2 y guarda en 6,775 cortes, escribe cli_fragilidad.json (~1.7 min)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
@@ -359,7 +384,8 @@ python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
 `extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`,
-`hipotesis_m3_theta.py`, `hipotesis_m4_ancho.py` y `cli_fragilidad.py` son deterministas:
+`hipotesis_m3_theta.py`, `hipotesis_m4_ancho.py`, `hipotesis_m5_cota.py`,
+`hipotesis_m6_holgura.py` y `cli_fragilidad.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
@@ -436,6 +462,20 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   confirmación en `n ≤ 5` es una observación finita, no una equivalencia
   general. No se modifica `E_M5` tras ver los datos, no se ajustan definiciones
   ni se abre variante ad hoc; se detiene según la regla de parada.
+- **No** convierte M6 holgura en ley empírica ni reabre M1.15/M2 OOS/M3 theta/M4
+  ancho/M5 cota: `hipotesis_m6_holgura.py` demuestra la descomposición exacta
+  `δ = δ_arb + κ` con `L* = n − ν_T` (T6.1), la caracterización
+  `δ_arb = 0 ⇔ a_FM = 0` (T6.2) y el criterio exacto de igualdad
+  `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C` (C6.3). Sobre los 6,775 cortes sellados las
+  tres afirmaciones se verifican sin discrepancias (6,775 identidades y 6,775
+  arborescencias certificadas; 26 cortes con `F→M` y 6,749 sin `F→M`; 6,747
+  igualdades, 6,747 criterio y 6,775 aciertos), y en la enumeración exhaustiva
+  `1 ≤ n ≤ 5` (10,831 DAGs válidos) tampoco hay discrepancias; la confirmación
+  en `n ≤ 5` es una observación finita, no una premisa de la demostración. C6.3
+  no modifica `E_M5` ni reabre C5-E: el testigo T3 de M5 satisface C6.3 con
+  `a_FM = 0` y `ν_T = ν_C = 7` y sigue fuera de `E_M5`. No se declara ley nueva,
+  no se ajustan definiciones ni se abre variante ad hoc; se detiene según la
+  regla de parada.
 - **No** cambia el contrato del CLI ni implementa `import type`: el contrato de
   `CONTRATO_CLI.md` (P1 y P2 como métricas, lema del puente como guarda
   *fail-closed*, T2/`relay` fuera por depender de la compuerta) se implementa tal
