@@ -24,7 +24,10 @@ que es **observación de muestra**.
   testigo de T3; sin ley empírica nueva); prerregistro M6 holgura: `64a774e`;
   cierre M6: `NOTA_M6_HOLGURA.md` (descomposición exacta `δ = δ_arb + κ`,
   caracterización `δ_arb = 0 ⇔ a_FM = 0` y criterio exacto de igualdad C6.3;
-  sin ley empírica nueva).
+  sin ley empírica nueva); prerregistro M7 cadenas: `44d5393`; cierre M7:
+  `NOTA_M7_CADENAS.md` (caracterización `p(H) = n − ν_T(H)`, `ν_T = ν_C ⇔ p = w`,
+  `p − w = κ`, descomposición de `κ` por caminos alternantes y criterio
+  estructural `δ = 0 ⇔ a_FM = 0 ∧ p = w`; sin ley empírica nueva).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -318,6 +321,7 @@ qué es cada afirmación y qué no debe leerse en ella.
 | M4 ancho (ancho del poset de alcanzabilidad) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `w(P)` del poset de alcanzabilidad de `Cond(L − e)` por Dilworth; Proposiciones 1–5 verificadas 6,775/6,775 con 355 certificados; 96 ancho 2 en 355 no-cadena (`96/355 = 27.04 %`), `w_max = 1,134`; T3 8/23, wheels_29 79/300, pypi_90 9/32; `μ ≥ 2`: 0/259; tres hipótesis `NO_DOMINA_ANCHO2` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_ANCHO2` | `w = 1 ⇔ cadena`, `theta ⇒ w = 2`, `2 ≤ w ≤ λ − 2`, `λ = 4` no-cadena `⇒ w = 2` y `w = 2 ⇏ μ = 1` (dos testigos) son teoremas/identidades; `w = 2 ⇔ theta` en el corpus (96/96) es observación descriptiva, no ley; no se promueve ley empírica; no reabre M1.15/M2/M3; no se ajusta definición ni se abre variante; se detiene |
 | M5 cota (cota por exceso de bifurcación y clase `E_M5`) | **teorema/identidad + refutación prerregistrada** | `w(P(H)) ≤ μ(H) + 1`, `δ = μ + 1 − w`; Proposición 1 demostrada para todo DAG finito simple con fuente y sumidero únicos; Proposición 2 `P ∈ E_M5 ⇒ δ = 0`; Proposición 3 refuta C5-E con el testigo `T3:nest:packages/common:index.ts→pipes/index.ts` (`λ = 17`, `μ = 9`, `w = 10`, `δ = 0`, `P ∉ E_M5`); corpus 6,775/6,775 con 0 violaciones; `n ≤ 5`: 10,831 DAGs válidos sin violaciones C5, 10,831/10,831 en `E_M5`; `C5_E_CORPUS = REFUTADA` (1 falso negativo) | la cota C5 es teorema; C5-E queda refutada en el corpus; la confirmación en `n ≤ 5` es observación finita, no equivalencia general; `E_M5` no se modifica tras ver los datos; no se promueve ley empírica; no reabre M1.15/M2/M3/M4; no se ajusta definición ni se abre variante; se detiene |
 | M6 holgura (descomposición `δ = δ_arb + κ` y criterio exacto C6.3) | **teoremas demostrados + certificados exactos** | `L* = n − ν_T`, `δ_arb = μ + 1 − L*`, `κ = ν_C − ν_T`, `δ = δ_arb + κ` (T6.1); `δ_arb = 0 ⇔ a_FM = 0` (T6.2); `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C` (C6.3); Proposiciones 1–3 demostradas para todo DAG finito simple con fuente y sumidero únicos y reducción transitiva; corpus 6,775/6,775 identidades con 6,775 arborescencias certificadas, 26 cortes con `F→M` y 6,749 sin `F→M`, 6,747 igualdades/criterio y 6,775 aciertos; `n ≤ 5`: 10,831/10,831 sin discrepancias; autotests 11/11 | T6.1, T6.2 y C6.3 son teoremas; los certificados en corpus y `n ≤ 5` son adicionales; C6.3 no da caracterización estructural de `ν_T = ν_C` ni fórmula para `δ`, `δ_arb` o `κ`; no modifica `E_M5` ni reabre C5-E; no se promueve ley empírica; no reabre M1.15/M2/M3/M4/M5; no se ajusta definición ni se abre variante; se detiene |
+| M7 cadenas (cubrimiento por caminos de Hasse, descomposición de `κ` por caminos alternantes y criterio estructural C7.1) | **teoremas demostrados + certificados exactos** | `p(H) = n − ν_T(H)` (cubrimiento mínimo por caminos saturados de `P(H)`), `ν_T = ν_C ⇔ p = w`, `p − w = κ`, `p = L*` (T7.1); `|A_+| − |A_-| = κ`, `|A_+| ≥ κ`, cada camino de `A_+` con salto y `κ > 0 ⇔ |A_+| > 0`, de hecho `A_- = ∅` (T7.2); `δ = 0 ⇔ a_FM = 0 ∧ p = w` (C7.1); Proposiciones 1–3 demostradas para todo DAG finito simple con fuente y sumidero únicos y reducción transitiva; corpus 6,775/6,775 identidades con 6,775 cubrimientos certificados, 6,769 saturados, 6 no saturados con `κ > 0`, 178 caminos `A_+` y 0 `A_-`, 6,747 igualdades/criterio y 6,775 aciertos; `n ≤ 5`: 10,831/10,831 sin discrepancias (todos `κ = 0`); autotests 11/11 | T7.1, T7.2 y C7.1 son teoremas; los certificados en corpus y `n ≤ 5` son adicionales; la anatomía de los 6 cortes `κ > 0` es descriptiva (no ley); T7.1 y T7.2 no caracterizan qué topologías de software producen `κ > 0` ni dan fórmula para `δ`, `δ_arb` o `κ`; C7.1 no modifica `E_M5` ni reabre C5-E; no se promueve ley empírica; no reabre M1.15/M2/M3/M4/M5/M6; no se ajusta definición ni se abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -442,10 +446,15 @@ demuestra la descomposición exacta `δ = δ_arb + κ` (T6.1), la caracterizaci�
 `δ_arb = 0 ⇔ a_FM = 0` (T6.2) y el criterio exacto de igualdad
 `δ = 0 ⇔ a_FM = 0 ∧ ν_T = ν_C` (C6.3), verificados exactamente en los 6,775
 cortes y en los 10,831 DAGs válidos con `1 ≤ n ≤ 5`; C6.3 no modifica `E_M5`
-ni reabre C5-E. Tampoco declara ley nueva ni reabre M1.15/M2/M3/M4/M5. Las
-identidades adicionales y los contrastes de M1.4–M1.15, M2 OOS, M3 theta,
-M4 ancho, M5 cota y M6 holgura precisan el alcance de esa conclusión, pero no
-crean leyes nuevas.
+ni reabre C5-E. M7 cadenas demuestra la caracterización `p(H) = n − ν_T(H)`
+con `ν_T = ν_C ⇔ p = w` y `p − w = κ` (T7.1), la descomposición de `κ` por
+caminos alternantes (T7.2) y el criterio estructural `δ = 0 ⇔ a_FM = 0 ∧ p = w`
+(C7.1), verificados exactamente en los 6,775 cortes y en los 10,831 DAGs
+válidos con `1 ≤ n ≤ 5`; la anatomía de los 6 cortes `κ > 0` es descriptiva y
+C7.1 no modifica `E_M5` ni reabre C5-E. Tampoco declara ley nueva ni reabre
+M1.15/M2/M3/M4/M5/M6. Las identidades adicionales y los contrastes de
+M1.4–M1.15, M2 OOS, M3 theta, M4 ancho, M5 cota, M6 holgura y M7 cadenas
+precisan el alcance de esa conclusión, pero no crean leyes nuevas.
 
 ---
 
@@ -508,6 +517,17 @@ crean leyes nuevas.
   da una fórmula para la distribución de `δ`, `δ_arb` o `κ` y no sustituye
   `E_M5` ni reabre C5-E. No se abre variante ad hoc y no se reabre
   M1.15/M2/M3/M4/M5.
+- M7 cadenas no se extiende a una clase distinta ni a un corpus nuevo: usa los
+  caminos de Hasse, el cubrimiento `p(H)`, los emparejamientos `M_T`/`M_C`, la
+  descomposición de `X = M_T △ M_C` y las afirmaciones T7.1/T7.2/C7.1 fijadas en
+  `PREREGISTRO_M7_CADENAS.md` antes de medir. T7.1, T7.2 y C7.1 son teoremas
+  para todo DAG finito simple con fuente y sumidero únicos y reducción
+  transitiva; la anatomía de los 6 cortes `κ > 0` es descriptiva (no una ley
+  empírica) y la ausencia de caminos reversos `A_- = ∅` es consecuencia de T7.2.
+  T7.1 y T7.2 no caracterizan qué topologías de software producen `κ > 0`, no
+  dan una fórmula para la distribución de `δ`, `δ_arb` o `κ` y no cuantifican
+  la frecuencia de saltos; C7.1 no modifica `E_M5` ni reabre C5-E. No se abre
+  variante ad hoc y no se reabre M1.15/M2/M3/M4/M5/M6.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
 - Publicación y depósito realizados el 2026-12-29: repositorio

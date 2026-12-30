@@ -208,6 +208,29 @@ que la línea ya midió. Concretamente:
   `δ = 0`. T6.1, T6.2 y C6.3 son teoremas demostrados; no se declara ley nueva,
   no se reabre M1.15/M2 OOS/M3/M4/M5 y no se abre variante. Detalle en
   `NOTA_M6_HOLGURA.md`.
+  **M7 cadenas** (`PREREGISTRO_M7_CADENAS.md`, commit `44d5393`) demuestra la
+  caracterización de `ν_T = ν_C` por cadenas saturadas `p(H) = n − ν_T(H)`,
+  `ν_T = ν_C ⇔ p = w`, `p − w = κ` (T7.1), la descomposición de `κ` por
+  caminos alternantes `|A_+| − |A_-| = κ`, `|A_+| ≥ κ`, salto en cada camino
+  de `A_+` y `κ > 0 ⇔ |A_+| > 0` (T7.2), y el criterio estructural de igualdad
+  `δ = 0 ⇔ a_FM = 0 ∧ p = w` (C7.1) sobre los mismos 149 paquetes / 6,775
+  cortes y en la enumeración exhaustiva `1 ≤ n ≤ 5`; validaciones 0 fallos
+  (integridad, reproducción 75,094 campos sin discrepancias, coherencia
+  M3/M4/M5/M6 355 cortes con 1,420/1,420/2,130/4,970 campos, guarda
+  6,775/6,775, T7.1 6,775 identidades y 6,775 cubrimientos certificados, T7.2
+  6,775 confirmados con 178 caminos `A_+` y 0 `A_-`, C7.1 6,747/6,747 criterio
+  y 6,775 aciertos, `n≤5` 10,831/10,831, autotests 11/11, determinismo).
+  Resultado oficial de corrida única: `T7_1_CORPUS =
+  IDENTIDAD_VERIFICADA`, `T7_1_DAGS_N5 = IDENTIDAD_VERIFICADA`,
+  `T7_2_CORPUS = IDENTIDAD_VERIFICADA`, `T7_2_DAGS_N5 = IDENTIDAD_VERIFICADA`,
+  `C7_1_CORPUS = CONFIRMADA`, `C7_1_DAGS_N5 = CONFIRMADA`; 6,769 cortes
+  saturados (`ν_T = ν_C`) y 6 no saturados (`κ > 0`, los 6 de M6: `wheels_29`
+  5 y `pypi_90` 1), `p` varía en `1..1,304`, 6,747 igualdades y 22 cortes
+  saturados con `a_FM > 0`; los 10,831 DAGs válidos `n ≤ 5` tienen todos
+  `κ = 0` y `p = w`. T7.1, T7.2 y C7.1 son teoremas demostrados; la anatomía
+  de los 6 cortes `κ > 0` es descriptiva; no se declara ley nueva, no se
+  reabre M1.15/M2 OOS/M3/M4/M5/M6 y no se abre variante. Detalle en
+  `NOTA_M7_CADENAS.md`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -310,6 +333,10 @@ detiene conforme a la regla de parada.
 | `hipotesis_m6_holgura.py` | contraste prerregistrado de M6: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H`, `μ`, `w`, `ν_T`, `ν_C`, `L*`, `δ_arb`, `κ` y `a_FM`, certifica una arborescencia mínima y verifica T6.1, T6.2 y C6.3 en corpus y en `n ≤ 5`; sólo `int`/`Fraction`, escribe `hipotesis_m6_holgura.json` (sha256 `d6c091c4…6ee92beb`) |
 | `hipotesis_m6_holgura.json` | su salida: validaciones 0 fallos, `T6_1_CORPUS`/`T6_1_DAGS_N5 = IDENTIDAD_VERIFICADA`, `T6_2_CORPUS`/`T6_2_DAGS_N5 = CONFIRMADA`, `C6_3_CORPUS`/`C6_3_DAGS_N5 = CONFIRMADA`, resúmenes por corpus, familia y paquete, 355 cortes no-cadena con `ν_T`, `L*`, `δ_arb`, `κ`, `a_FM`, autotests 11/11 y `sha256_script` (sha256 `4c9f7b0f…7e92e`) |
 | `NOTA_M6_HOLGURA.md` | nota de cierre M6: definiciones congeladas, demostraciones de T6.1, T6.2 y C6.3, testigos de separación, resultado oficial, enumeración `n ≤ 5`, validaciones, límites y reproducción |
+| `PREREGISTRO_M7_CADENAS.md` | prerregistro congelado antes de ejecutar M7: caminos de Hasse y cubrimiento `p`, emparejamientos `M_T`/`M_C`, caminos alternantes `A_+`/`A_-`, T7.1, T7.2 y C7.1, validaciones y regla de parada (`commit 44d5393`, sha256 `0a960013…af953c7a`) |
+| `hipotesis_m7_cadenas.py` | contraste prerregistrado de M7: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H`, `μ`, `w`, `ν_T`, `ν_C`, `p`, `L*`, `δ_arb`, `κ`, `a_FM` y la descomposición de `X = M_T △ M_C`, certifica un cubrimiento por caminos de Hasse y verifica T7.1, T7.2 y C7.1 en corpus y en `n ≤ 5`; sólo `int`/`Fraction`, escribe `hipotesis_m7_cadenas.json` (sha256 `a44424ad…793f9c`) |
+| `hipotesis_m7_cadenas.json` | su salida: validaciones 0 fallos, `T7_1_CORPUS`/`T7_1_DAGS_N5 = IDENTIDAD_VERIFICADA`, `T7_2_CORPUS`/`T7_2_DAGS_N5 = IDENTIDAD_VERIFICADA`, `C7_1_CORPUS`/`C7_1_DAGS_N5 = CONFIRMADA`, resúmenes por corpus, familia y paquete, 355 cortes no-cadena con `p_cubrimiento`, `brecha_saturacion` y `particion_w_saturada`, `anatomia_kappa` de los 6 cortes `κ > 0`, autotests 11/11 y `sha256_script` (sha256 `c114d890…c3ddc5`) |
+| `NOTA_M7_CADENAS.md` | nota de cierre M7: definiciones congeladas 15–19, demostraciones de T7.1, T7.2 y C7.1, censo y anatomía de los 6 cortes `κ > 0`, resultado oficial, enumeración `n ≤ 5`, validaciones, límites y reproducción |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
