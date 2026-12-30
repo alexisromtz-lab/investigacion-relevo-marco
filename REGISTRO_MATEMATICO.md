@@ -14,12 +14,16 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
 - Addenda M2 OOS: prerregistro en `e99e817` (`M2 OOS: prerregistro de validacion
   fuera de muestra de P1/P2`); cierre M2 con `hipotesis_m2_oos.py`,
   `hipotesis_m2_oos.json` y la actualización documental.
+- Addenda M3 theta: prerregistro congelado en `61c71df` (`PREREGISTRO_M3_THETA.md`,
+  reducción transitiva, exceso `μ` y familia theta); cierre M3 con
+  `hipotesis_m3_theta.py`, `hipotesis_m3_theta.json`, `NOTA_M3_THETA.md` y la
+  actualización documental.
 - CLI de fragilidad: implementación del contrato de M1.1 (`CONTRATO_CLI.md`) en
   `cli_fragilidad.py` / `cli_fragilidad.json`, con guarda del lema siempre activa
   y aceptación sobre los 6,775 cortes sellados.
-- `HEAD` de referencia de este registro: `e99e817` (`M2 OOS: prerregistro de
-  validacion fuera de muestra de P1/P2`), más los commits de cierre M2 y CLI que
-  contienen este archivo.
+- `HEAD` de referencia de este registro: `61c71df` (`M3 theta: prerregistro de
+  reduccion transitiva, exceso mu y familia theta`), más los commits de cierre M2,
+  CLI y M3 que contienen este archivo.
 - Estado: **publicado y depositado** (2026-12-29) en
   https://github.com/alexisromtz-lab/investigacion-relevo-marco, DOI de versión
   `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`), versión `1.0.0`
@@ -94,9 +98,10 @@ real (`geometria.scc_ids` y `geometria.condensacion`).
 | **M1.13** | `7580ff4` → `b1c1357` | censo de los 149 paquetes (9,536 réplicas), anatomía mecánica de `lado` en `λ = 2`, cota `λ = 4 ⇒ dc ≥ 3` | `PREREGISTRO_M1_13.md` | identidades/cotas exactas + contrastes de muestra |
 | **M1.15** | `d1b25b3` → cierre M1.15 | re-extracción T3 solo-valor: 10,039 → 7,983 aristas, 408 → 194 cortes, destino de los 408, SCC, P1/P2 y polaridad antes/después; P1 y P2 `FALSADA`, global `T3_CAMBIA_CON_LEY_FALSADA` | `PREREGISTRO_M1_15.md` | corte metodológico de extracción; hallazgo negativo de robustez; regla de parada aplicada |
 | **M2 OOS** | `e99e817` → cierre M2 | validación fuera de muestra de P1/P2 en 9 paquetes retenidos de `estados65`: `G_all` 182 cortes y `G_valor` 133 cortes; P1 y P2 `FALSADA` en ambos, global `NINGUNA_SOBREVIVE`; guarda 315/315 | `PREREGISTRO_M2_OOS.md` | contraste fuera de muestra prerregistrado; hallazgo negativo; regla de parada aplicada |
+| **M3 theta** | `61c71df` → cierre M3 | reducción transitiva `H` de `Cond(L − e)`, exceso `μ = |E(H)| − (λ − 1)` y familia theta (`μ = 1`) sobre 149 paquetes / 6,775 cortes: 96 theta en 355 no-cadena (`27.04 %`); tres hipótesis falsadas (`NO_DOMINA_THETA`, `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_THETA`); Proposiciones 1–5 verificadas 6,775/6,775 | `PREREGISTRO_M3_THETA.md` | contraste prerregistrado; teoremas/identidades + resultado empírico negativo; regla de parada aplicada |
 | **CLI** | cierre CLI | `cli_fragilidad.py/json`: implementación de `CONTRATO_CLI.md` (M1.1): P1 y P2 con denominador, guarda *fail-closed* del lema siempre activa, T2/`relay` fuera; aceptación 6,775 cortes y guarda 6,775/6,775 (T3 408/408) | — (contrato en M1.1, `c687e2f`) | implementación del contrato; sin hipótesis nueva ni cambio de P1/P2 |
 
-### 2.1 Resumen de veredictos M1.7–M1.15 y M2 OOS
+### 2.1 Resumen de veredictos M1.7–M1.15, M2 OOS y M3 theta
 
 Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
 
@@ -184,6 +189,20 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   determinismo). Resultado negativo fuera de muestra: no cambia P1/P2 en T3 ni
   en M1.15, no declara ley nueva y no abre variante; la extracción de
   `estados65` no es comparable byte a byte con la sellada de T3.
+- **M3 theta** (cierre M3): `H_M3_THETA_CORPUS = NO_DOMINA_THETA`
+  (`96/355 = 0.270422`, 27.04 %; `μ_max = 2247`),
+  `H_M3_THETA_FAMILIAS = NO_DOMINA_EN_NINGUNA` (`T3` 8/23 = 34.78 %,
+  `wheels_29` 79/300 = 26.33 %, `pypi_90` 9/32 = 28.12 %) y
+  `H_M3_THETA_SIN_LAMBDA4 = NO_DOMINA_THETA` (`49/308 = 0.159090`, 15.90 % con
+  `λ ≥ 5`). Validaciones 0 fallos: integridad (hashes de `marco.py`,
+  `geometria.py`, `exacto.py` y prerregistro), reproducción sellada 149
+  paquetes / 6,775 cortes / 75,094 campos con 0 discrepancias, guarda del Lema 1
+  6,775/6,775, teorema `μ` 6,775/6,775, autotests sintéticos 5/5 y determinismo
+  (0 `float`, 0 rutas absolutas). Las Proposiciones 1–5 (`μ ≥ 0` e identidades
+  de exceso de salida/entrada, `μ = 0 ⇔ cadena`, `μ = 1 ⇔ theta`, no-cadena
+  `⇒ λ ≥ 4`, `λ = 4` no-cadena `⇒` diamante) son teoremas/identidades sobre
+  `Cond(L − e)`; las tres hipótesis empíricas quedan falsadas en corrida única y
+  no se declara ley nueva ni se abre variante.
 
 - **CLI de fragilidad** (contrato M1.1, cierre CLI): `cli_fragilidad.py`
   implementa `CONTRATO_CLI.md` sin cambiar el contrato ni medir una hipótesis
@@ -200,10 +219,13 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   absolutas). `λ` no depende de la compuerta; `T2`, `relay`, P3 y P5 quedan
   fuera de la salida.
 
-Ninguno de M1.4–M1.15 ni M2 OOS se promueve a ley empírica. Tras M1.15 no se declara ley
-empírica nueva: P1 y P2, que eran las dos únicas leyes empíricas del corte M1 sobre
-el grafo T3 sellado (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5), quedan `FALSADA`
-en la variante de extracción solo-valor de M1.15 y el corte se detiene.
+Ninguno de M1.4–M1.15, M2 OOS ni M3 theta se promueve a ley empírica. Tras M1.15 no
+se declara ley empírica nueva: P1 y P2, que eran las dos únicas leyes empíricas del
+corte M1 sobre el grafo T3 sellado (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5),
+quedan `FALSADA` en la variante de extracción solo-valor de M1.15 y el corte se
+detiene. M2 OOS mantiene el resultado negativo fuera de muestra y M3 theta añade
+teoremas/identidades sobre el Hasse de `Cond(L − e)` junto con la falsación de sus
+tres hipótesis empíricas, sin reabrir M1.15/M2 ni declarar ley nueva.
 
 ---
 
@@ -241,7 +263,7 @@ en la variante de extracción solo-valor de M1.15 y el corte se detiene.
 | `residuo_lam2_dc.py` | `08dd3113a38aca691104d3a415aa6cca6b40f488061ba2fc2d60caeed793be4d` | `806ac76` |
 | `residuo_lam2_dc.json` | `85287810227abcbce7bccf476da38747717e5482b3190283ada02701291d44bb` | `806ac76` |
 
-### 3.2 Addendas prerregistradas (M1.7–M1.15 y M2 OOS)
+### 3.2 Addendas prerregistradas (M1.7–M1.15, M2 OOS y M3 theta)
 
 | hito | prerregistro | commit prerreg. | sha256 prerregistro | script | sha256 script | JSON | sha256 JSON | commit resultado |
 |---|---|---|---|---|---|---|---|---|
@@ -254,6 +276,7 @@ en la variante de extracción solo-valor de M1.15 y el corte se detiene.
 | M1.13 | `PREREGISTRO_M1_13.md` | `7580ff4` | `faf87aaf7ed6b1c59ed6ffbdb35b89984f639706077d9f1211c3a8acb53251e6` | `hipotesis_m1_13.py` | `32ba91bbedca2bcc4016d14c30c41b08bf745fd5ceb54f73c1a3a47fead7e853` | `hipotesis_m1_13.json` | `1859147f73d3ce2e3e3b25a0b260d237314d0fd2b683fe1a51efaddcabc6f824` | `b1c1357` |
 | M1.15 | `PREREGISTRO_M1_15.md` | `d1b25b3` | `c5ac20bde7efd8129c1a0ae50209ac6893fa7578bf7bfaf0ac26cc32f97bdb89` | `hipotesis_m1_15.py` | `50afa919cbf32bca3f9b7f5686985071841aaf417f51f5e857cf090bfb605e7b` | `hipotesis_m1_15.json` | `92557e9508a7d8590ec559df7f1019dfccaa7af479fc9513ae56a08a87caf58e` | cierre M1.15 |
 | M2 OOS | `PREREGISTRO_M2_OOS.md` | `e99e817` | `21a035657c0dbb8f5fd4cca69fb24c433ed730e5dabb21915c74b8452a48c644` | `hipotesis_m2_oos.py` | `b7da45a5fe296e7de3bce6d8cc1379da8c51f538e8ad138d278738473f325cc7` | `hipotesis_m2_oos.json` | `b22fc0708ba87181fa6841c29c81d6838cdffa896d1eb94ea613425f455cfb55` | cierre M2 |
+| M3 theta | `PREREGISTRO_M3_THETA.md` | `61c71df` | `d87b85b5a22074f281c79c41c5a64ae917cb3684cc81e20df226cdc398838f21` | `hipotesis_m3_theta.py` | `d6841ca39c6976d83d5b3e9631cf3a1eee8d5fade9c525b4e82b7b63ffb35eab` | `hipotesis_m3_theta.json` | `88cf7bab2bcf0f9a8a6c0cc02f97e7124648eaae7de4b4c95f79f572fa1cc47f` | cierre M3 |
 
 M1.15 añade además el extractor y el grafo solo-valor (`sha256` completos):
 
@@ -338,6 +361,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_13.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m3_theta.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
@@ -382,6 +406,18 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
   corpus sellado y el nulo de grados tiene `R = 64` (suelo `1/65`); los
   secundarios no llevan corrección de multiplicidad. M2 OOS no declara ley
   nueva ni abre variante (regla de parada).
+- **M3 theta no declara ley empírica.** `hipotesis_m3_theta.py` /
+  `hipotesis_m3_theta.json` y `NOTA_M3_THETA.md` estudian la reducción transitiva
+  `H` de `Cond(L − e)`, el exceso `μ = |E(H)| − (λ − 1)` y la familia theta
+  (`μ = 1`) sobre los mismos 149 paquetes / 6,775 cortes sellados. Las
+  Proposiciones 1–5 (`μ ≥ 0` e identidades de exceso de salida/entrada,
+  `μ = 0 ⇔ cadena`, `μ = 1 ⇔ theta`, no-cadena `⇒ λ ≥ 4`, `λ = 4` no-cadena
+  `⇒` diamante) son teoremas/identidades y se verifican 6,775/6,775; las tres
+  hipótesis prerregistradas se falsan (`96/355 = 27.04 %`; ninguna familia supera
+  `1/2`; con `λ ≥ 5`, `49/308 = 15.90 %`). Límites: no da una fórmula para la
+  distribución de `μ`, no caracteriza topologías de software que producen
+  multi-bifurcación, no reabre M1.15/M2 OOS, no cambia P1/P2 ni sus estados, no
+  mueve el tag `corte-m1-v1` y no abre variante (regla de parada).
 - **Identidades de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
   `λ = 4 ⇒ dc ≥ 3` se verificaron exactamente en censo y nulo, pero no se enuncian
   como teoremas generales para todo digrafo.

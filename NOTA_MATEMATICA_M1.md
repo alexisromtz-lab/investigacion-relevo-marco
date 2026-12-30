@@ -14,7 +14,9 @@ que es **observación de muestra**.
   M1.15: `d1b25b3`; cierre M1.15: commit de este archivo (re-extracción solo-valor
   de T3, resultado negativo de robustez); prerregistro M2 OOS: `e99e817`; cierre
   M2 OOS: commit de este archivo (validación fuera de muestra en 9 paquetes de
-  `estados65`, resultado negativo).
+  `estados65`, resultado negativo); prerregistro M3 theta: `61c71df`; cierre M3:
+  `NOTA_M3_THETA.md` (reducción transitiva, exceso `μ` y familia theta; las tres
+  hipótesis se falsan, sin ley empírica nueva).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -304,6 +306,7 @@ qué es cada afirmación y qué no debe leerse en ella.
 | M1.4–M1.13 (nulos, selección, polaridad, censo) | **contrastes empíricos prerregistrados y resultados de muestra** | ver `REGISTRO_MATEMATICO.md`; tamaños y p-valores exactos | **no** se promueven a ley empírica |
 | M1.15 (re-extracción T3 solo-valor) | **corte metodológico prerregistrado; resultado negativo de robustez** | 10,039 → 7,983 aristas; 408 → 194 cortes; P1 y P2 `FALSADA`; vista viva secundaria (17 paquetes) idéntica; global `T3_CAMBIA_CON_LEY_FALSADA` | no se promueve a ley empírica; no se reinterpreta; no abre variante; se detiene |
 | M2 OOS (validación fuera de muestra) | **contraste externo prerregistrado; resultado negativo** | 9 paquetes retenidos de `estados65`: `G_all` 725 nodos / 2,229 aristas / 182 cortes, `G_valor` 2,009 aristas / 133 cortes; P1 y P2 `FALSADA` en ambos; guarda 315/315; global `NINGUNA_SOBREVIVE` | no se promueve a ley empírica; no cambia T3/M1.15; no se reinterpreta; no abre variante; se detiene |
+| M3 theta (reducción transitiva y exceso `μ`) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `H = Hasse(Cond(L − e))`, `μ = |E(H)| − (λ − 1)`; Proposiciones 1–5 verificadas 6,775/6,775; 96 theta en 355 no-cadena (`96/355 = 27.04 %`); T3 8/23, wheels_29 79/300, pypi_90 9/32; `λ ≥ 5` 49/308 = 15.90 %; tres hipótesis `NO_DOMINA_*` | `μ = 0 ⇔ cadena` y `μ = 1 ⇔ theta` son teoremas; no se promueve ley empírica; no reabre M1.15/M2; no se ajusta definición ni se abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -409,8 +412,12 @@ sólo en su tasa, P2) y **un artefacto metodológico localizado** (la compuerta
 robustas a la re-extracción solo-valor de T3: ambas quedan `FALSADA` en esa
 variante y ninguna ley nueva las sustituye. M2 OOS extiende el resultado negativo
 fuera de muestra: en 9 paquetes retenidos de `estados65` ambas leyes también quedan
-`FALSADA` en `G_all` y en `G_valor` (`NINGUNA_SOBREVIVE`). Las identidades
-adicionales y los contrastes de M1.4–M1.15 y M2 OOS precisan el alcance de esa
+`FALSADA` en `G_all` y en `G_valor` (`NINGUNA_SOBREVIVE`). M3 theta añade
+teoremas/identidades sobre la reducción transitiva `H` de `Cond(L − e)` y el
+exceso `μ = |E(H)| − (λ − 1)` (Proposiciones 1–5, verificadas 6,775/6,775) y
+falsación de sus tres hipótesis empíricas (96 theta en 355 no-cadena, 27.04 %);
+tampoco declara ley nueva ni reabre M1.15/M2. Las identidades adicionales y los
+contrastes de M1.4–M1.15, M2 OOS y M3 theta precisan el alcance de esa
 conclusión, pero no crean leyes nuevas.
 
 ---
@@ -441,6 +448,13 @@ conclusión, pero no crean leyes nuevas.
   intra-paquete, y sus grafos no son comparables byte a byte con la extracción
   sellada de T3 (incluyen docs/tests/ejemplos). No reabre M1.15, no cambia el
   estado de P1/P2 en T3 y no abre variantes.
+- M3 theta no se extiende a otra definición de `H` ni a un corpus nuevo: usa
+  la reducción transitiva única de `Cond(L − e)`, el exceso `μ` y el umbral
+  `1/2` fijados en `PREREGISTRO_M3_THETA.md` antes de medir. No da una fórmula
+  general para la distribución de `μ` ni caracteriza qué topologías de software
+  producen multi-bifurcación; las Proposiciones 1–5 son teoremas/identidades y
+  las tres hipótesis empíricas quedan falsadas sin abrir variante ni reabrir
+  M1.15/M2 OOS.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
 - Publicación y depósito realizados el 2026-12-29: repositorio
@@ -465,6 +479,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B informe_umbral.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m3_theta.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check

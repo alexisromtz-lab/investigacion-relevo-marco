@@ -149,6 +149,17 @@ que la línea ya midió. Concretamente:
   5.23 %, `λ_max = 2051`, guarda 6,775/6,775 con 0 fallos. P1 y P2 `CUMPLE` en
   las tres familias y en el total; `λ ≥ 4` es teorema y se reporta sólo como
   mínimo observado. Validaciones 0 fallos y salida determinista byte a byte.
+  **M3 theta** (`PREREGISTRO_M3_THETA.md`, commit `61c71df`) estudia la reducción
+  transitiva `H` de `D = Cond(L − e)`, el exceso `μ = |E(H)| − (λ − 1)` y la
+  familia theta (`μ = 1`) sobre los 149 paquetes / 6,775 cortes sellados;
+  validaciones 0 fallos (integridad, reproducción 75,094 campos sin
+  discrepancias, guarda 6,775/6,775, teorema `μ` 6,775/6,775, autotests 5/5,
+  determinismo). Resultado oficial de corrida única: 96 theta en 355 no-cadena
+  (`96/355 = 27.04 %`); por familia `T3` 8/23 = 34.78 %, `wheels_29` 79/300 =
+  26.33 %, `pypi_90` 9/32 = 28.12 %; restringido a `λ ≥ 5`, 49/308 = 15.90 %.
+  Las tres hipótesis quedan falsadas (`NO_DOMINA_THETA`,
+  `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_THETA`); no se declara ley nueva, no se
+  reabre M1.15 ni M2 OOS y no se abre variante. Detalle en `NOTA_M3_THETA.md`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -235,6 +246,10 @@ detiene conforme a la regla de parada.
 | `PREREGISTRO_M2_OOS.md` | prerregistro congelado antes de ejecutar M2 OOS: 9 paquetes retenidos de `estados65`, filtro intra-paquete, `G_all`/`G_valor`, guarda del lema, P2 estructural, umbrales sellados y regla de parada (`commit e99e817`) |
 | `hipotesis_m2_oos.py` | validación fuera de muestra de P1/P2 sobre los 9 paquetes retenidos de `estados65`; lee la fuente en solo lectura, valida integridad/muestra/grafo/guarda/P2 y escribe `hipotesis_m2_oos.json`; sólo `int`/`Fraction` |
 | `hipotesis_m2_oos.json` | su salida: validaciones 0 fallos, `G_all` 182 cortes con P1 y P2 `FALSADA`, `G_valor` 133 cortes con P1 y P2 `FALSADA`, global `NINGUNA_SOBREVIVE`, métricas por paquete y `sha256_script` (`LEMA` §5.1, M2 OOS) |
+| `PREREGISTRO_M3_THETA.md` | prerregistro congelado antes de ejecutar M3: reducción transitiva `H` de `Cond(L − e)`, exceso `μ`, familia theta (`μ = 1`), tres hipótesis, validaciones y regla de parada (`commit 61c71df`, sha256 `d87b85b5…88f21`) |
+| `hipotesis_m3_theta.py` | contraste prerregistrado de M3: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H` por bitsets, `μ`, theta, teoremas e identidades; sólo `int`/`Fraction`, escribe `hipotesis_m3_theta.json` (sha256 `d6841ca3…35eab`) |
+| `hipotesis_m3_theta.json` | su salida: validaciones 0 fallos, 96 theta / 355 no-cadena, tres hipótesis `NO_DOMINA_THETA` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_THETA`, histograma de `μ`, tablas por familia y paquete y `sha256_script` (sha256 `88cf7bab…cc47f`) |
+| `NOTA_M3_THETA.md` | nota de cierre M3: definiciones congeladas, demostraciones de `μ ≥ 0`, `μ = 0 ⇔ cadena`, `μ = 1 ⇔ theta`, `λ ≥ 4`, diamante en `λ = 4`, resultado oficial y límites |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -295,6 +310,7 @@ python3.14 -B hipotesis_m1_13.py          # censo de 149 paquetes y anatomía de
 python3.14 -B extraer_t3_valor.py         # re-extracción T3 solo-valor (M1.15), escribe grafos_t3_valor.json
 python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe hipotesis_m1_15.json
 python3.14 -B hipotesis_m2_oos.py         # validación fuera de muestra P1/P2 (M2 OOS), escribe hipotesis_m2_oos.json
+python3.14 -B hipotesis_m3_theta.py       # reducción transitiva, μ y familia theta (M3), escribe hipotesis_m3_theta.json (~50 s)
 python3.14 -B cli_fragilidad.py --self-test  # CLI: guarda sintética + T3 (contrato M1.1)
 python3.14 -B cli_fragilidad.py           # CLI: P1/P2 y guarda en 6,775 cortes, escribe cli_fragilidad.json (~1.7 min)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
@@ -304,16 +320,17 @@ python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
-`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py` y
-`cli_fragilidad.py` son deterministas:
+`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`,
+`hipotesis_m3_theta.py` y `cli_fragilidad.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
 incidencia en solo lectura; `extraer_t3_valor.py` lee los clones sellados de
 `~/.cache/fase-ast/clones`, `hipotesis_m1_15.py` lee T3 en solo lectura y
 `hipotesis_m2_oos.py` lee en solo lectura `fuente_estados65_min.json.gz` de
-`~/lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/`; ninguno
-escribe fuera de este directorio.
+`~/lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/`;
+`hipotesis_m3_theta.py` lee en solo lectura los grafos y cortes sellados de T3,
+wheels_29 y pypi_90; ninguno escribe fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -348,6 +365,15 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   grafos de `estados65` incluyen docs/tests/ejemplos y no reproducen byte a byte
   los grafos sellados; por eso el resultado no se compara celda a celda con T3
   ni reabre M1.15. No se declara ley nueva ni se abre variante.
+- **No** convierte M3 theta en ley empírica ni reabre M1.15/M2 OOS:
+  `hipotesis_m3_theta.py` estudia la reducción transitiva `H` de `Cond(L − e)`,
+  el exceso `μ = |E(H)| − (λ − 1)` y la familia theta (`μ = 1`) sobre los 6,775
+  cortes sellados. Las Proposiciones 1–5 (`μ ≥ 0` e identidades de exceso,
+  `μ = 0 ⇔ cadena`, `μ = 1 ⇔ theta`, no-cadena `⇒ λ ≥ 4`, `λ = 4` no-cadena
+  `⇒` diamante) son teoremas/identidades; las tres hipótesis empíricas quedan
+  falsadas (`96/355 = 27.04 %` en el corpus, 8/23 T3, 79/300 wheels_29, 9/32
+  pypi_90, 49/308 con `λ ≥ 5`). No se ajustan definiciones, corpus ni umbral
+  `1/2` tras ver los datos, no se declara ley nueva y no se abre variante.
 - **No** cambia el contrato del CLI ni implementa `import type`: el contrato de
   `CONTRATO_CLI.md` (P1 y P2 como métricas, lema del puente como guarda
   *fail-closed*, T2/`relay` fuera por depender de la compuerta) se implementa tal
