@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: >-
+  Cite la version exacta de este archivo (campo version, version 1.2.0). El DOI
+  de concepto en identifiers identifica el objeto completo y resuelve siempre a
+  la ultima version depositada.
+title: >-
+  Relevo M1-M7 (marco): puente certificado, falsacion empirica, theta, ancho,
+  cota, holgura y cadenas saturadas - corpus exacto sin float
+abstract: >-
+  Programa M1-M7 de investigacion sobre grafos de dependencias reales con
+  aritmetica exacta (solo int y Fraction), sin red y sin reloj. M1 (tag
+  corte-m1-v1, commit 9523ed7) con addendas M1.1-M1.15 y M2 OOS: lema del
+  puente certificado; P1 y P2 como unicas leyes empiricas en T3, falsadas en
+  M1.15 y M2 OOS; umbral relativo; CLI determinista. M3 theta: reduccion
+  transitiva, exceso mu y familia theta. M4 ancho: ancho del poset de
+  alcanzabilidad de la condensacion. M5 cota: cota de ancho por exceso de
+  bifurcacion y caracterizacion de la igualdad. M6 holgura: descomposicion
+  exacta delta = delta_arb + kappa y criterio de igualdad. M7 cadenas:
+  nu_T = nu_C por cadenas saturadas, descomposicion de kappa por caminos
+  alternantes y anatomia de kappa; contraste sobre 6,775 cortes sellados y
+  10,831 DAGs simples etiquetados con 1 <= n <= 5, con 0 discrepancias. El
+  codigo se publica bajo GPL-3.0-or-later (LICENSE); la documentacion, los
+  datos y los manifiestos bajo CC BY 4.0 (LICENSE-DOCS). Manifiesto
+  MANIFIESTO.sha256 y verificador sellar.py --check.
+authors:
+  - family-names: "Román Martínez"
+    given-names: "José Alexis"
+    affiliation: "Platino Labs"
+    orcid: "https://orcid.org/0009-0001-9116-075X"
+type: software
+license: GPL-3.0-or-later
+repository-code: "https://github.com/alexisromtz-lab/investigacion-relevo-marco"
+keywords:
+  - dependency graphs
+  - strong bridges
+  - condensation DAG
+  - exact arithmetic
+  - empirical laws
+  - falsification
+  - out-of-sample validation
+  - threshold variation
+  - fail-closed guard
+  - reproducibility
+  - poset width
+  - transitive reduction
+  - saturated chains
+  - path cover
+  - matching
+  - exact certificates
+version: "1.2.0"
+date-released: "2026-12-30"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25775023"
+    description: >-
+      DOI de concepto del programa: identifica el objeto completo y resuelve
+      siempre a la ultima version depositada.
+  - type: doi
+    value: "10.5281/zenodo.25775024"
+    description: >-
+      DOI de la version 1.0.0, ultima depositada en Zenodo (archivo
+      investigacion-relevo-marco-v1.0.0.tar.gz, commit sellado 90e7f8b).
+  - type: url
+    value: "https://github.com/alexisromtz-lab/investigacion-relevo-marco"
+    description: "Repositorio git con el programa M1-M7."
