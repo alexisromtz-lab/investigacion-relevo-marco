@@ -6,7 +6,8 @@ que la línea ya midió. Concretamente:
 1. Demuestra y certifica el **lema del puente** (`fuente = [v]`, `sumidero = [u]`,
    únicos) para todo digrafo, y con ello **reclasifica P3 y P5**: no son hallazgos
    sobre software, son identidades. Quedan **P1 y P2 como las dos únicas leyes
-   empíricas** de `H_ABANICO`.
+   empíricas** de `H_ABANICO` sobre el grafo T3 sellado (M1.15 las falsa en la
+   variante solo-valor; ver la nota al final del resumen de veredictos).
 2. Convierte la frase "T2 destruye el 96.6 % del relevo" en un experimento con
    compuerta parametrizable (`|C| ≥ k` y `|C| ≥ ⌈τ·|L|⌉`) y mide si la destrucción
    sobrevive al mover el umbral, o si era toda del umbral.
@@ -14,7 +15,7 @@ que la línea ya midió. Concretamente:
 - Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
   depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
   `PREPARADO` / `NO DEPOSITADO`).
-- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van trece
+- El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van catorce
   addendas sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo
   sobre los mismos 6,775 cortes (`control_lam4.py`: dónde aparece `λ = 4`), **M1.3**,
@@ -99,6 +100,22 @@ que la línea ya midió. Concretamente:
   `return` y `B` sólo aparece en `dc ≥ 2`; la cota `λ = 4 ⇒ dc ≥ 3` se sostiene
   en real (123 cortes) y en el nulo (13,448 cortes `λ = 4`, 0 violaciones). No
   es ley empírica nueva: P1 y P2 siguen siendo las dos únicas.
+  **M1.15** (`PREREGISTRO_M1_15.md`, commit `d1b25b3`) re-extrae T3 sin aristas
+  solo-tipo (`extraer_t3_valor.py` → `grafos_t3_valor.json`; `hipotesis_m1_15.py`
+  → `hipotesis_m1_15.json`): mismas 30 unidades y 4,486 nodos, 10,039 aristas
+  selladas → 7,983 aristas de valor (79.52 %) y 2,056 solo-tipo (329 mixtas);
+  autotests 27/27 y validaciones 0 fallos, incluida la reproducción exacta de
+  los 408 cortes de antes. El estado después tiene 194 cortes (destino de los
+  408: 87 iguales, 61 cambian, 260 ausentes, 46 nuevos), 13 paquetes pierden
+  `|L| ≥ 2`, `L_max` baja de 144 a 61 y `scc_ge2` de 65 a 41. En la vista fija
+  30 (primaria): **P1 `FALSADA`** (`λ = 2`: 146/194 = 73/97 = 75.25 %, fuera de
+  80–90 %; la cola pesada sí se cumple, `λ_max = 27`), **P2 `FALSADA`** (sin
+  cadena 17/194 = 8.76 %, fuera de 4–7 %; `λ ≥ 4` se cumple, mínimo 4) y
+  `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`; la vista viva secundaria (17
+  paquetes, 194 cortes) da los mismos veredictos. Es un hallazgo negativo de
+  robustez bajo extracción solo-valor: se documenta tal cual, no se promueve
+  ley nueva y se aplica la regla de parada (corrida oficial única; sin ajustar
+  umbrales, definiciones, clasificación ni abrir variantes).
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -122,6 +139,12 @@ no eran falsables, porque se siguen de la definición. El cómputo honesto queda
 La frase con la que se puede publicar el corte: **un teorema, dos leyes y un artefacto
 metodológico localizado** — con la precisión de M1.3: de P2 sólo la tasa es ley, y esa
 tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
+
+Nota M1.15: esta tabla describe el estado del corte M1 sobre el grafo T3 **sellado**
+(con `import type`). Bajo la re-extracción solo-valor de M1.15, P1 y P2 resultan
+`FALSADA` en la vista fija 30 (`veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`); el
+resultado se documenta sin reinterpretarlo, no se declara ley nueva y el corte se
+detiene conforme a la regla de parada.
 
 ## 2. Artefactos
 
@@ -171,6 +194,11 @@ tasa no separa familias; la otra mitad es la misma clase de identidad que P3.
 | `PREREGISTRO_M1_13.md` | prerregistro congelado antes de ejecutar M1.13: censo de 149 paquetes, descomposición mecánica de `lado` en `λ = 2`, anatomía en real y nulo, cota `dc ≥ 3` en `λ = 4` y reproducciones (`commit 7580ff4`) |
 | `hipotesis_m1_13.py` | contraste prerregistrado del censo 149; extiende el nulo de grados+lado a 149 paquetes (`149 × 64`), descompone `λ = 2` por `dc`/firma/subtipo y reproduce exactos M1.4, M1.10, M1.11 y M1.12; sólo `int`/`Fraction` |
 | `hipotesis_m1_13.json` | su salida: validaciones 0 fallos, censo 149, descomposición mecánica real y nula, resumen de extremos, primario `H_CENSO_149_POLARIDAD`, catorce secundarios, veredictos y `sha256_script` (`LEMA` §5.1, M1.13) |
+| `PREREGISTRO_M1_15.md` | prerregistro congelado antes de ejecutar M1.15: re-extracción T3 solo-valor, clasificación lexical tipo/valor, autotests C01–C27, métricas, validaciones, veredicto y regla de parada (`commit d1b25b3`) |
+| `extraer_t3_valor.py` | extractor de la variante solo-valor: conserva `PATRON_IMPORT`, resolución y universo sellados de T3; clasifica cada ocurrencia como `tipo` o `valor`, escribe `grafos_t3_valor.json` y emite auditoría por regla; autotest 27/27 |
+| `grafos_t3_valor.json` | grafo T3 solo-valor: 30 paquetes, 4,486 nodos, 7,983 aristas de valor (`E_T3 = 10,039`, `E_solo_tipo = 2,056`, `E_mixta = 329`) y auditoría de ocurrencias por regla |
+| `hipotesis_m1_15.py` | contraste prerregistrado del corte `import type`: antes/después de grafo, SCC, cortes, P1/P2, polaridad y destino de los 408; sólo `int`/`Fraction` |
+| `hipotesis_m1_15.json` | su salida: validaciones 0 fallos, 408→194 cortes, P1 `FALSADA`, P2 `FALSADA`, `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA` y `sha256_script` (`LEMA` §5.1, M1.15) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -226,17 +254,22 @@ python3.14 -B hipotesis_m1_10.py          # selección de cola pesada y lambda=4
 python3.14 -B hipotesis_m1_11.py          # polaridad de lado y nulo de grados extendido, escribe hipotesis_m1_11.json (~4–6 min, 8 procesos)
 python3.14 -B hipotesis_m1_12.py          # escala, concentración y unidad de paquete, escribe hipotesis_m1_12.json (~7 min, 8 procesos)
 python3.14 -B hipotesis_m1_13.py          # censo de 149 paquetes y anatomía de lado, escribe hipotesis_m1_13.json (~35–45 min, 8 procesos)
+python3.14 -B extraer_t3_valor.py         # re-extracción T3 solo-valor (M1.15), escribe grafos_t3_valor.json
+python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe hipotesis_m1_15.json
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
 
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
-`hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas:
+`hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
+`extraer_t3_valor.py` e `hipotesis_m1_15.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
-incidencia en solo lectura y no escriben fuera de este directorio.
+incidencia en solo lectura; `extraer_t3_valor.py` lee los clones sellados de
+`~/.cache/fase-ast/clones` y `hipotesis_m1_15.py` lee T3 en solo lectura; ninguno
+escribe fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -255,13 +288,19 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
 
 ## 6. Lo que este corte NO hace (y queda para el siguiente)
 
-- **No** arregla `extraer_ts.py`: su `PATRON_IMPORT` acepta `import type`, y los arcos
-  sólo de tipo inflan la SCC gigante de `nest`/`trpc`. Re-extraer T3 sin arcos de tipo
-  es un corte aparte, porque cambia `grafos_t3.json` y con él todos los números.
+- **No** arregla `extraer_ts.py` ni reescribe T3: su `PATRON_IMPORT` acepta
+  `import type`, y los arcos sólo de tipo inflan la SCC gigante de `nest`/`trpc`.
+  M1.15 re-extrajo T3 solo-valor en artefactos nuevos (`extraer_t3_valor.py`,
+  `grafos_t3_valor.json`, `hipotesis_m1_15.py`, `hipotesis_m1_15.json`) sin tocar
+  `~/investigacion-relevo-t3` ni `grafos_t3.json`: 408→194 cortes, P1 y P2
+  `FALSADA` en la vista fija 30 y `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`.
+  Conforme a la regla de parada del prerregistro, el resultado se documenta tal
+  cual y no se abre una segunda variante ni se ajustan definiciones.
 - **No** construye el CLI de fragilidad. Lo que sí fija es el **contrato** de qué
   entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
   guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La
-  implementación, y `import type`, son de un corte posterior.
+  implementación del CLI es de un corte posterior; `import type` se abordó aparte
+  en M1.15 como re-extracción de T3, no dentro del CLI.
 - **No** amplía el nulo de M1.4 a todos los paquetes ni a más réplicas: el nulo se
   corrió sobre una muestra estratificada fija (57 paquetes, 64 réplicas, 10·m swaps)
   y ya decide la pregunta de `LEMA` §5.1 (el enriquecimiento observado queda por debajo

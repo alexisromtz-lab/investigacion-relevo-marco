@@ -10,8 +10,9 @@ que es **observación de muestra**.
 
 - Corte base: tag `corte-m1-v1`, commit `9523ed7` (`M1: lema del puente certificado
   y umbral relativo`).
-- Cierre de datos y addendas: `HEAD` de referencia `b1c1357` (`M1.13: censo de 149
-  paquetes, anatomía mecánica de lado y cota dc>=3; cierre`).
+- Cierre de datos M1.13: `b1c1357`; nota y registro M1.14: `1456cff`; prerregistro
+  M1.15: `d1b25b3`; cierre M1.15: commit de este archivo (re-extracción solo-valor
+  de T3, resultado negativo de robustez).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -294,11 +295,12 @@ qué es cada afirmación y qué no debe leerse en ella.
 | firma `(>1, >1)` ausente en `λ = 2` | **identidad automática** | retirar una sola arista no puede aislar un nodo con `in > 1` y `out > 1`; 0 en todas las familias | no es una restricción empírica nueva |
 | anatomía mecánica de `lado` en `λ = 2` | **identidad estructural verificada exactamente** | censo 149 y 9,536 réplicas nulas: pares `(1,1)` balanceados, `(1,>1)` sólo `forward`, `(>1,1)` sólo `return`, resto en `dc ≥ 2`; 0 violaciones | no se enuncia como teorema general para todo digrafo |
 | `λ = 4 ⇒ dc ≥ 3` | **cota verificada exactamente en el censo y el nulo** | 123 cortes reales y 13,448 cortes nulos `λ = 4`, `dc_min = 3`, 0 violaciones | no se enuncia como teorema general |
-| **P1**: `λ = 2` en 80–90 % con cola pesada | **ley empírica** | T3 330/408 = 80.9 %; censo 5,891/6,775; residuo sobre el nulo de grados en T3, wheels y total | no es teorema ni se extrapola fuera de muestra |
-| **P2**: cortes sin cadena 4–7 %, siempre `λ ≥ 4` | **ley empírica sólo en la tasa** | la tasa 5.19–5.64 % es la única mitad falsable; `λ ≥ 4` es el Teorema 5 | no se puede "fallar" en `λ ≥ 4`; no es ley de frecuencia de `λ = 4` |
+| **P1**: `λ = 2` en 80–90 % con cola pesada | **ley empírica en el corte M1; `FALSADA` en la variante solo-valor M1.15** | T3 sellado 330/408 = 80.9 %, censo 5,891/6,775, residuo sobre el nulo de grados; variante M1.15 146/194 = 75.25 %, fuera de 80–90 % (cola pesada sí, `λ_max = 27`) | no es teorema ni se extrapola fuera de muestra; no es robusta a la extracción solo-valor |
+| **P2**: cortes sin cadena 4–7 %, siempre `λ ≥ 4` | **ley empírica sólo en la tasa en el corte M1; `FALSADA` en la variante solo-valor M1.15** | T3 sellado 23/408 = 5.64 %, tasa 5.19–5.64 %; variante M1.15 17/194 = 8.76 %, fuera de 4–7 %; `λ ≥ 4` se mantiene (mínimo 4, Teorema 5) | no se puede "fallar" en `λ ≥ 4`; no es ley de frecuencia de `λ = 4`; no es robusta a la extracción solo-valor |
 | P4 (exilios ≤ 2 %, sólo con SCC externa) | consecuencia del marco, no ley | convención sellada | no se prueba aquí como ley empírica |
 | P6 (total por paquete dentro de 2σ) | **sin potencia** en T3 | no concluyente | no se eleva a ley |
-| M1.4–M1.13 (nulos, selección, polaridad, censo) | **contrastes empíricos prerregistrados y resultados de muestra** | ver `REGISTRO_MATEMATICO.md`; tamaños y p-valores exactos | **no** se promueven a ley empírica; P1 y P2 siguen siendo las dos únicas |
+| M1.4–M1.13 (nulos, selección, polaridad, censo) | **contrastes empíricos prerregistrados y resultados de muestra** | ver `REGISTRO_MATEMATICO.md`; tamaños y p-valores exactos | **no** se promueven a ley empírica |
+| M1.15 (re-extracción T3 solo-valor) | **corte metodológico prerregistrado; resultado negativo de robustez** | 10,039 → 7,983 aristas; 408 → 194 cortes; P1 y P2 `FALSADA`; vista viva secundaria (17 paquetes) idéntica; global `T3_CAMBIA_CON_LEY_FALSADA` | no se promueve a ley empírica; no se reinterpreta; no abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -364,12 +366,23 @@ importan cinco cautelas:
    `λ = 4 ⇒ dc ≥ 3` son identidades/cotas verificadas exactamente en los 149
    paquetes reales y en las 9,536 réplicas nulas; no son leyes empíricas ni
    teoremas generales.
+6. **M1.15 y robustez de extracción.** La re-extracción solo-valor de T3 (mismos
+   30 paquetes y 4,486 nodos; 10,039 → 7,983 aristas; 408 → 194 cortes) falsa P1
+   (`λ = 2`: 146/194 = 75.25 %, fuera de 80–90 %) y P2 (sin cadena 17/194 = 8.76 %,
+   fuera de 4–7 %; `λ ≥ 4` se cumple) en la vista fija 30, con veredicto global
+   `T3_CAMBIA_CON_LEY_FALSADA`; la vista viva secundaria (17 paquetes, 194 cortes)
+   coincide. Es un resultado negativo de robustez: no se reinterpreta, no se
+   ajustan umbrales, definiciones ni variantes, no se declara ley nueva y el corte
+   se detiene según la regla de parada. El grafo sellado de T3 no se modifica.
 
-La conclusión epistémica del corte es: **un teorema** (Lema 1 y su extensión, más
-el Teorema 5), **dos leyes empíricas** (P1 y, sólo en su tasa, P2) y **un artefacto
-metodológico localizado** (la compuerta `|C| ≥ 2` que confundía T2 con fragilidad).
-Las identidades adicionales y los contrastes de M1.4–M1.13 precisan el alcance de
-esa conclusión, pero no crean leyes nuevas.
+La conclusión epistémica del corte M1 **sobre el grafo T3 sellado** es: **un
+teorema** (Lema 1 y su extensión, más el Teorema 5), **dos leyes empíricas** (P1 y,
+sólo en su tasa, P2) y **un artefacto metodológico localizado** (la compuerta
+`|C| ≥ 2` que confundía T2 con fragilidad). M1.15 muestra que P1 y P2 no son
+robustas a la re-extracción solo-valor de T3: ambas quedan `FALSADA` en esa
+variante y ninguna ley nueva las sustituye. Las identidades adicionales y los
+contrastes de M1.4–M1.15 precisan el alcance de esa conclusión, pero no crean leyes
+nuevas.
 
 ---
 
@@ -382,8 +395,13 @@ esa conclusión, pero no crean leyes nuevas.
 - No se formaliza la demostración en un asistente de pruebas. La prueba es
   matemática, y el certificado es una verificación exhaustiva por código para
   `n ≤ 5`, no una formalización en Coq/Lean.
-- No se corrige el extractor `import type`: re-extraer T3 sin arcos de tipo cambiaría
-  `grafos_t3.json` y con él todos los números; es un corte aparte.
+- No se corrige el extractor sellado `import type` ni se reescribe T3: M1.15
+  re-extrae T3 solo-valor en artefactos nuevos (`extraer_t3_valor.py`,
+  `grafos_t3_valor.json`, `hipotesis_m1_15.py`, `hipotesis_m1_15.json`) sin tocar
+  `~/investigacion-relevo-t3` ni `grafos_t3.json`. Su resultado —P1 y P2
+  `FALSADA` en la vista fija 30, global `T3_CAMBIA_CON_LEY_FALSADA`— se documenta
+  tal cual y, conforme a la regla de parada, no se ajustan umbrales, definiciones,
+  clasificación ni se abre una segunda variante.
 - No se implementa el CLI de fragilidad; sólo se fija su contrato en
   `CONTRATO_CLI.md`.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
@@ -405,6 +423,8 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B teorema_diamante.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --calibrar
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --medir
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B informe_umbral.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 

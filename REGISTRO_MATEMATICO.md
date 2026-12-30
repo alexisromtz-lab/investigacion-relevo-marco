@@ -7,9 +7,13 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
 
 - Corte base: tag `corte-m1-v1` → commit `9523ed7` (`M1: lema del puente certificado y
   umbral relativo`, 2026-12-28).
-- Addendas M1.1–M1.13: commits `c687e2f` … `b1c1357` (2026-12-28 / 2026-12-29).
-- `HEAD` de referencia de este registro: `b1c1357` (`M1.13: censo de 149 paquetes,
-  anatomía mecánica de lado y cota dc>=3; cierre`).
+- Addendas M1.1–M1.15: commits `c687e2f` … `d1b25b3` (2026-12-28 / 2026-12-29);
+  M1.14 (`1456cff`) es la nota matemática y este registro; el cierre M1.15 incluye
+  `extraer_t3_valor.py`, `grafos_t3_valor.json`, `hipotesis_m1_15.py`,
+  `hipotesis_m1_15.json` y la actualización documental.
+- `HEAD` de referencia de este registro: `d1b25b3` (`M1.15: prerregistro de
+  re-extraccion T3 sin aristas solo-tipo`), más el commit de cierre M1.15 que
+  contiene este archivo.
 - Estado: **sellado localmente**, **no publicado**, **no depositado**
   (`.zenodo.json` de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`).
 - El tag `corte-m1-v1` **no** se mueve y ningún perímetro sellado externo se toca.
@@ -79,8 +83,9 @@ real (`geometria.scc_ids` y `geometria.condensacion`).
 | **M1.11** | `597a99e` → `ec33ef6` | polaridad de `lado` y reversión por escala en 57 paquetes (4,183 cortes reales) | `PREREGISTRO_M1_11.md` | contraste prerregistrado |
 | **M1.12** | `da8b453` → `abf6f32` | nulo extendido a 71 paquetes; escala, concentración de grado y unidad de paquete | `PREREGISTRO_M1_12.md` | contraste prerregistrado |
 | **M1.13** | `7580ff4` → `b1c1357` | censo de los 149 paquetes (9,536 réplicas), anatomía mecánica de `lado` en `λ = 2`, cota `λ = 4 ⇒ dc ≥ 3` | `PREREGISTRO_M1_13.md` | identidades/cotas exactas + contrastes de muestra |
+| **M1.15** | `d1b25b3` → cierre M1.15 | re-extracción T3 solo-valor: 10,039 → 7,983 aristas, 408 → 194 cortes, destino de los 408, SCC, P1/P2 y polaridad antes/después; P1 y P2 `FALSADA`, global `T3_CAMBIA_CON_LEY_FALSADA` | `PREREGISTRO_M1_15.md` | corte metodológico de extracción; hallazgo negativo de robustez; regla de parada aplicada |
 
-### 2.1 Resumen de veredictos M1.7–M1.13
+### 2.1 Resumen de veredictos M1.7–M1.15
 
 Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
 
@@ -142,9 +147,23 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   0 violaciones). Todos los `1`–`6` de polaridad `λ = 2` por ámbito son compatibles
   salvo wheels_29. El resto de secundarios y los agregados exactos están en
   `hipotesis_m1_13.json`; `validaciones` y `secundarios` no tienen fallos.
+- **M1.15** (cierre M1.15): `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`;
+  `P1 = FALSADA` (`λ = 2`: 146/194 = 73/97 = 75.25 %, fuera de la banda 80–90 %;
+  cola pesada `λ_max = 27` sí); `P2 = FALSADA` (sin cadena 17/194 = 8.76 %, fuera
+  de la banda 4–7 %; `λ ≥ 4` se cumple, mínimo 4). Validaciones 0 fallos:
+  integridad, autotests del clasificador 27/27, nodos y contención, reproducción
+  exacta de los 408 cortes de antes (0 discrepancias) y determinismo. Grafo:
+  `E_T3 = 10,039` → `E_valor = 7,983` (79.52 %), `E_solo_tipo = 2,056`,
+  `E_mixta = 329`; SCC: `L_max 144 → 61`, `scc_ge2 65 → 41`, 13 paquetes pierden
+  `|L| ≥ 2`. Cortes: 408 → 194; destino de los 408: 87 iguales, 61 cambian, 260
+  ausentes, 46 nuevos; vista viva secundaria 17 paquetes con 194 cortes y mismos
+  veredictos. Resultado negativo de robustez bajo extracción solo-valor: no se
+  reinterpreta, no se abre variante y el corte se detiene según la regla de parada.
 
-Ninguno de M1.4–M1.13 se promueve a ley empírica: **P1 y P2 siguen siendo las dos
-únicas leyes empíricas** (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5).
+Ninguno de M1.4–M1.15 se promueve a ley empírica. Tras M1.15 no se declara ley
+empírica nueva: P1 y P2, que eran las dos únicas leyes empíricas del corte M1 sobre
+el grafo T3 sellado (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5), quedan `FALSADA`
+en la variante de extracción solo-valor de M1.15 y el corte se detiene.
 
 ---
 
@@ -182,7 +201,7 @@ Ninguno de M1.4–M1.13 se promueve a ley empírica: **P1 y P2 siguen siendo las
 | `residuo_lam2_dc.py` | `08dd3113a38aca691104d3a415aa6cca6b40f488061ba2fc2d60caeed793be4d` | `806ac76` |
 | `residuo_lam2_dc.json` | `85287810227abcbce7bccf476da38747717e5482b3190283ada02701291d44bb` | `806ac76` |
 
-### 3.2 Addendas prerregistradas (M1.7–M1.13)
+### 3.2 Addendas prerregistradas (M1.7–M1.15)
 
 | hito | prerregistro | commit prerreg. | sha256 prerregistro | script | sha256 script | JSON | sha256 JSON | commit resultado |
 |---|---|---|---|---|---|---|---|---|
@@ -193,6 +212,17 @@ Ninguno de M1.4–M1.13 se promueve a ley empírica: **P1 y P2 siguen siendo las
 | M1.11 | `PREREGISTRO_M1_11.md` | `597a99e` | `bc6d096855994bc068f1657bd23747f8dc52bce5acc1367aa271215c7204098d` | `hipotesis_m1_11.py` | `983e5cdc096c2befef70b72f8332b743d29fa36df9e2f2a78251e6a0e4740c8f` | `hipotesis_m1_11.json` | `089458c5f27e15fad93d09e8429e8dc2758a5d27970c577609f5ff3450f2533c` | `ec33ef6` |
 | M1.12 | `PREREGISTRO_M1_12.md` | `da8b453` | `2a9e39e637b129736889104a7ca07dc2e5f035d1725b0ec8141edbbc9591ae31` | `hipotesis_m1_12.py` | `2e28bcfde6f7f2aaf3955d555ddf6cd95d6ab5dfbbf42df33f90a5f59513546d` | `hipotesis_m1_12.json` | `7e817a7c8c3168448466341883904ed1edb03a8b9507e86f52d0bba29aff801a` | `abf6f32` |
 | M1.13 | `PREREGISTRO_M1_13.md` | `7580ff4` | `faf87aaf7ed6b1c59ed6ffbdb35b89984f639706077d9f1211c3a8acb53251e6` | `hipotesis_m1_13.py` | `32ba91bbedca2bcc4016d14c30c41b08bf745fd5ceb54f73c1a3a47fead7e853` | `hipotesis_m1_13.json` | `1859147f73d3ce2e3e3b25a0b260d237314d0fd2b683fe1a51efaddcabc6f824` | `b1c1357` |
+| M1.15 | `PREREGISTRO_M1_15.md` | `d1b25b3` | `c5ac20bde7efd8129c1a0ae50209ac6893fa7578bf7bfaf0ac26cc32f97bdb89` | `hipotesis_m1_15.py` | `50afa919cbf32bca3f9b7f5686985071841aaf417f51f5e857cf090bfb605e7b` | `hipotesis_m1_15.json` | `92557e9508a7d8590ec559df7f1019dfccaa7af479fc9513ae56a08a87caf58e` | cierre M1.15 |
+
+M1.15 añade además el extractor y el grafo solo-valor (`sha256` completos):
+
+| archivo | sha256 | commit de origen |
+|---|---|---|
+| `extraer_t3_valor.py` | `95278337c49b197d8f5d1d53b43e1383721e66d6f839e2d5c500bf34e70c1461` | cierre M1.15 |
+| `grafos_t3_valor.json` | `b76552564f84c351bae83d852d8e665aefe47d828d9889a9a517a40bfd5dbd67` | cierre M1.15 |
+
+El extractor sellado de T3 (`~/investigacion-relevo-t3/extraer_ts.py`) permanece
+intacto con `sha256 0efb5a50475806ffe4d9a5180e768b0d9960f85cff5b681276fe2f69b372a591`.
 
 Cada `hipotesis_m1_N.json` embebe el `sha256` de su script en `sha256_script` y cita
 su prerregistro en `preregistro.sha256`. Las validaciones de cada addenda reproducen
@@ -217,7 +247,7 @@ Los hashes completos de los `.md` (`LEMA_PUENTE_FUENTE_SUMIDERO.md`,
 2. **Determinismo.** Cada script de addenda produce byte a byte el mismo JSON en dos
    corridas (incluido `sha256_script`); sin rutas absolutas locales en los JSON
    (todas las fuentes se citan por ruta relativa).
-3. **Prerregistro.** Toda hipótesis nueva (M1.7–M1.13) se escribió y commiteó antes
+3. **Prerregistro.** Toda hipótesis nueva (M1.7–M1.15) se escribió y commiteó antes
    de medir (`PREREGISTRO_M1_N.md` en un commit anterior al del contraste).
 4. **Sello.** `MANIFIESTO.sha256` cubre todos los archivos versionables salvo
    `.gitignore` y el propio manifiesto; se escribe con
@@ -227,8 +257,9 @@ Los hashes completos de los `.md` (`LEMA_PUENTE_FUENTE_SUMIDERO.md`,
    tags ni commits fuera de `~/investigacion-relevo-marco`. El tag `corte-m1-v1`
    permanece en `9523ed7`.
 6. **Estado epistémico.** Tabla completa en `NOTA_MATEMATICA_M1.md` §4. Los
-   contrastes de M1.4–M1.13 son resultados de muestra/prerregistrados; sólo P1 y P2
-   son leyes empíricas, y P2 sólo en su tasa.
+   contrastes de M1.4–M1.15 son resultados de muestra/prerregistrados. P1 y P2 eran
+   las dos únicas leyes empíricas del corte M1 sobre el grafo T3 sellado (P2 sólo en
+   su tasa); M1.15 las da `FALSADA` en la variante solo-valor y no declara ley nueva.
 
 ## 5. Reproducción
 
@@ -252,6 +283,8 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_10.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_11.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_12.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_13.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 
@@ -264,9 +297,13 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
 
 - **No publicado ni depositado.** No hay DOI ni Zenodo; el depósito queda diferido a
   instrucción explícita.
-- **No re-extraído `import type`.** El extractor `extraer_ts.py` sigue aceptando
-  `import type`; corregirlo cambia `grafos_t3.json` y todos los números, es un corte
-  aparte.
+- **`import type` re-extraído aparte (M1.15), sin reescribir T3.** El extractor
+  sellado `extraer_ts.py` sigue intacto y `grafos_t3.json`/`cortes_t3.json`/
+  `resumen_t3.json` de T3 no se modifican. M1.15 produce el grafo solo-valor nuevo
+  (`grafos_t3_valor.json`: 7,983 de 10,039 aristas; 408 → 194 cortes), con P1 y P2
+  `FALSADA` en la vista fija 30 y `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`.
+  Es un resultado negativo de robustez: no se reinterpreta, no se ajustan umbrales
+  ni definiciones y no se abre una segunda variante (regla de parada).
 - **No hay CLI implementado.** Sólo existe su contrato (`CONTRATO_CLI.md`).
 - **Sin validación fuera de muestra.** Los contrastes comparten el corpus sellado y
   el nulo de grados tiene `R = 64` (suelo `1/65`); los secundarios no llevan

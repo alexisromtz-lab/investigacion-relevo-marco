@@ -1039,6 +1039,63 @@ balanceados, `(1, >1)` sólo `forward`, `(>1, 1)` sólo `return` y el resto en
 comporta como cota estructural también bajo el nulo. Anatomía e identidad, no
 ley empírica nueva: P1 y P2 siguen siendo las dos únicas.
 
+#### M1.15 — re-extracción solo-valor de T3: P1 y P2 falsadas en la variante
+
+`PREREGISTRO_M1_15.md` (commit `d1b25b3`) congela antes de medir una corrección
+metodológica de extracción: re-extraer exactamente las mismas 30 unidades T3 y el
+mismo universo de 4,486 nodos bajo una variante **solo-valor**, sin aristas que
+provengan únicamente de matches de tipo (`import type`, `export type`, listas
+`{ type A }`). El extractor nuevo `extraer_t3_valor.py` conserva `PATRON_IMPORT`,
+resolución y universo sellados de `extraer_ts.py`, clasifica cada ocurrencia como
+`tipo` o `valor` y escribe `grafos_t3_valor.json`; `hipotesis_m1_15.py` mide
+antes/después con `marco.py` y `Abs(2)` y produce `hipotesis_m1_15.json`. No se
+toca `~/investigacion-relevo-t3` ni `grafos_t3.json`.
+
+Validaciones con 0 fallos: integridad de hashes de fuentes selladas y clones
+(`HEAD` exacto, `sucios=0`), autotests del clasificador 27/27, nodos y contención
+de aristas (`Σ E_T3 = 10,039`; `E_valor ⊆ E_T3`), reproducción exacta del estado
+antes (408 cortes, 0 discrepancias campo a campo, P1/P2 sellados `SOBREVIVE`) y
+determinismo (`cmp` RC 0 en dos corridas). El grafo solo-valor tiene
+`E_valor = 7,983` de 10,039 aristas (79.52 %), `E_solo_tipo = 2,056` y
+`E_mixta = 329`; sobre 20,025 ocurrencias clasificadas, 3,510 son `tipo` y
+16,515 `valor` (R01 3,140 `tipo`; R02 363 `tipo`; R03 7 `tipo` / 13,712 `valor`;
+R05 169 `valor`; R07 337 `valor`; R08 2,297 `valor`). En SCC, `L_max` baja de
+144 a 61, `scc_ge2` de 65 a 41 y 13 paquetes pierden `|L| ≥ 2` (`astro-rss`,
+`integrations/mdx`, `integrations/sitemap`, `markdown/satteri`,
+`vite-plugin-astro` de astro; `platform-node` de nest; `query-core`,
+`query-devtools`, `vue-query` de query; `openapi`, `react-query`, `server` de
+trpc; `compiler-core` de vue).
+
+Los cortes pasan de 408 a 194: 87 de los 408 permanecen con todos sus campos
+idénticos, 61 permanecen pero cambian, 260 desaparecen y aparecen 46 nuevos. El
+histograma de `λ` después es `2→146, 3→27, 4→5, 5→7, 6→4, 9→1, 10→1, 16→2,
+27→1` (antes `2→330, 3→42, 4→8, 5→7, 6→9, 7→1, 8→1, 9→4, 10→2, 17→1, 27→1,
+29→2`); `λ = 4` queda en 5 (2 con cadena, 3 sin cadena); `lado` global queda en
+`F = 87, R = 80, B = 27, S = 7, p = 7/194 = 0.036082` (antes `F = 210, R = 164,
+B = 34, S = 46, p = 23/204 = 0.112745`); `regimen` pasa a abanico 178 /
+anulación 10 / exilio 6 (antes 389/15/4); `relay` 10 (antes 14); `fuentes` y
+`sumideros` siguen siendo 1 en 194/194 cortes.
+
+Con los umbrales sellados de P1 y P2, sin ajustar nada:
+
+| ley | antes (408 cortes, grafo T3 sellado) | después (194 cortes, solo-valor) | veredicto |
+|---|---|---|---|
+| **P1**: `λ = 2` en 80–90 % y cola pesada (`max λ > 20`) | `330/408 = 80.88 %`, `λ_max = 29` | `146/194 = 73/97 = 75.25 %` (fuera de banda), `λ_max = 27` (cola sí) | **`FALSADA`** |
+| **P2**: sin cadena 4–7 % y todos `λ ≥ 4` | `23/408 = 5.64 %`, `λ_min = 5` | `17/194 = 8.76 %` (fuera de banda), `λ_min = 4`, todos `λ ≥ 4` | **`FALSADA`** |
+
+El veredicto global es **`T3_CAMBIA_CON_LEY_FALSADA`**. La vista fija 30 es la
+primaria; la vista viva secundaria (17 paquetes con `|L| ≥ 2` y al menos un corte,
+194 cortes) da exactamente los mismos veredictos `P1 FALSADA` y `P2 FALSADA`.
+
+**Lectura.** Es un hallazgo negativo de robustez: al eliminar las aristas que sólo
+provienen de importaciones de tipo, T3 cambia (10,039 → 7,983 aristas; 408 → 194
+cortes) y las dos únicas leyes empíricas del corte M1 dejan de sostenerse en la
+vista fija 30. No se reinterpreta el resultado, no se promueve ninguna ley nueva y
+no se ajustan umbrales, definiciones, clasificación ni variantes: conforme a la
+regla de parada del prerregistro, la corrida oficial es única, el resultado se
+documenta tal cual y el corte se detiene. El grafo sellado de T3 y los artefactos
+M1.1–M1.14 permanecen intactos; no se abre una segunda variante.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -1119,10 +1176,13 @@ python3.14 -B hipotesis_m1_10.py            # prerregistro M1.10: selección de 
 python3.14 -B hipotesis_m1_11.py            # prerregistro M1.11: polaridad de lado y nulo de grados extendido (~4–6 min, 8 procesos)
 python3.14 -B hipotesis_m1_12.py            # prerregistro M1.12: escala, concentración y unidad de paquete (~7 min, 8 procesos)
 python3.14 -B hipotesis_m1_13.py            # prerregistro M1.13: censo de 149 paquetes y anatomía de lado (~35-45 min, 8 procesos)
+python3.14 -B extraer_t3_valor.py           # M1.15: re-extracción T3 solo-valor; escribe grafos_t3_valor.json
+python3.14 -B hipotesis_m1_15.py            # prerregistro M1.15: corte import type; escribe hipotesis_m1_15.json
 ```
 
-`hipotesis_m1_8.py`, `hipotesis_m1_9.py`, `hipotesis_m1_10.py`,
-`hipotesis_m1_11.py`, `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas
-(dos corridas, `cmp` RC 0) y no escriben fuera de este directorio.
+`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m1_8.py`,
+`hipotesis_m1_9.py`, `hipotesis_m1_10.py`, `hipotesis_m1_11.py`,
+`hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas (dos corridas, `cmp`
+RC 0) y no escriben fuera de este directorio.
 `certificado_lema.py` no lee ningún JSON sellado salvo `datos/grafos_t3.json`
 (`13336a38…d074dce`), y no escribe nada fuera de su propio directorio.
