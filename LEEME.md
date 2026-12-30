@@ -398,4 +398,8 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   nada se promueve a ley empírica. El cruce P7 se limita a los grafos sellados y
   no convierte los 13 enlaces `2_cycle` en 13 nodos: P7 cuenta enlaces (pares de
   arcos) y wheels_29 nodos hoja.
-- **No** deposita nada ni publica: el sello es local (`corte-m1-v1`).
+- **Publicado y depositado** el 2026-12-29: repositorio
+  https://github.com/alexisromtz-lab/investigacion-relevo-marco y DOI de versión
+  `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`); el tag
+  `corte-m1-v1` no se movió (`9523ed7`). Lo publicado no modifica datos ni
+  perímetros sellados.
