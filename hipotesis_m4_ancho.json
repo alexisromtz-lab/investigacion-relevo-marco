@@ -1,0 +1,6703 @@
+{
+ "experimento": "M4 ancho: ancho del poset de alcanzabilidad de la condensacion",
+ "definicion": "Para cada corte sellado (L,e) con e=(u,v), compuerta Abs(2), D=Cond(L-e); P es el poset de alcanzabilidad de D (A<=B si A=B o hay camino dirigido A->B en D); ancho(P) es el maximo cardinal de una anticadena de P (Dilworth). Corte estrecho es no-cadena con ancho(P)=2.",
+ "preregistro": {
+  "ruta": "investigacion-relevo-marco/PREREGISTRO_M4_ANCHO.md",
+  "sha256": "69b9feb7ca4853cca37c230c6de32f80b269a166a5149c2c42ab18de5fc80135"
+ },
+ "fuentes": {
+  "T3": {
+   "grafos": {
+    "ruta": "investigacion-relevo-t3/datos/grafos_t3.json",
+    "sha256": "13336a386d0214a8fa5d4a2c6c69ddd8cf512098da1ad74d70e635d47a074dce"
+   },
+   "cortes": {
+    "ruta": "investigacion-relevo-t3/cortes_t3.json",
+    "sha256": "4906a42f4b12df3d726756448f147dd5dc850c2a6856601c2f6c1d477585bd89"
+   }
+  },
+  "wheels_29": {
+   "grafos": {
+    "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json",
+    "sha256": "9f8f687e5e9a39ececfa76fdde50f842f6097f25a2f6de01749445e4fd176033"
+   },
+   "cortes": {
+    "ruta": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+    "sha256": "d6a19dd3cce09b8a0fcc9256c5ebbbd545532724602b7a876f5bd82d487b3533"
+   }
+  },
+  "pypi_90": {
+   "grafos": {
+    "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json",
+    "sha256": "2720f856156510e4c4a88137501f66c204c908b2d6a8eca3202d2a8bc618e542"
+   },
+   "cortes": {
+    "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+    "sha256": "2ca48f57f4424c87e5b342801b9d1589b2923e858ee16cdc672a48ea239105c1"
+   }
+  },
+  "m3_referencia": {
+   "json": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.json",
+    "sha256": "88cf7bab2bcf0f9a8a6c0cc02f97e7124648eaae7de4b4c95f79f572fa1cc47f"
+   },
+   "script": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.py",
+    "sha256": "d6841ca39c6976d83d5b3e9631cf3a1eee8d5fade9c525b4e82b7b63ffb35eab"
+   }
+  }
+ },
+ "compuerta": "|C|>=2",
+ "sha256_script": "327ec909f852fb90566440f6b47832255a1d3cb2c89dd292a8c068fe3a1f8481",
+ "validaciones": {
+  "integridad": {
+   "marco_py": {
+    "ruta": "investigacion-relevo-marco/marco.py",
+    "sha256": "053188c5a1de3883cc855a1dbd6bae2af0fb76c3bcaa617c77bd0b537b45e6d1",
+    "esperado": "053188c5a1de3883cc855a1dbd6bae2af0fb76c3bcaa617c77bd0b537b45e6d1"
+   },
+   "geometria_py": {
+    "ruta": "investigacion-relevo-marco/geometria.py",
+    "sha256": "b905415e3e719e4d11cf61a315c6969a153035a4730a6007638e8cc5b69636ef",
+    "esperado": "b905415e3e719e4d11cf61a315c6969a153035a4730a6007638e8cc5b69636ef"
+   },
+   "exacto_py": {
+    "ruta": "investigacion-relevo-marco/exacto.py",
+    "sha256": "68a38bff923f7b81932f58d27010284389db79a2aa04e33b41dfcd4ea0f00f8d",
+    "esperado": "68a38bff923f7b81932f58d27010284389db79a2aa04e33b41dfcd4ea0f00f8d"
+   },
+   "m3_json": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.json",
+    "sha256": "88cf7bab2bcf0f9a8a6c0cc02f97e7124648eaae7de4b4c95f79f572fa1cc47f"
+   },
+   "m3_script": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.py",
+    "sha256": "d6841ca39c6976d83d5b3e9631cf3a1eee8d5fade9c525b4e82b7b63ffb35eab"
+   },
+   "preregistro": {
+    "ruta": "investigacion-relevo-marco/PREREGISTRO_M4_ANCHO.md",
+    "sha256": "69b9feb7ca4853cca37c230c6de32f80b269a166a5149c2c42ab18de5fc80135"
+   },
+   "script": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m4_ancho.py",
+    "sha256": "327ec909f852fb90566440f6b47832255a1d3cb2c89dd292a8c068fe3a1f8481"
+   },
+   "fuentes": {
+    "T3": {
+     "grafos": {
+      "ruta": "investigacion-relevo-t3/datos/grafos_t3.json",
+      "sha256": "13336a386d0214a8fa5d4a2c6c69ddd8cf512098da1ad74d70e635d47a074dce"
+     },
+     "cortes": {
+      "ruta": "investigacion-relevo-t3/cortes_t3.json",
+      "sha256": "4906a42f4b12df3d726756448f147dd5dc850c2a6856601c2f6c1d477585bd89"
+     }
+    },
+    "wheels_29": {
+     "grafos": {
+      "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_29.json",
+      "sha256": "9f8f687e5e9a39ececfa76fdde50f842f6097f25a2f6de01749445e4fd176033"
+     },
+     "cortes": {
+      "ruta": "lanzamiento-corpus/publicacion/salida-6/relevo_direccion/datos/relevo_wheels_29.json",
+      "sha256": "d6a19dd3cce09b8a0fcc9256c5ebbbd545532724602b7a876f5bd82d487b3533"
+     }
+    },
+    "pypi_90": {
+     "grafos": {
+      "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/grafos_pypi.json",
+      "sha256": "2720f856156510e4c4a88137501f66c204c908b2d6a8eca3202d2a8bc618e542"
+     },
+     "cortes": {
+      "ruta": "lanzamiento-corpus/publicacion/salida-6/addendum/corte-beta/datos/resultado_replica_pypi.json",
+      "sha256": "2ca48f57f4424c87e5b342801b9d1589b2923e858ee16cdc672a48ea239105c1"
+     }
+    },
+    "m3_referencia": {
+     "json": {
+      "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.json",
+      "sha256": "88cf7bab2bcf0f9a8a6c0cc02f97e7124648eaae7de4b4c95f79f572fa1cc47f"
+     },
+     "script": {
+      "ruta": "investigacion-relevo-marco/hipotesis_m3_theta.py",
+      "sha256": "d6841ca39c6976d83d5b3e9631cf3a1eee8d5fade9c525b4e82b7b63ffb35eab"
+     }
+    }
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "reproduccion": {
+   "paquetes": 149,
+   "cortes": 6775,
+   "campos_comparados": 75094,
+   "por_familia": {
+    "T3": {
+     "paquetes": 30,
+     "cortes": 408,
+     "campos_comparados": 11424,
+     "discrepancias": 0
+    },
+    "wheels_29": {
+     "paquetes": 29,
+     "cortes": 5780,
+     "campos_comparados": 57800,
+     "discrepancias": 0
+    },
+    "pypi_90": {
+     "paquetes": 90,
+     "cortes": 587,
+     "campos_comparados": 5870,
+     "discrepancias": 0
+    }
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "coherencia_m3": {
+   "cortes_m3": 355,
+   "cortes_medidos_no_cadena": 355,
+   "campos_comparados": 1420,
+   "discrepancias": 0,
+   "por_familia": {
+    "T3": {
+     "cortes_m3": 23,
+     "cortes_medidos_no_cadena": 23,
+     "campos_comparados": 92,
+     "discrepancias": 0
+    },
+    "wheels_29": {
+     "cortes_m3": 300,
+     "cortes_medidos_no_cadena": 300,
+     "campos_comparados": 1200,
+     "discrepancias": 0
+    },
+    "pypi_90": {
+     "cortes_m3": 32,
+     "cortes_medidos_no_cadena": 32,
+     "campos_comparados": 128,
+     "discrepancias": 0
+    }
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "guarda_lema_1": {
+   "comprobados": 6775,
+   "fallos": 0,
+   "por_familia": {
+    "T3": {
+     "comprobados": 408,
+     "fallos": 0
+    },
+    "wheels_29": {
+     "comprobados": 5780,
+     "fallos": 0
+    },
+    "pypi_90": {
+     "comprobados": 587,
+     "fallos": 0
+    }
+   },
+   "detalle_fallos": []
+  },
+  "identidades_ancho": {
+   "comprobados": 6775,
+   "cadenas_verificadas": 6420,
+   "cadena_w1_fallos": 0,
+   "no_cadena_w_ge2_fallos": 0,
+   "limites_ancho_fallos": 0,
+   "theta_ancho2_fallos": 0,
+   "lam4_no_cadena_ancho2_fallos": 0,
+   "certificados_comprobados": 355,
+   "certificado_cadenas_fallos": 0,
+   "certificado_antichain_fallos": 0,
+   "fallos": 0,
+   "por_familia": {
+    "T3": {
+     "comprobados": 408,
+     "cadenas_verificadas": 385,
+     "cadena_w1_fallos": 0,
+     "no_cadena_w_ge2_fallos": 0,
+     "limites_ancho_fallos": 0,
+     "theta_ancho2_fallos": 0,
+     "lam4_no_cadena_ancho2_fallos": 0,
+     "certificados_comprobados": 23,
+     "certificado_cadenas_fallos": 0,
+     "certificado_antichain_fallos": 0,
+     "fallos": 0
+    },
+    "wheels_29": {
+     "comprobados": 5780,
+     "cadenas_verificadas": 5480,
+     "cadena_w1_fallos": 0,
+     "no_cadena_w_ge2_fallos": 0,
+     "limites_ancho_fallos": 0,
+     "theta_ancho2_fallos": 0,
+     "lam4_no_cadena_ancho2_fallos": 0,
+     "certificados_comprobados": 300,
+     "certificado_cadenas_fallos": 0,
+     "certificado_antichain_fallos": 0,
+     "fallos": 0
+    },
+    "pypi_90": {
+     "comprobados": 587,
+     "cadenas_verificadas": 555,
+     "cadena_w1_fallos": 0,
+     "no_cadena_w_ge2_fallos": 0,
+     "limites_ancho_fallos": 0,
+     "theta_ancho2_fallos": 0,
+     "lam4_no_cadena_ancho2_fallos": 0,
+     "certificados_comprobados": 32,
+     "certificado_cadenas_fallos": 0,
+     "certificado_antichain_fallos": 0,
+     "fallos": 0
+    }
+   },
+   "detalle_fallos": []
+  },
+  "autotests": {
+   "casos": [
+    {
+     "nombre": "cadena_con_arco_transitivo",
+     "n": 4,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "esperado": {
+      "ancho": 1,
+      "mu": 0,
+      "cadena": true,
+      "theta": false
+     },
+     "obtenido": {
+      "ancho": 1,
+      "ancho_bruto": 1,
+      "mu": 0,
+      "cadena": true,
+      "theta": false
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "diamante",
+     "n": 4,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "esperado": {
+      "ancho": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "obtenido": {
+      "ancho": 2,
+      "ancho_bruto": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "diamante_con_arco_transitivo",
+     "n": 4,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "esperado": {
+      "ancho": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "obtenido": {
+      "ancho": 2,
+      "ancho_bruto": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "theta_5_bloques",
+     "n": 5,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "esperado": {
+      "ancho": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "obtenido": {
+      "ancho": 2,
+      "ancho_bruto": 2,
+      "mu": 1,
+      "cadena": false,
+      "theta": true
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "doble_bifurcacion_3_ramas",
+     "n": 5,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "esperado": {
+      "ancho": 3,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "obtenido": {
+      "ancho": 3,
+      "ancho_bruto": 3,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "dos_diamantes_en_serie",
+     "n": 7,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "esperado": {
+      "ancho": 2,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "obtenido": {
+      "ancho": 2,
+      "ancho_bruto": 2,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    },
+    {
+     "nombre": "n_extendido_con_fuente_sumidero",
+     "n": 6,
+     "aristas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "esperado": {
+      "ancho": 2,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "obtenido": {
+      "ancho": 2,
+      "ancho_bruto": 2,
+      "mu": 2,
+      "cadena": false,
+      "theta": false
+     },
+     "fallos": 0,
+     "detalle_fallos": []
+    }
+   ],
+   "comprobados": 7,
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "determinismo": {
+   "floats": 0,
+   "rutas_absolutas": 0,
+   "sin_reloj": true,
+   "fallos": 0
+  }
+ },
+ "resumen_corpus": {
+  "paquetes": 149,
+  "cortes": 6775,
+  "cadenas": 6420,
+  "no_cadenas": 355,
+  "mu_hist_no_cadena": {
+   "1": 96,
+   "2": 60,
+   "3": 42,
+   "4": 33,
+   "5": 36,
+   "6": 13,
+   "7": 11,
+   "8": 9,
+   "9": 4,
+   "10": 6,
+   "11": 5,
+   "12": 3,
+   "14": 9,
+   "15": 2,
+   "16": 1,
+   "17": 3,
+   "19": 3,
+   "20": 4,
+   "21": 1,
+   "23": 1,
+   "25": 3,
+   "26": 1,
+   "29": 1,
+   "30": 2,
+   "44": 1,
+   "416": 2,
+   "1274": 2,
+   "2247": 1
+  },
+  "theta": 96,
+  "theta_share": "96/355",
+  "theta_share_d6": "0.270422",
+  "theta_pct": "27.04",
+  "ancho_hist_no_cadena": {
+   "2": 96,
+   "3": 63,
+   "4": 43,
+   "5": 36,
+   "6": 31,
+   "7": 13,
+   "8": 12,
+   "9": 8,
+   "10": 5,
+   "11": 6,
+   "12": 8,
+   "14": 1,
+   "15": 7,
+   "16": 3,
+   "17": 1,
+   "18": 3,
+   "20": 2,
+   "21": 2,
+   "22": 1,
+   "24": 1,
+   "26": 3,
+   "27": 1,
+   "30": 2,
+   "31": 1,
+   "43": 1,
+   "417": 2,
+   "469": 2,
+   "1134": 1
+  },
+  "ancho2": 96,
+  "ancho2_share": "96/355",
+  "ancho2_share_d6": "0.270422",
+  "ancho2_pct": "27.04",
+  "ancho_max": 1134,
+  "mu_max": 2247,
+  "por_lambda_no_cadena": {
+   "4": {
+    "total": 47,
+    "ancho2": 47,
+    "share": "1/1",
+    "share_d6": "1.000000"
+   },
+   "5": {
+    "total": 59,
+    "ancho2": 31,
+    "share": "31/59",
+    "share_d6": "0.525423"
+   },
+   "6": {
+    "total": 48,
+    "ancho2": 13,
+    "share": "13/48",
+    "share_d6": "0.270833"
+   },
+   "7": {
+    "total": 34,
+    "ancho2": 3,
+    "share": "3/34",
+    "share_d6": "0.088235"
+   },
+   "8": {
+    "total": 17,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "9": {
+    "total": 26,
+    "ancho2": 2,
+    "share": "1/13",
+    "share_d6": "0.076923"
+   },
+   "10": {
+    "total": 20,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "11": {
+    "total": 15,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "12": {
+    "total": 9,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "13": {
+    "total": 11,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "14": {
+    "total": 8,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "15": {
+    "total": 6,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "16": {
+    "total": 5,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "17": {
+    "total": 8,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "18": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "19": {
+    "total": 4,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "20": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "21": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "22": {
+    "total": 2,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "24": {
+    "total": 2,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "25": {
+    "total": 2,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "26": {
+    "total": 5,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "27": {
+    "total": 3,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "28": {
+    "total": 2,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "29": {
+    "total": 4,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "30": {
+    "total": 2,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "32": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "33": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "36": {
+    "total": 3,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "39": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "40": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "56": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "419": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "420": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "590": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "654": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   },
+   "2051": {
+    "total": 1,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   }
+  },
+  "multi": {
+   "total": 259,
+   "ancho2": 0,
+   "share": "0/1",
+   "share_d6": "0.000000"
+  }
+ },
+ "resumen_familia": {
+  "T3": {
+   "paquetes": 30,
+   "cortes": 408,
+   "cadenas": 385,
+   "no_cadenas": 23,
+   "mu_hist_no_cadena": {
+    "1": 8,
+    "2": 3,
+    "3": 3,
+    "4": 1,
+    "5": 3,
+    "6": 1,
+    "9": 1,
+    "12": 2,
+    "16": 1
+   },
+   "theta": 8,
+   "theta_share": "8/23",
+   "theta_share_d6": "0.347826",
+   "theta_pct": "34.78",
+   "ancho_hist_no_cadena": {
+    "2": 8,
+    "3": 3,
+    "4": 3,
+    "5": 1,
+    "6": 3,
+    "7": 1,
+    "10": 1,
+    "12": 2,
+    "16": 1
+   },
+   "ancho2": 8,
+   "ancho2_share": "8/23",
+   "ancho2_share_d6": "0.347826",
+   "ancho2_pct": "34.78",
+   "ancho_max": 16,
+   "mu_max": 16,
+   "por_lambda_no_cadena": {
+    "5": {
+     "total": 4,
+     "ancho2": 3,
+     "share": "3/4",
+     "share_d6": "0.750000"
+    },
+    "6": {
+     "total": 7,
+     "ancho2": 4,
+     "share": "4/7",
+     "share_d6": "0.571428"
+    },
+    "7": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "8": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "9": {
+     "total": 4,
+     "ancho2": 1,
+     "share": "1/4",
+     "share_d6": "0.250000"
+    },
+    "10": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "17": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "27": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "29": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    }
+   },
+   "multi": {
+    "total": 15,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   }
+  },
+  "wheels_29": {
+   "paquetes": 29,
+   "cortes": 5780,
+   "cadenas": 5480,
+   "no_cadenas": 300,
+   "mu_hist_no_cadena": {
+    "1": 79,
+    "2": 49,
+    "3": 34,
+    "4": 31,
+    "5": 31,
+    "6": 12,
+    "7": 11,
+    "8": 6,
+    "9": 3,
+    "10": 4,
+    "11": 5,
+    "12": 1,
+    "14": 8,
+    "15": 2,
+    "17": 3,
+    "19": 2,
+    "20": 4,
+    "21": 1,
+    "23": 1,
+    "25": 3,
+    "26": 1,
+    "29": 1,
+    "30": 2,
+    "44": 1,
+    "416": 2,
+    "1274": 2,
+    "2247": 1
+   },
+   "theta": 79,
+   "theta_share": "79/300",
+   "theta_share_d6": "0.263333",
+   "theta_pct": "26.33",
+   "ancho_hist_no_cadena": {
+    "2": 79,
+    "3": 50,
+    "4": 36,
+    "5": 33,
+    "6": 27,
+    "7": 12,
+    "8": 11,
+    "9": 6,
+    "10": 4,
+    "11": 4,
+    "12": 6,
+    "15": 7,
+    "16": 2,
+    "17": 1,
+    "18": 3,
+    "20": 2,
+    "21": 2,
+    "22": 1,
+    "24": 1,
+    "26": 3,
+    "27": 1,
+    "30": 2,
+    "31": 1,
+    "43": 1,
+    "417": 2,
+    "469": 2,
+    "1134": 1
+   },
+   "ancho2": 79,
+   "ancho2_share": "79/300",
+   "ancho2_share_d6": "0.263333",
+   "ancho2_pct": "26.33",
+   "ancho_max": 1134,
+   "mu_max": 2247,
+   "por_lambda_no_cadena": {
+    "4": {
+     "total": 44,
+     "ancho2": 44,
+     "share": "1/1",
+     "share_d6": "1.000000"
+    },
+    "5": {
+     "total": 50,
+     "ancho2": 26,
+     "share": "13/25",
+     "share_d6": "0.520000"
+    },
+    "6": {
+     "total": 33,
+     "ancho2": 6,
+     "share": "2/11",
+     "share_d6": "0.181818"
+    },
+    "7": {
+     "total": 31,
+     "ancho2": 3,
+     "share": "3/31",
+     "share_d6": "0.096774"
+    },
+    "8": {
+     "total": 15,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "9": {
+     "total": 19,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "10": {
+     "total": 17,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "11": {
+     "total": 13,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "12": {
+     "total": 9,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "13": {
+     "total": 10,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "14": {
+     "total": 6,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "15": {
+     "total": 5,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "16": {
+     "total": 3,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "17": {
+     "total": 7,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "18": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "19": {
+     "total": 4,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "20": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "21": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "22": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "24": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "25": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "26": {
+     "total": 5,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "27": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "28": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "29": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "30": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "32": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "33": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "36": {
+     "total": 3,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "39": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "40": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "56": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "419": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "420": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "590": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "654": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "2051": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    }
+   },
+   "multi": {
+    "total": 221,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   }
+  },
+  "pypi_90": {
+   "paquetes": 90,
+   "cortes": 587,
+   "cadenas": 555,
+   "no_cadenas": 32,
+   "mu_hist_no_cadena": {
+    "1": 9,
+    "2": 8,
+    "3": 5,
+    "4": 1,
+    "5": 2,
+    "8": 3,
+    "10": 2,
+    "14": 1,
+    "19": 1
+   },
+   "theta": 9,
+   "theta_share": "9/32",
+   "theta_share_d6": "0.281250",
+   "theta_pct": "28.12",
+   "ancho_hist_no_cadena": {
+    "2": 9,
+    "3": 10,
+    "4": 4,
+    "5": 2,
+    "6": 1,
+    "8": 1,
+    "9": 2,
+    "11": 2,
+    "14": 1
+   },
+   "ancho2": 9,
+   "ancho2_share": "9/32",
+   "ancho2_share_d6": "0.281250",
+   "ancho2_pct": "28.12",
+   "ancho_max": 14,
+   "mu_max": 19,
+   "por_lambda_no_cadena": {
+    "4": {
+     "total": 3,
+     "ancho2": 3,
+     "share": "1/1",
+     "share_d6": "1.000000"
+    },
+    "5": {
+     "total": 5,
+     "ancho2": 2,
+     "share": "2/5",
+     "share_d6": "0.400000"
+    },
+    "6": {
+     "total": 8,
+     "ancho2": 3,
+     "share": "3/8",
+     "share_d6": "0.375000"
+    },
+    "7": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "8": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "9": {
+     "total": 3,
+     "ancho2": 1,
+     "share": "1/3",
+     "share_d6": "0.333333"
+    },
+    "10": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "11": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "13": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "14": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "15": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "16": {
+     "total": 2,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    },
+    "24": {
+     "total": 1,
+     "ancho2": 0,
+     "share": "0/1",
+     "share_d6": "0.000000"
+    }
+   },
+   "multi": {
+    "total": 23,
+    "ancho2": 0,
+    "share": "0/1",
+    "share_d6": "0.000000"
+   }
+  }
+ },
+ "resumen_paquetes": [
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro",
+   "cortes": 91,
+   "cadenas": 87,
+   "no_cadenas": 4,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 6,
+   "mu_max": 5
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro-rss",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/integrations/markdoc",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/integrations/mdx",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/integrations/sitemap",
+   "cortes": 9,
+   "cadenas": 9,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/markdown/remark",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/markdown/satteri",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/runtime",
+   "cortes": 20,
+   "cadenas": 19,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 6,
+   "mu_max": 5
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/vite-plugin-astro",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "hono:.",
+   "cortes": 7,
+   "cadenas": 7,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "hono:adapters/aws-lambda",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:.",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "cortes": 68,
+   "cadenas": 60,
+   "no_cadenas": 8,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 12,
+   "mu_max": 12
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "cortes": 64,
+   "cadenas": 59,
+   "no_cadenas": 5,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 16,
+   "mu_max": 16
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/microservices",
+   "cortes": 24,
+   "cadenas": 24,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/platform-node",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/testing",
+   "cortes": 6,
+   "cadenas": 6,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "query:packages/query-core",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "query:packages/query-devtools",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "query:packages/vue-query",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "trpc:packages/openapi",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "trpc:packages/react-query",
+   "cortes": 13,
+   "cadenas": 12,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 3,
+   "mu_max": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "trpc:packages/server",
+   "cortes": 9,
+   "cadenas": 8,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 4,
+   "mu_max": 3
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/compiler-core",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/compiler-sfc",
+   "cortes": 11,
+   "cadenas": 11,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/compiler-ssr",
+   "cortes": 15,
+   "cadenas": 14,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 4,
+   "mu_max": 3
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/reactivity",
+   "cortes": 7,
+   "cadenas": 7,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/runtime-core",
+   "cortes": 16,
+   "cadenas": 16,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/runtime-dom",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/server-renderer",
+   "cortes": 7,
+   "cadenas": 5,
+   "no_cadenas": 2,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "aiofiles",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "aiosqlite",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "anyio",
+   "cortes": 20,
+   "cadenas": 20,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "attrs",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "bottle",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "cachetools",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "charset-normalizer",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "cloudpickle",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "colorama",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "coverage",
+   "cortes": 18,
+   "cadenas": 17,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 9,
+   "mu_max": 8
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "croniter",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "databases",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "deprecated",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dill",
+   "cortes": 11,
+   "cadenas": 11,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "diskcache",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dnspython",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "docstring-parser",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dramatiq",
+   "cortes": 21,
+   "cadenas": 21,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dynaconf",
+   "cortes": 14,
+   "cadenas": 12,
+   "no_cadenas": 2,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 6,
+   "mu_max": 8
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "email-validator",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "environs",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "fabric",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "factory-boy",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "fastapi-users",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "fastjsonschema",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "filelock",
+   "cortes": 29,
+   "cadenas": 27,
+   "no_cadenas": 2,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 3,
+   "mu_max": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "freezegun",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "funcy",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "gunicorn",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "h11",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "h2",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "hpack",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "huey",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "humanize",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "hydra-core",
+   "cortes": 16,
+   "cadenas": 14,
+   "no_cadenas": 2,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 3,
+   "mu_max": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "hyperframe",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "invoke",
+   "cortes": 8,
+   "cadenas": 8,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "jinja2",
+   "cortes": 13,
+   "cadenas": 13,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "joblib",
+   "cortes": 6,
+   "cadenas": 6,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "jsonschema",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "keyring",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "cortes": 83,
+   "cadenas": 77,
+   "no_cadenas": 6,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 5,
+   "mu_max": 5
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "loguru",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "mako",
+   "cortes": 9,
+   "cadenas": 8,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 3,
+   "mu_max": 4
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown",
+   "cortes": 9,
+   "cadenas": 8,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 4,
+   "mu_max": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown-it-py",
+   "cortes": 59,
+   "cadenas": 56,
+   "no_cadenas": 3,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 14,
+   "mu_max": 14
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "marshmallow",
+   "cortes": 1,
+   "cadenas": 1,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "mistune",
+   "cortes": 5,
+   "cadenas": 4,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "more-itertools",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "omegaconf",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "packaging",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "peewee",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pluggy",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "prettytable",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "prompt-toolkit",
+   "cortes": 48,
+   "cadenas": 47,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 3,
+   "mu_max": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pydantic-settings",
+   "cortes": 11,
+   "cadenas": 10,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 9,
+   "mu_max": 8
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pygments",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pymemcache",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pyproject-hooks",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pyrsistent",
+   "cortes": 5,
+   "cadenas": 5,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pytest-asyncio",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pytest-cov",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "python-dateutil",
+   "cortes": 6,
+   "cadenas": 5,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "python-dotenv",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "python-multipart",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "quart",
+   "cortes": 12,
+   "cadenas": 11,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 3,
+   "mu_max": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "questionary",
+   "cortes": 7,
+   "cadenas": 6,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 8,
+   "mu_max": 19
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "redis",
+   "cortes": 38,
+   "cadenas": 35,
+   "no_cadenas": 3,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 4,
+   "mu_max": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "referencing",
+   "cortes": 4,
+   "cadenas": 4,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "responses",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "rich-argparse",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "rich-click",
+   "cortes": 5,
+   "cadenas": 5,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "rq",
+   "cortes": 13,
+   "cadenas": 13,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "sqlmodel",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "structlog",
+   "cortes": 8,
+   "cadenas": 7,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tabulate",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "taskiq",
+   "cortes": 9,
+   "cadenas": 7,
+   "no_cadenas": 2,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tenacity",
+   "cortes": 14,
+   "cadenas": 14,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tomli",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tomli-w",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "toolz",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tortoise-orm",
+   "cortes": 9,
+   "cadenas": 8,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tqdm",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "traitlets",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "typer",
+   "cortes": 10,
+   "cadenas": 10,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "vcrpy",
+   "cortes": 8,
+   "cadenas": 7,
+   "no_cadenas": 1,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 3,
+   "mu_max": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "waitress",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "websocket-client",
+   "cortes": 3,
+   "cadenas": 3,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "websockets",
+   "cortes": 5,
+   "cadenas": 5,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "wrapt",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "aiohttp",
+   "cortes": 12,
+   "cadenas": 12,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "cortes": 1699,
+   "cadenas": 1668,
+   "no_cadenas": 31,
+   "theta": 13,
+   "ancho2": 13,
+   "ancho_max": 1134,
+   "mu_max": 2247
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "celery",
+   "cortes": 47,
+   "cadenas": 43,
+   "no_cadenas": 4,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 17,
+   "mu_max": 20
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "cohere",
+   "cortes": 12,
+   "cadenas": 12,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dagster",
+   "cortes": 166,
+   "cadenas": 163,
+   "no_cadenas": 3,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 6,
+   "mu_max": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "databricks-sdk",
+   "cortes": 6,
+   "cadenas": 4,
+   "no_cadenas": 2,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "cortes": 97,
+   "cadenas": 91,
+   "no_cadenas": 6,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 6,
+   "mu_max": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "fastapi",
+   "cortes": 8,
+   "cadenas": 7,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "gradio",
+   "cortes": 96,
+   "cadenas": 92,
+   "no_cadenas": 4,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 11,
+   "mu_max": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "httpx",
+   "cortes": 8,
+   "cadenas": 7,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "huggingface_hub",
+   "cortes": 67,
+   "cadenas": 65,
+   "no_cadenas": 2,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 10,
+   "mu_max": 14
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "jupyter_server",
+   "cortes": 12,
+   "cadenas": 12,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mercadopago",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "cortes": 376,
+   "cadenas": 351,
+   "no_cadenas": 25,
+   "theta": 9,
+   "ancho2": 9,
+   "ancho_max": 11,
+   "mu_max": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "nbconvert",
+   "cortes": 2,
+   "cadenas": 2,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "cortes": 1154,
+   "cadenas": 1128,
+   "no_cadenas": 26,
+   "theta": 4,
+   "ancho2": 4,
+   "ancho_max": 43,
+   "mu_max": 44
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "cortes": 48,
+   "cadenas": 43,
+   "no_cadenas": 5,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 20,
+   "mu_max": 19
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "cortes": 211,
+   "cadenas": 196,
+   "no_cadenas": 15,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 26,
+   "mu_max": 25
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "qdrant-client",
+   "cortes": 20,
+   "cadenas": 20,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "safetensors",
+   "cortes": 0,
+   "cadenas": 0,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": null
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "sentry-sdk",
+   "cortes": 23,
+   "cadenas": 22,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "sqlalchemy",
+   "cortes": 28,
+   "cadenas": 26,
+   "no_cadenas": 2,
+   "theta": 2,
+   "ancho2": 2,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "starlette",
+   "cortes": 9,
+   "cadenas": 8,
+   "no_cadenas": 1,
+   "theta": 1,
+   "ancho2": 1,
+   "ancho_max": 2,
+   "mu_max": 1
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "cortes": 939,
+   "cadenas": 904,
+   "no_cadenas": 35,
+   "theta": 13,
+   "ancho2": 13,
+   "ancho_max": 417,
+   "mu_max": 416
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "tokenizers",
+   "cortes": 12,
+   "cadenas": 10,
+   "no_cadenas": 2,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": 5,
+   "mu_max": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "tornado",
+   "cortes": 5,
+   "cadenas": 5,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "cortes": 568,
+   "cadenas": 448,
+   "no_cadenas": 120,
+   "theta": 19,
+   "ancho2": 19,
+   "ancho_max": 469,
+   "mu_max": 1274
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "uvicorn",
+   "cortes": 13,
+   "cadenas": 13,
+   "no_cadenas": 0,
+   "theta": 0,
+   "ancho2": 0,
+   "ancho_max": null,
+   "mu_max": 0
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "cortes": 142,
+   "cadenas": 128,
+   "no_cadenas": 14,
+   "theta": 4,
+   "ancho2": 4,
+   "ancho_max": 10,
+   "mu_max": 12
+  }
+ ],
+ "cortes_no_cadena": [
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro",
+   "u": "src/core/cookies/cookies.ts",
+   "v": "src/core/logger/core.ts",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro",
+   "u": "src/core/logger/core.ts",
+   "v": "src/types/public/context.ts",
+   "lam": 10,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro",
+   "u": "src/core/module-loader/index.ts",
+   "v": "src/core/module-loader/vite.ts",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/astro",
+   "u": "src/types/public/integrations.ts",
+   "v": "src/integrations/hooks.ts",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "T3",
+   "paquete": "astro:packages/runtime",
+   "u": "src/types.ts",
+   "v": "src/internal/core/render/slots.ts",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "decorators/core/exception-filters.decorator.ts",
+   "v": "index.ts",
+   "lam": 29,
+   "mu": 12,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "decorators/core/index.ts",
+   "v": "decorators/core/exception-filters.decorator.ts",
+   "lam": 29,
+   "mu": 12,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "index.ts",
+   "v": "module-utils/index.ts",
+   "lam": 9,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "index.ts",
+   "v": "pipes/index.ts",
+   "lam": 17,
+   "mu": 9,
+   "theta": false,
+   "ancho": 10
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "index.ts",
+   "v": "serializer/index.ts",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "interfaces/features/execution-context.interface.ts",
+   "v": "interfaces/index.ts",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "pipes/index.ts",
+   "v": "pipes/file/index.ts",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/common",
+   "u": "utils/http-error-by-code.util.ts",
+   "v": "interfaces/index.ts",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "u": "errors/exceptions/invalid-exception-filter.exception.ts",
+   "v": "errors/messages.ts",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "u": "helpers/external-context-creator.ts",
+   "v": "exceptions/external-exception-filter-context.ts",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "u": "injector/container.ts",
+   "v": "inspector/serialized-graph.ts",
+   "lam": 27,
+   "mu": 16,
+   "theta": false,
+   "ancho": 16
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "u": "injector/instance-wrapper.ts",
+   "v": "injector/module.ts",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "T3",
+   "paquete": "nest:packages/core",
+   "u": "injector/lazy-module-loader/lazy-module-loader.ts",
+   "v": "scanner.ts",
+   "lam": 9,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "T3",
+   "paquete": "trpc:packages/react-query",
+   "u": "src/shared/index.ts",
+   "v": "src/shared/polymorphism/index.ts",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "T3",
+   "paquete": "trpc:packages/server",
+   "u": "src/unstable-core-do-not-import/rootConfig.ts",
+   "v": "src/unstable-core-do-not-import.ts",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/compiler-ssr",
+   "u": "src/ssrCodegenTransform.ts",
+   "v": "src/transforms/ssrTransformComponent.ts",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/server-renderer",
+   "u": "src/helpers/ssrCompile.ts",
+   "v": "src/internal.ts",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "T3",
+   "paquete": "vue:packages/server-renderer",
+   "u": "src/render.ts",
+   "v": "src/helpers/ssrCompile.ts",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "coverage",
+   "u": "coverage",
+   "v": "coverage.control",
+   "lam": 16,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dynaconf",
+   "u": "dynaconf.vendor.ruamel.yaml.compat",
+   "v": "dynaconf.vendor.ruamel.yaml",
+   "lam": 16,
+   "mu": 8,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "dynaconf",
+   "u": "dynaconf.vendor.ruamel.yaml.main",
+   "v": "dynaconf.vendor.ruamel.yaml.loader",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "filelock",
+   "u": "filelock._soft",
+   "v": "filelock._soft._read_write",
+   "lam": 9,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "filelock",
+   "u": "filelock._soft",
+   "v": "filelock._soft._strict",
+   "lam": 10,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "hydra-core",
+   "u": "hydra._internal.config_loader_impl",
+   "v": "hydra.core.override_parser.overrides_parser",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "hydra-core",
+   "u": "hydra._internal.hydra",
+   "v": "hydra._internal.config_loader_impl",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar._asgi",
+   "v": "litestar._asgi.asgi_router",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar._kwargs",
+   "v": "litestar._kwargs.kwargs_model",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar._openapi.plugin",
+   "v": "litestar._openapi.path_item",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar._openapi.schema_generation",
+   "v": "litestar._openapi.schema_generation.plugins",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar.app",
+   "v": "litestar._asgi",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "litestar",
+   "u": "litestar.app",
+   "v": "litestar._openapi.plugin",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "mako",
+   "u": "mako.exceptions",
+   "v": "mako.template",
+   "lam": 9,
+   "mu": 4,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown",
+   "u": "markdown",
+   "v": "markdown.core",
+   "lam": 8,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown-it-py",
+   "u": "markdown_it",
+   "v": "markdown_it.main",
+   "lam": 24,
+   "mu": 14,
+   "theta": false,
+   "ancho": 14
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown-it-py",
+   "u": "markdown_it.main",
+   "v": "markdown_it.parser_block",
+   "lam": 15,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "markdown-it-py",
+   "u": "markdown_it.parser_block",
+   "v": "markdown_it.rules_block",
+   "lam": 13,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "mistune",
+   "u": "mistune.core",
+   "v": "mistune._inline.links",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "prompt-toolkit",
+   "u": "prompt_toolkit.formatted_text.base",
+   "v": "prompt_toolkit.key_binding.key_bindings",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "pydantic-settings",
+   "u": "pydantic_settings.main",
+   "v": "pydantic_settings.sources",
+   "lam": 14,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "python-dateutil",
+   "u": "dateutil.tz",
+   "v": "dateutil.tz.tz",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "quart",
+   "u": "quart.app",
+   "v": "quart.testing",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "questionary",
+   "u": "questionary.constants",
+   "v": "questionary",
+   "lam": 14,
+   "mu": 19,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "redis",
+   "u": "redis.commands.redismodules",
+   "v": "redis.commands.search",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "redis",
+   "u": "redis.commands.search",
+   "v": "redis.commands.search.commands",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "redis",
+   "u": "redis.himport",
+   "v": "redis.typing",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "structlog",
+   "u": "structlog.contextvars",
+   "v": "structlog",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "taskiq",
+   "u": "taskiq.context",
+   "v": "taskiq.abc.broker",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "taskiq",
+   "u": "taskiq.depends.progress_tracker",
+   "v": "taskiq.context",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "tortoise-orm",
+   "u": "tortoise.exceptions",
+   "v": "tortoise",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "pypi_90",
+   "paquete": "vcrpy",
+   "u": "vcr.stubs",
+   "v": "vcr.patch",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic._base_client",
+   "v": "anthropic._error_classes",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic._client",
+   "v": "anthropic.resources.beta",
+   "lam": 36,
+   "mu": 21,
+   "theta": false,
+   "ancho": 22
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic._client",
+   "v": "anthropic.resources.organization",
+   "lam": 12,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic._types",
+   "v": "anthropic._response",
+   "lam": 2051,
+   "mu": 2247,
+   "theta": false,
+   "ancho": 1134
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.lib.environments._worker",
+   "v": "anthropic.lib.tools.agent_toolset",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta",
+   "v": "anthropic.resources.beta.organization",
+   "lam": 21,
+   "mu": 11,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.environments.work",
+   "v": "anthropic.lib.environments._worker",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.messages.batches",
+   "v": "anthropic.types.beta.messages.beta_message_batch_individual_response",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.organization.claude_tag.bundles.targets",
+   "v": "anthropic.types.beta.organization.claude_tag.bundles.beta_claude_tag_bundle_target",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.organization.federation.issuers",
+   "v": "anthropic.types.beta.organization.federation.beta_federation_issuer",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.organization.federation.rules.rules",
+   "v": "anthropic.types.beta.organization.federation.beta_federation_rule",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.organization.rbac_roles.permissions",
+   "v": "anthropic.types.beta.organization.rbac_roles.beta_rbac_role_permission",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.organization.workspaces.rate_limits",
+   "v": "anthropic.types.beta.organization.workspaces.beta_workspace_rate_limit",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.vaults.credentials",
+   "v": "anthropic.types.beta.vaults.beta_managed_agents_credential",
+   "lam": 12,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.beta.vaults.credentials",
+   "v": "anthropic.types.beta.vaults.beta_managed_agents_credential_validation",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.messages.batches",
+   "v": "anthropic.types.messages.message_batch_individual_response",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.organization.federation.issuers",
+   "v": "anthropic.types.organization.federation.federation_issuer",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.organization.federation.rules.rules",
+   "v": "anthropic.types.organization.federation.federation_rule",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.organization.rbac_roles.permissions",
+   "v": "anthropic.types.organization.rbac_roles.rbac_role_permission",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.resources.organization.workspaces.rate_limits",
+   "v": "anthropic.types.organization.workspaces.workspace_rate_limit",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types",
+   "v": "anthropic.types.shared",
+   "lam": 10,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.beta_message_content_param",
+   "v": "anthropic.types.beta.beta_content_block_param",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.beta_request_tool_addition_block_param",
+   "v": "anthropic.types.beta.beta_tool_change_tool_definition_param",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.beta_tool_change_tool_definition_param",
+   "v": "anthropic.types.beta.beta_tool_union_param",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.messages.beta_message_batch_individual_response",
+   "v": "anthropic.types.beta.messages.beta_message_batch_result",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.organization.workspaces.beta_workspace_rate_limit",
+   "v": "anthropic.types.beta.organization.workspaces.beta_workspace_rate_limit_value",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.vaults.beta_managed_agents_credential",
+   "v": "anthropic.types.beta.vaults.beta_managed_agents_environment_variable_auth_response",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.vaults.beta_managed_agents_credential",
+   "v": "anthropic.types.beta.vaults.beta_managed_agents_mcp_oauth_auth_response",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.beta.vaults.beta_managed_agents_mcp_oauth_auth_response",
+   "v": "anthropic.types.beta.vaults.beta_managed_agents_mcp_oauth_refresh_response",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.messages.message_batch_individual_response",
+   "v": "anthropic.types.messages.message_batch_result",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "anthropic",
+   "u": "anthropic.types.organization.workspaces.workspace_rate_limit",
+   "v": "anthropic.types.organization.workspaces.workspace_rate_limit_value",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "celery",
+   "u": "celery.app.base",
+   "v": "celery.bin.celery",
+   "lam": 25,
+   "mu": 20,
+   "theta": false,
+   "ancho": 17
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "celery",
+   "u": "celery.bin.celery",
+   "v": "celery.bin.events",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "celery",
+   "u": "celery.local",
+   "v": "celery",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "celery",
+   "u": "celery.platforms",
+   "v": "celery.local",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dagster",
+   "u": "dagster._core.instance.instance",
+   "v": "dagster._core.instance.factory",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dagster",
+   "u": "dagster._core.storage.sql",
+   "v": "dagster._utils",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dagster",
+   "u": "dagster._serdes",
+   "v": "dagster._serdes.config_class",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "databricks-sdk",
+   "u": "databricks.sdk.credentials_provider",
+   "v": "databricks.sdk.runtime",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "databricks-sdk",
+   "u": "databricks.sdk.runtime",
+   "v": "databricks.sdk.dbutils",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.cli.main",
+   "v": "dbt.cli.requires",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.cli.main",
+   "v": "dbt.task.deps",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.events.types",
+   "v": "dbt.flags",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.task.build",
+   "v": "dbt.runners",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.task.deps",
+   "v": "dbt.deps.resolver",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "dbt-core",
+   "u": "dbt.tracking",
+   "v": "dbt.events.types",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "fastapi",
+   "u": "fastapi",
+   "v": "fastapi.applications",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "gradio",
+   "u": "gradio",
+   "v": "gradio._simple_templates",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "gradio",
+   "u": "gradio",
+   "v": "gradio.cli",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "gradio",
+   "u": "gradio.cli",
+   "v": "gradio.cli.cli",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "gradio",
+   "u": "gradio.themes.base",
+   "v": "gradio",
+   "lam": 13,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "httpx",
+   "u": "httpx._exceptions",
+   "v": "httpx._models",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "huggingface_hub",
+   "u": "huggingface_hub",
+   "v": "huggingface_hub.cli._cli_utils",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "huggingface_hub",
+   "u": "huggingface_hub.utils._runtime",
+   "v": "huggingface_hub",
+   "lam": 22,
+   "mu": 14,
+   "theta": false,
+   "ancho": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow",
+   "v": "mlflow.projects",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow",
+   "v": "mlflow.tracing",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.data",
+   "v": "mlflow.data.dataset_registry",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.demo",
+   "v": "mlflow.demo.generators",
+   "lam": 14,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.genai.discovery.job",
+   "v": "mlflow.genai.discovery.pipeline",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.genai.scorers.base",
+   "v": "mlflow.evaluation",
+   "lam": 7,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.genai.scorers.deepeval",
+   "v": "mlflow.genai.scorers.deepeval.scorers",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.genai.scorers.job",
+   "v": "mlflow.genai.scorers.online",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.genai.scorers.ragas",
+   "v": "mlflow.genai.scorers.ragas.scorers",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.models.evaluation",
+   "v": "mlflow.models.evaluation.base",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.models.evaluation.base",
+   "v": "mlflow.models.evaluation.evaluator_registry",
+   "lam": 17,
+   "mu": 8,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.models.model",
+   "v": "mlflow.llama_index.model",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.pyfunc",
+   "v": "mlflow.pyfunc.loaders",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.assistant.api",
+   "v": "mlflow.assistant.providers",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.auth",
+   "v": "mlflow.server.fastapi_app",
+   "lam": 19,
+   "mu": 9,
+   "theta": false,
+   "ancho": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.fastapi_app",
+   "v": "mlflow.server.assistant.api",
+   "lam": 11,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.handlers",
+   "v": "mlflow.demo",
+   "lam": 15,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.handlers",
+   "v": "mlflow.genai.optimize.job",
+   "lam": 7,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.server.security_utils",
+   "v": "mlflow.server.handlers",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.telemetry.events",
+   "v": "mlflow.genai.scorers.deepeval",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.telemetry.events",
+   "v": "mlflow.genai.scorers.phoenix",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.telemetry.events",
+   "v": "mlflow.genai.scorers.ragas",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.telemetry.events",
+   "v": "mlflow.genai.scorers.trulens",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.types.schema",
+   "v": "mlflow.models.utils",
+   "lam": 9,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "mlflow",
+   "u": "mlflow.utils.annotations",
+   "v": "mlflow.agent.hint",
+   "lam": 19,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai._client",
+   "v": "openai.resources.admin",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai._client",
+   "v": "openai.resources.beta",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai._client",
+   "v": "openai.resources.embeddings",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai._client",
+   "v": "openai.resources.fine_tuning",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.lib._parsing._embeddings",
+   "v": "openai._extras",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.lib.streaming",
+   "v": "openai.lib.streaming._assistants",
+   "lam": 13,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.lib.streaming._assistants",
+   "v": "openai.types.beta",
+   "lam": 9,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.admin",
+   "v": "openai.resources.admin.organization",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.admin.organization",
+   "v": "openai.resources.admin.organization.projects",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.audio.transcriptions",
+   "v": "openai.types.audio.transcription_stream_event",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta",
+   "v": "openai.resources.beta.agents",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.agents.vaults.credentials",
+   "v": "openai.types.beta.agents.vaults.credential",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.beta",
+   "v": "openai.resources.beta.realtime.realtime",
+   "lam": 56,
+   "mu": 44,
+   "theta": false,
+   "ancho": 43
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.chatkit.sessions",
+   "v": "openai.types.beta.chatkit.chat_session",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.chatkit.threads",
+   "v": "openai.types.beta.chatkit.chatkit_thread_item_list",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.realtime.realtime",
+   "v": "openai.types.beta.realtime.realtime_client_event",
+   "lam": 14,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.beta.realtime.realtime",
+   "v": "openai.types.beta.realtime.realtime_server_event",
+   "lam": 36,
+   "mu": 30,
+   "theta": false,
+   "ancho": 30
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.embeddings",
+   "v": "openai.lib._parsing._embeddings",
+   "lam": 8,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.fine_tuning.jobs.jobs",
+   "v": "openai.types.fine_tuning.fine_tuning_job",
+   "lam": 10,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.resources.webhooks.webhooks",
+   "v": "openai.types.webhooks.unwrap_webhook_event",
+   "lam": 33,
+   "mu": 30,
+   "theta": false,
+   "ancho": 31
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types",
+   "v": "openai.types.shared",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types.beta.agents.vaults.credential",
+   "v": "openai.types.beta.agents.vaults.credential_auth",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types.beta.chatkit.chat_session",
+   "v": "openai.types.beta.chatkit.chat_session_chatkit_configuration",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types.conversations.conversation_item",
+   "v": "openai.types.conversations.message",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types.realtime.audio_transcription_param",
+   "v": "openai._types",
+   "lam": 7,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "openai",
+   "u": "openai.types.realtime.realtime_response_create_mcp_tool_param",
+   "v": "openai._types",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "u": "pinecone",
+   "v": "pinecone.admin",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "u": "pinecone",
+   "v": "pinecone.async_client.pinecone",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "u": "pinecone._internal.http_client",
+   "v": "pinecone",
+   "lam": 26,
+   "mu": 19,
+   "theta": false,
+   "ancho": 20
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "u": "pinecone.admin",
+   "v": "pinecone.admin.admin",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "pinecone",
+   "u": "pinecone.models.assistant.model",
+   "v": "pinecone.models.assistant._legacy_methods",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect",
+   "v": "prefect.main",
+   "lam": 11,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect._internal._logging",
+   "v": "prefect.settings",
+   "lam": 11,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect._internal.concurrency",
+   "v": "prefect._internal._logging",
+   "lam": 9,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.flows",
+   "v": "prefect.runner",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.logging",
+   "v": "prefect.logging.loggers",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.runner",
+   "v": "prefect.runner.runner",
+   "lam": 9,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.server.api.background_workers",
+   "v": "prefect.server.events.services.triggers",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.server.api.server",
+   "v": "prefect.server.api.background_workers",
+   "lam": 29,
+   "mu": 20,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.server.events.services.triggers",
+   "v": "prefect.server.events.triggers",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.settings.base",
+   "v": "prefect.utilities.pydantic",
+   "lam": 29,
+   "mu": 25,
+   "theta": false,
+   "ancho": 26
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.settings.models.root",
+   "v": "prefect.settings.models.server",
+   "lam": 15,
+   "mu": 11,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.settings.models.server",
+   "v": "prefect.settings.models.server.root",
+   "lam": 15,
+   "mu": 11,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.utilities.pydantic",
+   "v": "prefect.utilities.importtools",
+   "lam": 30,
+   "mu": 25,
+   "theta": false,
+   "ancho": 26
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.workers._worker_channel",
+   "v": "prefect.workers._worker_channel._sync",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "prefect",
+   "u": "prefect.workers.base",
+   "v": "prefect.workers._worker_channel",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "sentry-sdk",
+   "u": "sentry_sdk",
+   "v": "sentry_sdk.api",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "sqlalchemy",
+   "u": "sqlalchemy.orm.session",
+   "v": "sqlalchemy.orm.bulk_persistence",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "sqlalchemy",
+   "u": "sqlalchemy.orm.state",
+   "v": "sqlalchemy.ext.asyncio.session",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "starlette",
+   "u": "starlette.requests",
+   "v": "starlette.applications",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._apps_service",
+   "v": "stripe.apps._install_service",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._apps_service",
+   "v": "stripe.apps._secret_service",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._checkout_service",
+   "v": "stripe.checkout._session_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._entitlements_service",
+   "v": "stripe.entitlements._active_entitlement_service",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._forwarding_service",
+   "v": "stripe.forwarding._request_service",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._product_catalog_service",
+   "v": "stripe.product_catalog._trial_offer_service",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._radar_service",
+   "v": "stripe.radar._value_list_service",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._reporting_service",
+   "v": "stripe.reporting._report_run_service",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._reporting_service",
+   "v": "stripe.reporting._report_type_service",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._request_options",
+   "v": "stripe._requestor_options",
+   "lam": 419,
+   "mu": 416,
+   "theta": false,
+   "ancho": 417
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._requestor_options",
+   "v": "stripe",
+   "lam": 420,
+   "mu": 416,
+   "theta": false,
+   "ancho": 417
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._tax_service",
+   "v": "stripe.tax._calculation_service",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._tax_service",
+   "v": "stripe.tax._location_service",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._tax_service",
+   "v": "stripe.tax._registration_service",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._tax_service",
+   "v": "stripe.tax._transaction_service",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._terminal_service",
+   "v": "stripe.terminal._configuration_service",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._test_helpers_service",
+   "v": "stripe.test_helpers._issuing_service",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._test_helpers_service",
+   "v": "stripe.test_helpers._treasury_service",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._three_d_secure_service",
+   "v": "stripe.three_d_secure._authentication_service",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._treasury_service",
+   "v": "stripe.treasury._financial_account_service",
+   "lam": 13,
+   "mu": 9,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._v2_services",
+   "v": "stripe.v2._billing_service",
+   "lam": 11,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._v2_services",
+   "v": "stripe.v2._core_service",
+   "lam": 26,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe._v2_services",
+   "v": "stripe.v2._money_management_service",
+   "lam": 28,
+   "mu": 15,
+   "theta": false,
+   "ancho": 16
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.treasury._financial_account_service",
+   "v": "stripe.treasury._financial_account",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._amount",
+   "v": "stripe._stripe_object",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._billing_service",
+   "v": "stripe.v2.billing._meter_event_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._core_service",
+   "v": "stripe.v2.core._account_service",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._core_service",
+   "v": "stripe.v2.core._account_token_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._core_service",
+   "v": "stripe.v2.core._event_destination_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._core_service",
+   "v": "stripe.v2.core._vault_service",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._money_management_service",
+   "v": "stripe.v2.money_management._payout_intent_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2._money_management_service",
+   "v": "stripe.v2.money_management._test_helpers_service",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2.core._account_service",
+   "v": "stripe.v2.core.accounts._person_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2.core._account_service",
+   "v": "stripe.v2.core.accounts._person_token_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "stripe",
+   "u": "stripe.v2.money_management._test_helpers_service",
+   "v": "stripe.v2.money_management.test_helpers._financial_address_service",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "tokenizers",
+   "u": "tokenizers",
+   "v": "tokenizers.implementations",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "tokenizers",
+   "u": "tokenizers.implementations.base_tokenizer",
+   "v": "tokenizers",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.base.domain",
+   "v": "twilio.rest",
+   "lam": 654,
+   "mu": 1274,
+   "theta": false,
+   "ancho": 469
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.base.version",
+   "v": "twilio.base.domain",
+   "lam": 590,
+   "mu": 1274,
+   "theta": false,
+   "ancho": 469
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.accounts",
+   "lam": 13,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.bulkexports",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.chat",
+   "lam": 28,
+   "mu": 15,
+   "theta": false,
+   "ancho": 16
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.content",
+   "lam": 12,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.conversations",
+   "lam": 40,
+   "mu": 25,
+   "theta": false,
+   "ancho": 26
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.events",
+   "lam": 12,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.flex_api",
+   "lam": 36,
+   "mu": 26,
+   "theta": false,
+   "ancho": 27
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.iam",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.insights",
+   "lam": 27,
+   "mu": 17,
+   "theta": false,
+   "ancho": 18
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.intelligence",
+   "lam": 24,
+   "mu": 17,
+   "theta": false,
+   "ancho": 18
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.ip_messaging",
+   "lam": 26,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.knowledge",
+   "lam": 13,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.lookups",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.marketplace",
+   "lam": 12,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.memory",
+   "lam": 19,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.messaging",
+   "lam": 32,
+   "mu": 23,
+   "theta": false,
+   "ancho": 24
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.monitor",
+   "lam": 6,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.notify",
+   "lam": 8,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.numbers",
+   "lam": 39,
+   "mu": 29,
+   "theta": false,
+   "ancho": 30
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.oauth",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.preview",
+   "lam": 17,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.preview_iam",
+   "lam": 14,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.pricing",
+   "lam": 17,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.proxy",
+   "lam": 10,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.routes",
+   "lam": 10,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.serverless",
+   "lam": 14,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.studio",
+   "lam": 22,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.supersim",
+   "lam": 16,
+   "mu": 9,
+   "theta": false,
+   "ancho": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.sync",
+   "lam": 15,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.taskrouter",
+   "lam": 30,
+   "mu": 20,
+   "theta": false,
+   "ancho": 21
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.trunking",
+   "lam": 10,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.trusthub",
+   "lam": 26,
+   "mu": 19,
+   "theta": false,
+   "ancho": 20
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.verify",
+   "lam": 26,
+   "mu": 17,
+   "theta": false,
+   "ancho": 18
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.video",
+   "lam": 18,
+   "mu": 11,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.voice",
+   "lam": 25,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.webhooks",
+   "lam": 11,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest",
+   "v": "twilio.rest.wireless",
+   "lam": 10,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.accounts",
+   "v": "twilio.rest.accounts.AccountsBase",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.accounts.AccountsBase",
+   "v": "twilio.rest.accounts.v1",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.api.v2010.account.sip",
+   "v": "twilio.rest.api.v2010.account.sip.domain",
+   "lam": 10,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.api.v2010.account.sip.domain",
+   "v": "twilio.rest.api.v2010.account.sip.domain.auth_types",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.api.v2010.account.sip.domain.auth_types",
+   "v": "twilio.rest.api.v2010.account.sip.domain.auth_types.auth_type_calls",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.api.v2010.account.usage",
+   "v": "twilio.rest.api.v2010.account.usage.record",
+   "lam": 10,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat",
+   "v": "twilio.rest.chat.ChatBase",
+   "lam": 14,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat.ChatBase",
+   "v": "twilio.rest.chat.v1",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat.v1",
+   "v": "twilio.rest.chat.v1.service",
+   "lam": 9,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat.v1.service",
+   "v": "twilio.rest.chat.v1.service.channel",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat.v2.service",
+   "v": "twilio.rest.chat.v2.service.channel",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.chat.v2.service",
+   "v": "twilio.rest.chat.v2.service.user",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.content",
+   "v": "twilio.rest.content.ContentBase",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.content.ContentBase",
+   "v": "twilio.rest.content.v2",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.conversations",
+   "v": "twilio.rest.conversations.ConversationsBase",
+   "lam": 11,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.conversations.ConversationsBase",
+   "v": "twilio.rest.conversations.v2",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.conversations.v1.service",
+   "v": "twilio.rest.conversations.v1.service.configuration",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.conversations.v1.service",
+   "v": "twilio.rest.conversations.v1.service.conversation",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.flex_api",
+   "v": "twilio.rest.flex_api.FlexApiBase",
+   "lam": 14,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.flex_api.FlexApiBase",
+   "v": "twilio.rest.flex_api.v1",
+   "lam": 11,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.flex_api.v1.interaction",
+   "v": "twilio.rest.flex_api.v1.interaction.interaction_channel",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.iam",
+   "v": "twilio.rest.iam.IamBase",
+   "lam": 7,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.iam.IamBase",
+   "v": "twilio.rest.iam.v1",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.insights",
+   "v": "twilio.rest.insights.InsightsBase",
+   "lam": 15,
+   "mu": 10,
+   "theta": false,
+   "ancho": 11
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.insights.InsightsBase",
+   "v": "twilio.rest.insights.v2",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.insights.InsightsBase",
+   "v": "twilio.rest.insights.v3",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.intelligence",
+   "v": "twilio.rest.intelligence.IntelligenceBase",
+   "lam": 16,
+   "mu": 11,
+   "theta": false,
+   "ancho": 12
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.intelligence.IntelligenceBase",
+   "v": "twilio.rest.intelligence.v2",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.intelligence.IntelligenceBase",
+   "v": "twilio.rest.intelligence.v3",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging",
+   "v": "twilio.rest.ip_messaging.IpMessagingBase",
+   "lam": 13,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging.IpMessagingBase",
+   "v": "twilio.rest.ip_messaging.v1",
+   "lam": 11,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging.v1",
+   "v": "twilio.rest.ip_messaging.v1.service",
+   "lam": 9,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging.v1.service",
+   "v": "twilio.rest.ip_messaging.v1.service.channel",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging.v2.service",
+   "v": "twilio.rest.ip_messaging.v2.service.channel",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.ip_messaging.v2.service",
+   "v": "twilio.rest.ip_messaging.v2.service.user",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.knowledge",
+   "v": "twilio.rest.knowledge.KnowledgeBase",
+   "lam": 13,
+   "mu": 6,
+   "theta": false,
+   "ancho": 7
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.knowledge.KnowledgeBase",
+   "v": "twilio.rest.knowledge.v1",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.knowledge.KnowledgeBase",
+   "v": "twilio.rest.knowledge.v2",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.knowledge.v1",
+   "v": "twilio.rest.knowledge.v1.knowledge",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.lookups",
+   "v": "twilio.rest.lookups.LookupsBase",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.lookups.LookupsBase",
+   "v": "twilio.rest.lookups.v2",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.marketplace",
+   "v": "twilio.rest.marketplace.MarketplaceBase",
+   "lam": 12,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.marketplace.MarketplaceBase",
+   "v": "twilio.rest.marketplace.v1",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.marketplace.v1",
+   "v": "twilio.rest.marketplace.v1.installed_add_on",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.memory",
+   "v": "twilio.rest.memory.MemoryBase",
+   "lam": 19,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.memory.MemoryBase",
+   "v": "twilio.rest.memory.v1",
+   "lam": 17,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.messaging",
+   "v": "twilio.rest.messaging.MessagingBase",
+   "lam": 13,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.messaging.MessagingBase",
+   "v": "twilio.rest.messaging.v1",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.messaging.MessagingBase",
+   "v": "twilio.rest.messaging.v2",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.numbers",
+   "v": "twilio.rest.numbers.NumbersBase",
+   "lam": 27,
+   "mu": 20,
+   "theta": false,
+   "ancho": 21
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.numbers.NumbersBase",
+   "v": "twilio.rest.numbers.v1",
+   "lam": 17,
+   "mu": 14,
+   "theta": false,
+   "ancho": 15
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.numbers.NumbersBase",
+   "v": "twilio.rest.numbers.v2",
+   "lam": 8,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.numbers.v2.regulatory_compliance",
+   "v": "twilio.rest.numbers.v2.regulatory_compliance.bundle",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.oauth",
+   "v": "twilio.rest.oauth.OauthBase",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.oauth.OauthBase",
+   "v": "twilio.rest.oauth.v2",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.preview",
+   "v": "twilio.rest.preview.PreviewBase",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.preview_iam",
+   "v": "twilio.rest.preview_iam.versionless",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.pricing",
+   "v": "twilio.rest.pricing.PricingBase",
+   "lam": 7,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.pricing.PricingBase",
+   "v": "twilio.rest.pricing.v1",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.pricing.v1",
+   "v": "twilio.rest.pricing.v1.voice",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.proxy.v1.service",
+   "v": "twilio.rest.proxy.v1.service.session",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.routes",
+   "v": "twilio.rest.routes.RoutesBase",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.routes.RoutesBase",
+   "v": "twilio.rest.routes.v3",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.serverless.v1.service",
+   "v": "twilio.rest.serverless.v1.service.environment",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio",
+   "v": "twilio.rest.studio.StudioBase",
+   "lam": 13,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio.StudioBase",
+   "v": "twilio.rest.studio.v1",
+   "lam": 11,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio.v1",
+   "v": "twilio.rest.studio.v1.flow",
+   "lam": 10,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio.v1.flow",
+   "v": "twilio.rest.studio.v1.flow.engagement",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio.v1.flow",
+   "v": "twilio.rest.studio.v1.flow.execution",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.studio.v2.flow",
+   "v": "twilio.rest.studio.v2.flow.execution",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.sync.v1.service",
+   "v": "twilio.rest.sync.v1.service.sync_list",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.sync.v1.service",
+   "v": "twilio.rest.sync.v1.service.sync_map",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.taskrouter.v1.workspace",
+   "v": "twilio.rest.taskrouter.v1.workspace.task_queue",
+   "lam": 7,
+   "mu": 4,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.taskrouter.v1.workspace",
+   "v": "twilio.rest.taskrouter.v1.workspace.worker",
+   "lam": 8,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.taskrouter.v1.workspace",
+   "v": "twilio.rest.taskrouter.v1.workspace.workflow",
+   "lam": 5,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.trusthub",
+   "v": "twilio.rest.trusthub.TrusthubBase",
+   "lam": 12,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.trusthub.TrusthubBase",
+   "v": "twilio.rest.trusthub.v1",
+   "lam": 11,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.verify.v2.service",
+   "v": "twilio.rest.verify.v2.service.entity",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.video.v1.room",
+   "v": "twilio.rest.video.v1.room.participant",
+   "lam": 6,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.voice",
+   "v": "twilio.rest.voice.VoiceBase",
+   "lam": 13,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "twilio",
+   "u": "twilio.rest.voice.VoiceBase",
+   "v": "twilio.rest.voice.v2",
+   "lam": 9,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb",
+   "v": "wandb.sdk",
+   "lam": 10,
+   "mu": 5,
+   "theta": false,
+   "ancho": 6
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.apis.public",
+   "v": "wandb.apis.public.jobs",
+   "lam": 17,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.apis.public.jobs",
+   "v": "wandb.sdk.launch._launch_add",
+   "lam": 16,
+   "mu": 7,
+   "theta": false,
+   "ancho": 8
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.data_types",
+   "v": "wandb.sdk.data_types.eval_table",
+   "lam": 12,
+   "mu": 5,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk",
+   "v": "wandb.sdk.wandb_init",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.artifacts._factories",
+   "v": "wandb.sdk.artifacts.storage_policies",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.artifacts.storage_policies",
+   "v": "wandb.sdk.artifacts.storage_policies.wandb_storage_policy",
+   "lam": 5,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.data_types.eval_table",
+   "v": "wandb.sdk.data_types.eval_table.eval_table",
+   "lam": 12,
+   "mu": 5,
+   "theta": false,
+   "ancho": 5
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.data_types.eval_table._writer_factory",
+   "v": "wandb.sdk.data_types.eval_table._writer_weave",
+   "lam": 6,
+   "mu": 2,
+   "theta": false,
+   "ancho": 3
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.data_types.eval_table._writer_weave",
+   "v": "wandb.integration.weave",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.data_types.eval_table.eval_table",
+   "v": "wandb.sdk.data_types.eval_table._writer_factory",
+   "lam": 9,
+   "mu": 3,
+   "theta": false,
+   "ancho": 4
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.launch._launch_add",
+   "v": "wandb.sdk.launch.builder.build",
+   "lam": 17,
+   "mu": 8,
+   "theta": false,
+   "ancho": 9
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.launch.builder.build",
+   "v": "wandb.sdk.launch.loader",
+   "lam": 20,
+   "mu": 12,
+   "theta": false,
+   "ancho": 10
+  },
+  {
+   "familia": "wheels_29",
+   "paquete": "wandb",
+   "u": "wandb.sdk.wandb_init",
+   "v": "wandb.integration.tensorboard",
+   "lam": 4,
+   "mu": 1,
+   "theta": true,
+   "ancho": 2
+  }
+ ],
+ "H_M4_ANCHO2_CORPUS": {
+  "enunciado": "En el agregado de los 149 paquetes, entre los cortes no-cadena, la fraccion con ancho(P)=2 es estrictamente mayor que 1/2",
+  "regla": "2 * ancho2 > no_cadenas",
+  "cortes": 6775,
+  "no_cadenas": 355,
+  "ancho2": 96,
+  "share": "96/355",
+  "share_d6": "0.270422",
+  "pct": "27.04",
+  "veredicto": "NO_DOMINA_ANCHO2"
+ },
+ "H_M4_ANCHO2_FAMILIAS": {
+  "enunciado": "En cada familia T3, wheels_29 y pypi_90, entre los cortes no-cadena, la fraccion con ancho(P)=2 es estrictamente mayor que 1/2",
+  "regla": "2 * ancho2_f > no_cadenas_f en cada familia",
+  "por_familia": {
+   "T3": {
+    "no_cadenas": 23,
+    "ancho2": 8,
+    "share": "8/23",
+    "share_d6": "0.347826",
+    "veredicto": "NO_DOMINA_ANCHO2"
+   },
+   "wheels_29": {
+    "no_cadenas": 300,
+    "ancho2": 79,
+    "share": "79/300",
+    "share_d6": "0.263333",
+    "veredicto": "NO_DOMINA_ANCHO2"
+   },
+   "pypi_90": {
+    "no_cadenas": 32,
+    "ancho2": 9,
+    "share": "9/32",
+    "share_d6": "0.281250",
+    "veredicto": "NO_DOMINA_ANCHO2"
+   }
+  },
+  "familias_dominan": [],
+  "familias_sin_datos": [],
+  "veredicto": "NO_DOMINA_EN_NINGUNA"
+ },
+ "H_M4_ANCHO2_MULTI": {
+  "enunciado": "Restringido a cortes no-cadena con mu >= 2 en el agregado de los 149 paquetes, la fraccion con ancho(P)=2 es estrictamente mayor que 1/2",
+  "regla": "2 * ancho2 > total (mu >= 2)",
+  "filtro": "no cadena y mu >= 2",
+  "total": 259,
+  "ancho2": 0,
+  "share": "0/1",
+  "share_d6": "0.000000",
+  "pct": "0.00",
+  "veredicto": "NO_DOMINA_ANCHO2"
+ },
+ "veredictos": {
+  "H_M4_ANCHO2_CORPUS": "NO_DOMINA_ANCHO2",
+  "H_M4_ANCHO2_FAMILIAS": "NO_DOMINA_EN_NINGUNA",
+  "H_M4_ANCHO2_MULTI": "NO_DOMINA_ANCHO2"
+ },
+ "conteos_globales": {
+  "paquetes": 149,
+  "cortes": 6775,
+  "cadenas": 6420,
+  "no_cadenas": 355,
+  "theta": 96,
+  "theta_share": "96/355",
+  "theta_share_d6": "0.270422",
+  "theta_pct": "27.04",
+  "ancho2": 96,
+  "ancho2_share": "96/355",
+  "ancho2_share_d6": "0.270422",
+  "ancho2_pct": "27.04",
+  "ancho_max": 1134,
+  "mu_max": 2247,
+  "paquetes_por_familia": {
+   "T3": 30,
+   "wheels_29": 29,
+   "pypi_90": 90
+  },
+  "cortes_por_familia": {
+   "T3": 408,
+   "wheels_29": 5780,
+   "pypi_90": 587
+  },
+  "no_cadenas_por_familia": {
+   "T3": 23,
+   "wheels_29": 300,
+   "pypi_90": 32
+  },
+  "theta_por_familia": {
+   "T3": 8,
+   "wheels_29": 79,
+   "pypi_90": 9
+  },
+  "ancho2_por_familia": {
+   "T3": 8,
+   "wheels_29": 79,
+   "pypi_90": 9
+  }
+ }
+}

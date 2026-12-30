@@ -160,6 +160,17 @@ que la línea ya midió. Concretamente:
   Las tres hipótesis quedan falsadas (`NO_DOMINA_THETA`,
   `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_THETA`); no se declara ley nueva, no se
   reabre M1.15 ni M2 OOS y no se abre variante. Detalle en `NOTA_M3_THETA.md`.
+  **M4 ancho** (`PREREGISTRO_M4_ANCHO.md`, commit `d535f1e`) estudia el ancho
+  `w(P)` del poset de alcanzabilidad de `D = Cond(L − e)` en los mismos 149
+  paquetes / 6,775 cortes; validaciones 0 fallos (integridad, reproducción
+  75,094 campos sin discrepancias, coherencia M3 355 cortes / 1,420 campos,
+  guarda 6,775/6,775, identidades y certificados de ancho 355, autotests 7/7,
+  determinismo). Resultado oficial de corrida única: en los 355 cortes
+  no-cadena, `w = 2` en 96 (`96/355 = 27.04 %`), `w_max = 1,134`, por familia
+  `T3` 8/23 = 34.78 %, `wheels_29` 79/300 = 26.33 %, `pypi_90` 9/32 = 28.12 %;
+  en los 259 cortes con `μ ≥ 2`, `w = 2` en 0. Las tres hipótesis quedan
+  falsadas (`NO_DOMINA_ANCHO2`, `NO_DOMINA_EN_NINGUNA`, `NO_DOMINA_ANCHO2`); no
+  se declara ley nueva y no se abre variante. Detalle en `NOTA_M4_ANCHO.md`.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -250,6 +261,10 @@ detiene conforme a la regla de parada.
 | `hipotesis_m3_theta.py` | contraste prerregistrado de M3: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula `H` por bitsets, `μ`, theta, teoremas e identidades; sólo `int`/`Fraction`, escribe `hipotesis_m3_theta.json` (sha256 `d6841ca3…35eab`) |
 | `hipotesis_m3_theta.json` | su salida: validaciones 0 fallos, 96 theta / 355 no-cadena, tres hipótesis `NO_DOMINA_THETA` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_THETA`, histograma de `μ`, tablas por familia y paquete y `sha256_script` (sha256 `88cf7bab…cc47f`) |
 | `NOTA_M3_THETA.md` | nota de cierre M3: definiciones congeladas, demostraciones de `μ ≥ 0`, `μ = 0 ⇔ cadena`, `μ = 1 ⇔ theta`, `λ ≥ 4`, diamante en `λ = 4`, resultado oficial y límites |
+| `PREREGISTRO_M4_ANCHO.md` | prerregistro congelado antes de ejecutar M4: ancho del poset de alcanzabilidad de `Cond(L − e)`, tres hipótesis, validaciones y regla de parada (`commit d535f1e`, sha256 `69b9feb7…c80135`) |
+| `hipotesis_m4_ancho.py` | contraste prerregistrado de M4: reconstruye los 149 paquetes / 6,775 cortes sellados, calcula el ancho por emparejamiento máximo y certificados de cadenas/anticadena, identidades y coherencia con M3; sólo `int`/`Fraction`, escribe `hipotesis_m4_ancho.json` (sha256 `327ec909…1f8481`) |
+| `hipotesis_m4_ancho.json` | su salida: validaciones 0 fallos, 96 ancho 2 / 355 no-cadena, tres hipótesis `NO_DOMINA_ANCHO2` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_ANCHO2`, histogramas de `w` y `μ`, tablas por `λ`, familia y paquete y `sha256_script` (sha256 `6f258a58…7a63da`) |
+| `NOTA_M4_ANCHO.md` | nota de cierre M4: definiciones congeladas, demostraciones de `w = 1 ⇔ cadena`, `theta ⇒ w = 2`, `2 ≤ w ≤ λ − 2`, `λ = 4 ⇒ w = 2`, `w = 2 ⇏ μ = 1`, resultado oficial y límites |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -311,6 +326,7 @@ python3.14 -B extraer_t3_valor.py         # re-extracción T3 solo-valor (M1.15)
 python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe hipotesis_m1_15.json
 python3.14 -B hipotesis_m2_oos.py         # validación fuera de muestra P1/P2 (M2 OOS), escribe hipotesis_m2_oos.json
 python3.14 -B hipotesis_m3_theta.py       # reducción transitiva, μ y familia theta (M3), escribe hipotesis_m3_theta.json (~50 s)
+python3.14 -B hipotesis_m4_ancho.py       # ancho del poset de alcanzabilidad (M4), escribe hipotesis_m4_ancho.json
 python3.14 -B cli_fragilidad.py --self-test  # CLI: guarda sintética + T3 (contrato M1.1)
 python3.14 -B cli_fragilidad.py           # CLI: P1/P2 y guarda en 6,775 cortes, escribe cli_fragilidad.json (~1.7 min)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
@@ -321,7 +337,7 @@ python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
 `extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`,
-`hipotesis_m3_theta.py` y `cli_fragilidad.py` son deterministas:
+`hipotesis_m3_theta.py`, `hipotesis_m4_ancho.py` y `cli_fragilidad.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
@@ -329,8 +345,10 @@ incidencia en solo lectura; `extraer_t3_valor.py` lee los clones sellados de
 `~/.cache/fase-ast/clones`, `hipotesis_m1_15.py` lee T3 en solo lectura y
 `hipotesis_m2_oos.py` lee en solo lectura `fuente_estados65_min.json.gz` de
 `~/lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/`;
-`hipotesis_m3_theta.py` lee en solo lectura los grafos y cortes sellados de T3,
-wheels_29 y pypi_90; ninguno escribe fuera de este directorio.
+`hipotesis_m3_theta.py` e `hipotesis_m4_ancho.py` leen en solo lectura los
+grafos y cortes sellados de T3, wheels_29 y pypi_90 (M4 lee además
+`hipotesis_m3_theta.json` como referencia); ninguno escribe fuera de este
+directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
 vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundos.
@@ -374,6 +392,17 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   falsadas (`96/355 = 27.04 %` en el corpus, 8/23 T3, 79/300 wheels_29, 9/32
   pypi_90, 49/308 con `λ ≥ 5`). No se ajustan definiciones, corpus ni umbral
   `1/2` tras ver los datos, no se declara ley nueva y no se abre variante.
+- **No** convierte M4 ancho en ley empírica ni reabre M1.15/M2 OOS/M3 theta:
+  `hipotesis_m4_ancho.py` estudia el ancho `w(P)` del poset de alcanzabilidad de
+  `Cond(L − e)` sobre los 6,775 cortes sellados. Las Proposiciones 1–5
+  (`w = 1 ⇔ cadena`, `theta ⇒ w = 2`, no-cadena `2 ≤ w ≤ λ − 2`, `λ = 4`
+  no-cadena `⇒ w = 2`, y `w = 2 ⇏ μ = 1` con dos testigos sintéticos) son
+  teoremas/identidades; las tres hipótesis empíricas quedan falsadas
+  (`96/355 = 27.04 %` en el corpus, 8/23 T3, 79/300 wheels_29, 9/32 pypi_90,
+  0/259 con `μ ≥ 2`). La coincidencia `w = 2 ⇔ theta` en el corpus (96/96) es
+  descriptiva, no ley: los testigos de la Proposición 5 no aparecen en la
+  muestra. No se ajustan definiciones, corpus ni umbral `1/2` tras ver los
+  datos, no se declara ley nueva y no se abre variante.
 - **No** cambia el contrato del CLI ni implementa `import type`: el contrato de
   `CONTRATO_CLI.md` (P1 y P2 como métricas, lema del puente como guarda
   *fail-closed*, T2/`relay` fuera por depender de la compuerta) se implementa tal

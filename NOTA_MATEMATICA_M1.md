@@ -16,7 +16,9 @@ que es **observación de muestra**.
   M2 OOS: commit de este archivo (validación fuera de muestra en 9 paquetes de
   `estados65`, resultado negativo); prerregistro M3 theta: `61c71df`; cierre M3:
   `NOTA_M3_THETA.md` (reducción transitiva, exceso `μ` y familia theta; las tres
-  hipótesis se falsan, sin ley empírica nueva).
+  hipótesis se falsan, sin ley empírica nueva); prerregistro M4 ancho: `d535f1e`;
+  cierre M4: `NOTA_M4_ANCHO.md` (ancho del poset de alcanzabilidad de la
+  condensación; las tres hipótesis se falsan, sin ley empírica nueva).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -307,6 +309,7 @@ qué es cada afirmación y qué no debe leerse en ella.
 | M1.15 (re-extracción T3 solo-valor) | **corte metodológico prerregistrado; resultado negativo de robustez** | 10,039 → 7,983 aristas; 408 → 194 cortes; P1 y P2 `FALSADA`; vista viva secundaria (17 paquetes) idéntica; global `T3_CAMBIA_CON_LEY_FALSADA` | no se promueve a ley empírica; no se reinterpreta; no abre variante; se detiene |
 | M2 OOS (validación fuera de muestra) | **contraste externo prerregistrado; resultado negativo** | 9 paquetes retenidos de `estados65`: `G_all` 725 nodos / 2,229 aristas / 182 cortes, `G_valor` 2,009 aristas / 133 cortes; P1 y P2 `FALSADA` en ambos; guarda 315/315; global `NINGUNA_SOBREVIVE` | no se promueve a ley empírica; no cambia T3/M1.15; no se reinterpreta; no abre variante; se detiene |
 | M3 theta (reducción transitiva y exceso `μ`) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `H = Hasse(Cond(L − e))`, `μ = |E(H)| − (λ − 1)`; Proposiciones 1–5 verificadas 6,775/6,775; 96 theta en 355 no-cadena (`96/355 = 27.04 %`); T3 8/23, wheels_29 79/300, pypi_90 9/32; `λ ≥ 5` 49/308 = 15.90 %; tres hipótesis `NO_DOMINA_*` | `μ = 0 ⇔ cadena` y `μ = 1 ⇔ theta` son teoremas; no se promueve ley empírica; no reabre M1.15/M2; no se ajusta definición ni se abre variante; se detiene |
+| M4 ancho (ancho del poset de alcanzabilidad) | **teoremas/identidades + contraste prerregistrado; resultado empírico negativo** | `w(P)` del poset de alcanzabilidad de `Cond(L − e)` por Dilworth; Proposiciones 1–5 verificadas 6,775/6,775 con 355 certificados; 96 ancho 2 en 355 no-cadena (`96/355 = 27.04 %`), `w_max = 1,134`; T3 8/23, wheels_29 79/300, pypi_90 9/32; `μ ≥ 2`: 0/259; tres hipótesis `NO_DOMINA_ANCHO2` / `NO_DOMINA_EN_NINGUNA` / `NO_DOMINA_ANCHO2` | `w = 1 ⇔ cadena`, `theta ⇒ w = 2`, `2 ≤ w ≤ λ − 2`, `λ = 4` no-cadena `⇒ w = 2` y `w = 2 ⇏ μ = 1` (dos testigos) son teoremas/identidades; `w = 2 ⇔ theta` en el corpus (96/96) es observación descriptiva, no ley; no se promueve ley empírica; no reabre M1.15/M2/M3; no se ajusta definición ni se abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -416,9 +419,16 @@ fuera de muestra: en 9 paquetes retenidos de `estados65` ambas leyes también qu
 teoremas/identidades sobre la reducción transitiva `H` de `Cond(L − e)` y el
 exceso `μ = |E(H)| − (λ − 1)` (Proposiciones 1–5, verificadas 6,775/6,775) y
 falsación de sus tres hipótesis empíricas (96 theta en 355 no-cadena, 27.04 %);
-tampoco declara ley nueva ni reabre M1.15/M2. Las identidades adicionales y los
-contrastes de M1.4–M1.15, M2 OOS y M3 theta precisan el alcance de esa
-conclusión, pero no crean leyes nuevas.
+tampoco declara ley nueva ni reabre M1.15/M2. M4 ancho añade teoremas/identidades
+sobre el ancho `w(P)` del poset de alcanzabilidad de la condensación
+(Proposiciones 1–5, verificadas 6,775/6,775 con 355 certificados de cadenas y
+anticadena) y la falsación de sus tres hipótesis empíricas (96 ancho 2 en 355
+no-cadena, 27.04 %; `0/259` con `μ ≥ 2`); la coincidencia `w = 2 ⇔ theta` en el
+corpus (96/96) es descriptiva y los testigos de `w = 2` con `μ ≥ 2` de la
+Proposición 5 no aparecen en la muestra. Tampoco declara ley nueva ni reabre
+M1.15/M2/M3. Las identidades adicionales y los contrastes de M1.4–M1.15, M2 OOS,
+M3 theta y M4 ancho precisan el alcance de esa conclusión, pero no crean leyes
+nuevas.
 
 ---
 
@@ -455,6 +465,15 @@ conclusión, pero no crean leyes nuevas.
   producen multi-bifurcación; las Proposiciones 1–5 son teoremas/identidades y
   las tres hipótesis empíricas quedan falsadas sin abrir variante ni reabrir
   M1.15/M2 OOS.
+- M4 ancho no se extiende a otra definición de ancho ni a un corpus nuevo: usa
+  el ancho `w(P)` del poset de alcanzabilidad de `Cond(L − e)` y el umbral `1/2`
+  fijados en `PREREGISTRO_M4_ANCHO.md` antes de medir. No da una fórmula general
+  para la distribución de `w` ni caracteriza qué topologías de software producen
+  posets de ancho grande; las Proposiciones 1–5 son teoremas/identidades y las
+  tres hipótesis empíricas quedan falsadas sin abrir variante ni reabrir
+  M1.15/M2 OOS/M3 theta. La coincidencia `w = 2 ⇔ theta` en el corpus (96/96) es
+  una observación descriptiva, no una ley: la Proposición 5 exhibe DAG con
+  `μ ≥ 2` y `w = 2` fuera de la muestra.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
 - Publicación y depósito realizados el 2026-12-29: repositorio
@@ -480,6 +499,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m3_theta.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m4_ancho.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
