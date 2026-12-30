@@ -337,8 +337,10 @@ bajo `Abs(2)` y mide T2 y T1 en las distintas compuertas:
 
 Conclusión: la "destrucción del 96.6 % de relevo por T2" es un artefacto de la
 compuerta absoluta `|C| ≥ 2`, no una medida de fragilidad. T2 y `relay` quedan fuera
-de todo índice. El contrato del futuro CLI está en `CONTRATO_CLI.md`; el CLI no se
-implementa en este corte.
+de todo índice. El contrato del CLI está en `CONTRATO_CLI.md` y se implementa en
+`cli_fragilidad.py` (`cli_fragilidad.json`): P1 y P2 con su denominador y la
+guarda *fail-closed* del lema siempre activa sobre los 6,775 cortes sellados
+(0 fallos; T3 408/408); no emite T2 ni `relay`.
 
 ---
 
@@ -429,8 +431,11 @@ conclusión, pero no crean leyes nuevas.
   `FALSADA` en la vista fija 30, global `T3_CAMBIA_CON_LEY_FALSADA`— se documenta
   tal cual y, conforme a la regla de parada, no se ajustan umbrales, definiciones,
   clasificación ni se abre una segunda variante.
-- No se implementa el CLI de fragilidad; sólo se fija su contrato en
-  `CONTRATO_CLI.md`.
+- El CLI de fragilidad no se amplía a `import type` ni emite T2/`relay`: se
+  implementa en `cli_fragilidad.py` tal cual lo fija `CONTRATO_CLI.md` (P1 y P2
+  con denominador, guarda *fail-closed* siempre activa, `λ ≥ 4` como teorema y
+  mínimo observado). Reproduce los 6,775 cortes sellados con 0 fallos de guarda
+  y no cambia el extractor ni los grafos.
 - M2 OOS no se extiende a más paquetes ni a otra extracción: prueba sólo los 9
   paquetes retenidos prerregistrados de `estados65` con nodos y aristas
   intra-paquete, y sus grafos no son comparables byte a byte con la extracción
@@ -458,6 +463,8 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B informe_umbral.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 

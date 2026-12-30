@@ -14,9 +14,12 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
 - Addenda M2 OOS: prerregistro en `e99e817` (`M2 OOS: prerregistro de validacion
   fuera de muestra de P1/P2`); cierre M2 con `hipotesis_m2_oos.py`,
   `hipotesis_m2_oos.json` y la actualización documental.
+- CLI de fragilidad: implementación del contrato de M1.1 (`CONTRATO_CLI.md`) en
+  `cli_fragilidad.py` / `cli_fragilidad.json`, con guarda del lema siempre activa
+  y aceptación sobre los 6,775 cortes sellados.
 - `HEAD` de referencia de este registro: `e99e817` (`M2 OOS: prerregistro de
-  validacion fuera de muestra de P1/P2`), más el commit de cierre M2 que
-  contiene este archivo.
+  validacion fuera de muestra de P1/P2`), más los commits de cierre M2 y CLI que
+  contienen este archivo.
 - Estado: **sellado localmente**, **no publicado**, **no depositado**
   (`.zenodo.json` de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`).
 - El tag `corte-m1-v1` **no** se mueve y ningún perímetro sellado externo se toca.
@@ -88,6 +91,7 @@ real (`geometria.scc_ids` y `geometria.condensacion`).
 | **M1.13** | `7580ff4` → `b1c1357` | censo de los 149 paquetes (9,536 réplicas), anatomía mecánica de `lado` en `λ = 2`, cota `λ = 4 ⇒ dc ≥ 3` | `PREREGISTRO_M1_13.md` | identidades/cotas exactas + contrastes de muestra |
 | **M1.15** | `d1b25b3` → cierre M1.15 | re-extracción T3 solo-valor: 10,039 → 7,983 aristas, 408 → 194 cortes, destino de los 408, SCC, P1/P2 y polaridad antes/después; P1 y P2 `FALSADA`, global `T3_CAMBIA_CON_LEY_FALSADA` | `PREREGISTRO_M1_15.md` | corte metodológico de extracción; hallazgo negativo de robustez; regla de parada aplicada |
 | **M2 OOS** | `e99e817` → cierre M2 | validación fuera de muestra de P1/P2 en 9 paquetes retenidos de `estados65`: `G_all` 182 cortes y `G_valor` 133 cortes; P1 y P2 `FALSADA` en ambos, global `NINGUNA_SOBREVIVE`; guarda 315/315 | `PREREGISTRO_M2_OOS.md` | contraste fuera de muestra prerregistrado; hallazgo negativo; regla de parada aplicada |
+| **CLI** | cierre CLI | `cli_fragilidad.py/json`: implementación de `CONTRATO_CLI.md` (M1.1): P1 y P2 con denominador, guarda *fail-closed* del lema siempre activa, T2/`relay` fuera; aceptación 6,775 cortes y guarda 6,775/6,775 (T3 408/408) | — (contrato en M1.1, `c687e2f`) | implementación del contrato; sin hipótesis nueva ni cambio de P1/P2 |
 
 ### 2.1 Resumen de veredictos M1.7–M1.15 y M2 OOS
 
@@ -178,6 +182,21 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   en M1.15, no declara ley nueva y no abre variante; la extracción de
   `estados65` no es comparable byte a byte con la sellada de T3.
 
+- **CLI de fragilidad** (contrato M1.1, cierre CLI): `cli_fragilidad.py`
+  implementa `CONTRATO_CLI.md` sin cambiar el contrato ni medir una hipótesis
+  nueva. Aceptación sobre los 6,775 cortes sellados (T3 408 + wheels_29 5,780 +
+  pypi_90 587): P1 `CUMPLE` en las tres familias y en el total (`λ = 2`:
+  T3 330/408 = 80.88 %, wheels 5,074/5,780 = 87.78 %, PyPI 487/587 = 82.96 %,
+  total 5,891/6,775 = 86.95 %; `λ_max` total 2051 > 20); P2 `CUMPLE` por su
+  única señal, la tasa sin cadena (T3 23/408 = 5.63 %, wheels 300/5,780 = 5.19 %,
+  PyPI 32/587 = 5.45 %, total 355/6,775 = 5.23 %; mínimo observado `λ = 5` en
+  T3 y `λ = 4` en wheels, PyPI y total; `λ ≥ 4` es teorema y no se reporta como
+  señal). Guarda del lema *fail-closed* en todos los cortes: 6,775/6,775
+  comprobados, 0 fallos (T3 408/408); validaciones 0 fallos (integridad,
+  aceptación, guarda, P2 estructural, determinismo, 0 `float`, 0 rutas
+  absolutas). `λ` no depende de la compuerta; `T2`, `relay`, P3 y P5 quedan
+  fuera de la salida.
+
 Ninguno de M1.4–M1.15 ni M2 OOS se promueve a ley empírica. Tras M1.15 no se declara ley
 empírica nueva: P1 y P2, que eran las dos únicas leyes empíricas del corte M1 sobre
 el grafo T3 sellado (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5), quedan `FALSADA`
@@ -239,6 +258,17 @@ M1.15 añade además el extractor y el grafo solo-valor (`sha256` completos):
 |---|---|---|
 | `extraer_t3_valor.py` | `95278337c49b197d8f5d1d53b43e1383721e66d6f839e2d5c500bf34e70c1461` | cierre M1.15 |
 | `grafos_t3_valor.json` | `b76552564f84c351bae83d852d8e665aefe47d828d9889a9a517a40bfd5dbd67` | cierre M1.15 |
+
+### 3.3 CLI de fragilidad (contrato M1.1)
+
+| archivo | sha256 | origen |
+|---|---|---|
+| `cli_fragilidad.py` | `44c5e4e841db2d836155d0c9cd027ae44b4aa77d699714ee2b164c35fd87df57` | cierre CLI |
+| `cli_fragilidad.json` | `3caabd13ae9db825d6551916b68345007d98d5168a31cb6819368e59520e7120` | cierre CLI |
+
+`cli_fragilidad.json` embebe en `sha256_script` el hash de `cli_fragilidad.py` y en
+`validaciones.integridad.contrato` el de `CONTRATO_CLI.md` (contrato fijado en
+`c687e2f`); dos corridas dan el mismo JSON byte a byte (`cmp` RC 0).
 
 El extractor sellado de T3 (`~/investigacion-relevo-t3/extraer_ts.py`) permanece
 intacto con `sha256 0efb5a50475806ffe4d9a5180e768b0d9960f85cff5b681276fe2f69b372a591`.
@@ -305,6 +335,8 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_13.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B cli_fragilidad.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 
@@ -324,7 +356,13 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
   `FALSADA` en la vista fija 30 y `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`.
   Es un resultado negativo de robustez: no se reinterpreta, no se ajustan umbrales
   ni definiciones y no se abre una segunda variante (regla de parada).
-- **No hay CLI implementado.** Sólo existe su contrato (`CONTRATO_CLI.md`).
+- **CLI implementado dentro del contrato.** `cli_fragilidad.py` /
+  `cli_fragilidad.json` implementan `CONTRATO_CLI.md` (M1.1): P1 y P2 con
+  denominador, guarda *fail-closed* siempre activa, `T2`/`relay`/P3/P5 fuera,
+  `λ ≥ 4` como teorema y mínimo observado. Aceptación 0 fallos sobre los 6,775
+  cortes (guarda 6,775/6,775; T3 408/408) y salida determinista byte a byte. No
+  implementa `import type` ni cambia el extractor o los grafos (eso es M1.15,
+  fuera del CLI).
 - **Validación fuera de muestra limitada (M2 OOS).** M2 prueba P1 y P2 en 9
   paquetes retenidos de `estados65` que no están en T3/wheels_29/pypi_90, con
   extracción congelada propia (nodos `pkg`/`pkg.*` y aristas intra-paquete de

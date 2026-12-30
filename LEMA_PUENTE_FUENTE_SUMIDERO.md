@@ -1228,9 +1228,12 @@ python3.14 -B hipotesis_m1_13.py            # prerregistro M1.13: censo de 149 p
 python3.14 -B extraer_t3_valor.py           # M1.15: re-extracción T3 solo-valor; escribe grafos_t3_valor.json
 python3.14 -B hipotesis_m1_15.py            # prerregistro M1.15: corte import type; escribe hipotesis_m1_15.json
 python3.14 -B hipotesis_m2_oos.py           # prerregistro M2 OOS: validación fuera de muestra P1/P2; escribe hipotesis_m2_oos.json
+python3.14 -B cli_fragilidad.py --self-test # CLI (contrato M1.1): guarda sintética + T3
+python3.14 -B cli_fragilidad.py             # CLI: P1/P2 y guarda en 6,775 cortes; escribe cli_fragilidad.json (~1.7 min)
 ```
 
-`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`, `hipotesis_m1_8.py`,
+`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`,
+`cli_fragilidad.py`, `hipotesis_m1_8.py`,
 `hipotesis_m1_9.py`, `hipotesis_m1_10.py`, `hipotesis_m1_11.py`,
 `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas (dos corridas, `cmp`
 RC 0) y no escriben fuera de este directorio.

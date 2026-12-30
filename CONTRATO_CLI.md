@@ -1,9 +1,10 @@
-# Contrato del CLI de fragilidad (fijado en M1, sin implementar)
+# Contrato del CLI de fragilidad (fijado en M1)
 
-Este documento fija **qué entra y qué no** en el futuro CLI de fragilidad. No
-contiene código ni mide nada nuevo: el corte M1 sólo decide el contrato. Todo lo que
-aquí se cita está medido en `UMBRAL_RELATIVO.md`, `LEMA_PUENTE_FUENTE_SUMIDERO.md` y
-`umbral_relativo.json`.
+Este documento fija **qué entra y qué no** en el CLI de fragilidad. No
+contiene código ni mide nada nuevo: el corte M1 sólo decide el contrato; la
+implementación está en `cli_fragilidad.py` (`cli_fragilidad.json`, ver `LEEME.md`
+§2). Todo lo que aquí se cita está medido en `UMBRAL_RELATIVO.md`,
+`LEMA_PUENTE_FUENTE_SUMIDERO.md` y `umbral_relativo.json`.
 
 ## 1. Decisión
 
@@ -108,4 +109,5 @@ PY
 - Aceptación: sobre los 6,775 cortes sellados reproduce los recuentos de P1/P2 de
   `UMBRAL_RELATIVO.md` §5 y §9, y la guarda da 0 fallos en los 408 cortes de T3.
 
-Este contrato no se implementa en M1: `corte-m1-v1` sólo lo fija.
+Este contrato se fijó en M1 (`corte-m1-v1`); su implementación en
+`cli_fragilidad.py` no cambia el contrato ni mide una hipótesis nueva.

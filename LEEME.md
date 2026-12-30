@@ -135,6 +135,17 @@ que la línea ya midió. Concretamente:
   byte comparable con la de T3 (incluye docs/tests/ejemplos; el filtro conserva
   sólo nodos y aristas del paquete). Corrida oficial única y regla de parada
   aplicadas.
+  **CLI de fragilidad** (contrato M1.1, `CONTRATO_CLI.md`) se implementa en
+  `cli_fragilidad.py` → `cli_fragilidad.json`: P1 y P2 con su valor observado y
+  denominador, T2/`relay` fuera y la guarda *fail-closed* del lema del puente
+  siempre activa. Sobre los 6,775 cortes sellados: T3 `λ = 2` 330/408 = 80.88 %,
+  sin cadena 23/408 = 5.63 %, mínimo `λ = 5`, guarda 408/408; wheels_29
+  5,074/5,780 = 87.78 %, sin cadena 300/5,780 = 5.19 %, mínimo `λ = 4`, guarda
+  5,780/5,780; pypi_90 487/587 = 82.96 %, sin cadena 32/587 = 5.45 %, mínimo
+  `λ = 4`, guarda 587/587; total 5,891/6,775 = 86.95 %, sin cadena 355/6,775 =
+  5.23 %, `λ_max = 2051`, guarda 6,775/6,775 con 0 fallos. P1 y P2 `CUMPLE` en
+  las tres familias y en el total; `λ ≥ 4` es teorema y se reporta sólo como
+  mínimo observado. Validaciones 0 fallos y salida determinista byte a byte.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -224,7 +235,9 @@ detiene conforme a la regla de parada.
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
-| `CONTRATO_CLI.md` | qué entra y qué no en el futuro CLI de fragilidad (decisión fijada, sin código) |
+| `CONTRATO_CLI.md` | qué entra y qué no en el CLI de fragilidad (decisión fijada en M1; implementada en `cli_fragilidad.py`) |
+| `cli_fragilidad.py` | CLI de fragilidad: P1 y P2 con denominador, guarda *fail-closed* del lema siempre activa, T2/`relay` fuera; `--self-test` y artefacto determinista |
+| `cli_fragilidad.json` | su salida: P1/P2 por paquete, familia y total, guarda 6,775/6,775 (T3 408/408), validaciones 0 fallos y `sha256_script` (`LEMA` §6; contrato M1.1) |
 | `NOTA_MATEMATICA_M1.md` | nota matemática autocontenida: Lema 1, Teorema 2, Corolarios 3–4, Teorema 5, certificados, estado epistémico y alcance de la novedad |
 | `REGISTRO_MATEMATICO.md` | índice de resultados, commits, hashes, prerregistros, scripts y salidas del corte M1 |
 | `sellar.py` | escribe y verifica `MANIFIESTO.sha256` (`--check`) |
@@ -279,6 +292,8 @@ python3.14 -B hipotesis_m1_13.py          # censo de 149 paquetes y anatomía de
 python3.14 -B extraer_t3_valor.py         # re-extracción T3 solo-valor (M1.15), escribe grafos_t3_valor.json
 python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe hipotesis_m1_15.json
 python3.14 -B hipotesis_m2_oos.py         # validación fuera de muestra P1/P2 (M2 OOS), escribe hipotesis_m2_oos.json
+python3.14 -B cli_fragilidad.py --self-test  # CLI: guarda sintética + T3 (contrato M1.1)
+python3.14 -B cli_fragilidad.py           # CLI: P1/P2 y guarda en 6,775 cortes, escribe cli_fragilidad.json (~1.7 min)
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
@@ -286,7 +301,8 @@ python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
-`extraer_t3_valor.py`, `hipotesis_m1_15.py` e `hipotesis_m2_oos.py` son deterministas:
+`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py` y
+`cli_fragilidad.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
@@ -329,11 +345,14 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   grafos de `estados65` incluyen docs/tests/ejemplos y no reproducen byte a byte
   los grafos sellados; por eso el resultado no se compara celda a celda con T3
   ni reabre M1.15. No se declara ley nueva ni se abre variante.
-- **No** construye el CLI de fragilidad. Lo que sí fija es el **contrato** de qué
-  entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
-  guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La
-  implementación del CLI es de un corte posterior; `import type` se abordó aparte
-  en M1.15 como re-extracción de T3, no dentro del CLI.
+- **No** cambia el contrato del CLI ni implementa `import type`: el contrato de
+  `CONTRATO_CLI.md` (P1 y P2 como métricas, lema del puente como guarda
+  *fail-closed*, T2/`relay` fuera por depender de la compuerta) se implementa tal
+  cual en `cli_fragilidad.py`; la guarda es siempre activa y aborta sin emitir
+  P1/P2 si falla un corte. Sobre los 6,775 cortes sellados reproduce los recuentos
+  de `UMBRAL_RELATIVO.md` §5/§9 con 0 fallos de guarda (408/408 en T3 y
+  6,775/6,775 en total); no toca grafos ni extractor, y `import type` sigue fuera
+  del CLI (M1.15, re-extracción de T3).
 - **No** amplía el nulo de M1.4 a todos los paquetes ni a más réplicas: el nulo se
   corrió sobre una muestra estratificada fija (57 paquetes, 64 réplicas, 10·m swaps)
   y ya decide la pregunta de `LEMA` §5.1 (el enriquecimiento observado queda por debajo
