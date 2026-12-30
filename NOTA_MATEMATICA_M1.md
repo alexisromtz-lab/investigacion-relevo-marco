@@ -443,8 +443,10 @@ conclusión, pero no crean leyes nuevas.
   estado de P1/P2 en T3 y no abre variantes.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
-- No se publica ni se deposita nada; `.zenodo.json` permanece en estado preparado y
-  no depositado.
+- Publicación y depósito realizados el 2026-12-29: repositorio
+  https://github.com/alexisromtz-lab/investigacion-relevo-marco y DOI de versión
+  `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`); el tag
+  `corte-m1-v1` permanece en `9523ed7`.
 
 ---
 

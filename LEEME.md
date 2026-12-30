@@ -12,9 +12,12 @@ que la línea ya midió. Concretamente:
    compuerta parametrizable (`|C| ≥ k` y `|C| ≥ ⌈τ·|L|⌉`) y mide si la destrucción
    sobrevive al mover el umbral, o si era toda del umbral.
 
-- Estado: **sellado localmente** como corte propio, tag `corte-m1-v1`, **no
-  depositado** (nada de Zenodo; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
-  `PREPARADO` / `NO DEPOSITADO`).
+- Estado: **publicado y depositado** (2026-12-29) como corte propio con tag
+  `corte-m1-v1` intacto en `9523ed7`: repositorio
+  https://github.com/alexisromtz-lab/investigacion-relevo-marco, DOI de versión
+  `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`), archivo
+  `investigacion-relevo-marco-v1.0.0.tar.gz` (sellado `90e7f8b`). El `.zenodo.json`
+  de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`.
 - El tag `corte-m1-v1` apunta al sello `9523ed7` (16 archivos). Encima van catorce
   addendas sin tocar datos ni el tag: **M1.1**, sólo documental (`CONTRATO_CLI.md` y dos
   precisiones: mínimo de `λ` en P2 y truncado de `d2`), **M1.2**, un control nuevo

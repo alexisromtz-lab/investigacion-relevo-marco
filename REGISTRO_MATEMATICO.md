@@ -20,8 +20,11 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
 - `HEAD` de referencia de este registro: `e99e817` (`M2 OOS: prerregistro de
   validacion fuera de muestra de P1/P2`), más los commits de cierre M2 y CLI que
   contienen este archivo.
-- Estado: **sellado localmente**, **no publicado**, **no depositado**
-  (`.zenodo.json` de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`).
+- Estado: **publicado y depositado** (2026-12-29) en
+  https://github.com/alexisromtz-lab/investigacion-relevo-marco, DOI de versión
+  `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`), versión `1.0.0`
+  (sellado `90e7f8b`; el `.zenodo.json` de `~/investigacion-relevo-t3` sigue
+  `PREPARADO` / `NO DEPOSITADO`).
 - El tag `corte-m1-v1` **no** se mueve y ningún perímetro sellado externo se toca.
 
 Todos los hashes `sha256` son de archivo completo, salvo los que se citan abreviados
@@ -347,8 +350,12 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
 
 ## 6. Límites y diferidos
 
-- **No publicado ni depositado.** No hay DOI ni Zenodo; el depósito queda diferido a
-  instrucción explícita.
+- **Publicado y depositado (2026-12-29).** Repositorio público
+  https://github.com/alexisromtz-lab/investigacion-relevo-marco; DOI de versión
+  `10.5281/zenodo.25775024` (concepto `10.5281/zenodo.25775023`), archivo
+  `investigacion-relevo-marco-v1.0.0.tar.gz` (`sha256
+  dd6f212be2f9709c7895cb47f0ae88c4962cc4eb43c5c0c1546c2c3c9474b6a5`, `725,121`
+  bytes) sobre el sellado `90e7f8b`. El tag `corte-m1-v1` no se movió (`9523ed7`).
 - **`import type` re-extraído aparte (M1.15), sin reescribir T3.** El extractor
   sellado `extraer_ts.py` sigue intacto y `grafos_t3.json`/`cortes_t3.json`/
   `resumen_t3.json` de T3 no se modifican. M1.15 produce el grafo solo-valor nuevo
