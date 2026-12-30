@@ -116,6 +116,25 @@ que la línea ya midió. Concretamente:
   robustez bajo extracción solo-valor: se documenta tal cual, no se promueve
   ley nueva y se aplica la regla de parada (corrida oficial única; sin ajustar
   umbrales, definiciones, clasificación ni abrir variantes).
+  **M2 OOS** (`PREREGISTRO_M2_OOS.md`, commit `e99e817`) prueba fuera de
+  muestra P1 y P2 sobre los 9 paquetes retenidos de `estados65` que no están en
+  ninguno de los tres corpus sellados (`urllib3`, `click`, `flask`, `werkzeug`,
+  `requests`, `poetry`, `pydantic`, `rich`, `textual`), con nodos y aristas
+  intra-paquete, compuerta `Abs(2)`, primario `G_all` (`import`+`deferred`+
+  `type`) y secundario `G_valor` (`import`+`deferred`). Validaciones 0 fallos
+  (integridad, muestra, grafo bien formado, guarda del lema 182/182 en `G_all`
+  y 133/133 en `G_valor`, P2 estructural, determinismo). Primario `G_all`: 725
+  nodos, 2,229 aristas, 182 cortes; **P1 `FALSADA`** (`λ = 2`: 141/182 = 77.47 %
+  fuera de 80–90 %, `λ_max = 14`, sin cola > 20); **P2 `FALSADA`** (sin cadena
+  15/182 = 8.24 % fuera de 4–7 %; `λ ≥ 4` se cumple, mínimo 4); global
+  `NINGUNA_SOBREVIVE`. Secundario `G_valor`: 2,009 aristas, 133 cortes; **P1
+  `FALSADA`** (85/133 = 63.90 %, `λ_max = 18`), **P2 `FALSADA`** (17/133 =
+  12.78 %, mínimo 4); global `NINGUNA_SOBREVIVE`. Es un resultado negativo fuera
+  de muestra que no cambia el estado de P1/P2 en T3 ni en M1.15, no declara ley
+  nueva y no abre variantes; además, la extracción de `estados65` no es byte a
+  byte comparable con la de T3 (incluye docs/tests/ejemplos; el filtro conserva
+  sólo nodos y aristas del paquete). Corrida oficial única y regla de parada
+  aplicadas.
 - Sin red en la medición, sin `float` en ninguna decisión (`int` y `Fraction`), sin
   reloj dentro de los artefactos.
 - **No** reescribe `43c2378` (abanico), `bf1f580` (T3), `salida-4/5/6` ni
@@ -199,6 +218,9 @@ detiene conforme a la regla de parada.
 | `grafos_t3_valor.json` | grafo T3 solo-valor: 30 paquetes, 4,486 nodos, 7,983 aristas de valor (`E_T3 = 10,039`, `E_solo_tipo = 2,056`, `E_mixta = 329`) y auditoría de ocurrencias por regla |
 | `hipotesis_m1_15.py` | contraste prerregistrado del corte `import type`: antes/después de grafo, SCC, cortes, P1/P2, polaridad y destino de los 408; sólo `int`/`Fraction` |
 | `hipotesis_m1_15.json` | su salida: validaciones 0 fallos, 408→194 cortes, P1 `FALSADA`, P2 `FALSADA`, `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA` y `sha256_script` (`LEMA` §5.1, M1.15) |
+| `PREREGISTRO_M2_OOS.md` | prerregistro congelado antes de ejecutar M2 OOS: 9 paquetes retenidos de `estados65`, filtro intra-paquete, `G_all`/`G_valor`, guarda del lema, P2 estructural, umbrales sellados y regla de parada (`commit e99e817`) |
+| `hipotesis_m2_oos.py` | validación fuera de muestra de P1/P2 sobre los 9 paquetes retenidos de `estados65`; lee la fuente en solo lectura, valida integridad/muestra/grafo/guarda/P2 y escribe `hipotesis_m2_oos.json`; sólo `int`/`Fraction` |
+| `hipotesis_m2_oos.json` | su salida: validaciones 0 fallos, `G_all` 182 cortes con P1 y P2 `FALSADA`, `G_valor` 133 cortes con P1 y P2 `FALSADA`, global `NINGUNA_SOBREVIVE`, métricas por paquete y `sha256_script` (`LEMA` §5.1, M2 OOS) |
 | `LEMA_PUENTE_FUENTE_SUMIDERO.md` | el teorema, la demostración para todo digrafo, el certificado y las consecuencias |
 | `UMBRAL_RELATIVO.md` | el experimento: qué se predijo antes de medir, qué se midió, qué decide |
 | `informe_umbral.py` | renderiza las tablas Markdown de ambos certificados (nada se copia a mano) |
@@ -256,6 +278,7 @@ python3.14 -B hipotesis_m1_12.py          # escala, concentración y unidad de p
 python3.14 -B hipotesis_m1_13.py          # censo de 149 paquetes y anatomía de lado, escribe hipotesis_m1_13.json (~35–45 min, 8 procesos)
 python3.14 -B extraer_t3_valor.py         # re-extracción T3 solo-valor (M1.15), escribe grafos_t3_valor.json
 python3.14 -B hipotesis_m1_15.py          # corte import type (M1.15), escribe hipotesis_m1_15.json
+python3.14 -B hipotesis_m2_oos.py         # validación fuera de muestra P1/P2 (M2 OOS), escribe hipotesis_m2_oos.json
 python3.14 -B certificado_lema.py         # exhaustivo n=2..5 + T3, escribe certificado_lema.json
 python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 ```
@@ -263,12 +286,14 @@ python3.14 -B informe_umbral.py           # tablas Markdown de los tres JSON
 `anatomia_lam4.py`, `nulo_grados.py`, `control_cola_pesada.py`, `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py`, `hipotesis_m1_11.py`, `hipotesis_m1_12.py`, `hipotesis_m1_13.py`,
-`extraer_t3_valor.py` e `hipotesis_m1_15.py` son deterministas:
+`extraer_t3_valor.py`, `hipotesis_m1_15.py` e `hipotesis_m2_oos.py` son deterministas:
 dos corridas producen JSON idénticos byte a byte (`sha256_script` embebido incluido). `cruce_p1_hojas.py`,
 `residuo_lam2_dc.py`, `hipotesis_m1_7.py`, `hipotesis_m1_8.py`, `hipotesis_m1_9.py`,
 `hipotesis_m1_10.py` e `hipotesis_m1_11.py` leen Pestaña 7 y/o la pestaña de
 incidencia en solo lectura; `extraer_t3_valor.py` lee los clones sellados de
-`~/.cache/fase-ast/clones` y `hipotesis_m1_15.py` lee T3 en solo lectura; ninguno
+`~/.cache/fase-ast/clones`, `hipotesis_m1_15.py` lee T3 en solo lectura y
+`hipotesis_m2_oos.py` lee en solo lectura `fuente_estados65_min.json.gz` de
+`~/lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/`; ninguno
 escribe fuera de este directorio.
 
 `certificado_lema.py --n 5` es el único paso caro (recorre los `2^20` digrafos de 5
@@ -296,6 +321,14 @@ vértices y revisa cada arco de cada fuertemente conexo); el resto es de segundo
   `FALSADA` en la vista fija 30 y `veredicto_global = T3_CAMBIA_CON_LEY_FALSADA`.
   Conforme a la regla de parada del prerregistro, el resultado se documenta tal
   cual y no se abre una segunda variante ni se ajustan definiciones.
+- **No** convierte M2 OOS en una validación de la extracción sellada de T3:
+  `hipotesis_m2_oos.py` prueba P1 y P2 en una muestra nueva y externa (9
+  paquetes retenidos de `estados65`, no presentes en T3/wheels_29/pypi_90) con
+  su propio filtro congelado de nodos y aristas intra-paquete. Da P1 y P2
+  `FALSADA` en `G_all` y en `G_valor` (global `NINGUNA_SOBREVIVE`), pero los
+  grafos de `estados65` incluyen docs/tests/ejemplos y no reproducen byte a byte
+  los grafos sellados; por eso el resultado no se compara celda a celda con T3
+  ni reabre M1.15. No se declara ley nueva ni se abre variante.
 - **No** construye el CLI de fragilidad. Lo que sí fija es el **contrato** de qué
   entra en él (`CONTRATO_CLI.md`): P1 y P2 como métricas, el lema del puente como
   guarda *fail-closed*, y T2/`relay` fuera por depender de la compuerta. La

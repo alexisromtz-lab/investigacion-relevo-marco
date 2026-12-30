@@ -1,0 +1,1301 @@
+{
+ "experimento": "M2 OOS: validacion fuera de muestra de P1 y P2 en 9 paquetes retenidos de estados65",
+ "definicion": "Nodos con prefijo pkg (pkg o pkg.*) en cada estado cohorte:*; G_all = union de aristas intra-paquete de import, deferred y type; G_valor = import y deferred; compuerta Abs(2); P1/P2 con los umbrales sellados del corte M1",
+ "preregistro": {
+  "ruta": "investigacion-relevo-marco/PREREGISTRO_M2_OOS.md",
+  "sha256": "21a035657c0dbb8f5fd4cca69fb24c433ed730e5dabb21915c74b8452a48c644"
+ },
+ "fuente": {
+  "ruta": "lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/datos/fuente_estados65_min.json.gz",
+  "sha256": "c131333c05b942d6543042067ed289551a7b17a33117d0ee68c423889cc40ea8"
+ },
+ "muestra": {
+  "estados": 65,
+  "cohorte": 11,
+  "paquetes": [
+   {
+    "id": "cohorte:urllib3",
+    "pkg": "urllib3"
+   },
+   {
+    "id": "cohorte:click",
+    "pkg": "click"
+   },
+   {
+    "id": "cohorte:flask",
+    "pkg": "flask"
+   },
+   {
+    "id": "cohorte:werkzeug",
+    "pkg": "werkzeug"
+   },
+   {
+    "id": "cohorte:requests",
+    "pkg": "requests"
+   },
+   {
+    "id": "cohorte:poetry",
+    "pkg": "poetry"
+   },
+   {
+    "id": "cohorte:pydantic",
+    "pkg": "pydantic"
+   },
+   {
+    "id": "cohorte:rich",
+    "pkg": "rich"
+   },
+   {
+    "id": "cohorte:textual",
+    "pkg": "textual"
+   }
+  ],
+  "excluidos_cohorte": [
+   "aiohttp",
+   "httpx"
+  ]
+ },
+ "sha256_script": "b7da45a5fe296e7de3bce6d8cc1379da8c51f538e8ad138d278738473f325cc7",
+ "validaciones": {
+  "integridad": {
+   "fuente": {
+    "ruta": "lanzamiento-corpus/investigacion-relevo-obs-fuera-muestra/datos/fuente_estados65_min.json.gz",
+    "sha256": "c131333c05b942d6543042067ed289551a7b17a33117d0ee68c423889cc40ea8",
+    "sha256_esperado": "c131333c05b942d6543042067ed289551a7b17a33117d0ee68c423889cc40ea8"
+   },
+   "preregistro": {
+    "ruta": "investigacion-relevo-marco/PREREGISTRO_M2_OOS.md",
+    "sha256": "21a035657c0dbb8f5fd4cca69fb24c433ed730e5dabb21915c74b8452a48c644"
+   },
+   "script": {
+    "ruta": "investigacion-relevo-marco/hipotesis_m2_oos.py",
+    "sha256": "b7da45a5fe296e7de3bce6d8cc1379da8c51f538e8ad138d278738473f325cc7"
+   },
+   "marco_py": "053188c5a1de3883cc855a1dbd6bae2af0fb76c3bcaa617c77bd0b537b45e6d1",
+   "geometria_py": "b905415e3e719e4d11cf61a315c6969a153035a4730a6007638e8cc5b69636ef",
+   "exacto_py": "68a38bff923f7b81932f58d27010284389db79a2aa04e33b41dfcd4ea0f00f8d",
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "muestra": {
+   "estados": 65,
+   "cohorte": 11,
+   "paquetes": [
+    {
+     "id": "cohorte:urllib3",
+     "pkg": "urllib3"
+    },
+    {
+     "id": "cohorte:click",
+     "pkg": "click"
+    },
+    {
+     "id": "cohorte:flask",
+     "pkg": "flask"
+    },
+    {
+     "id": "cohorte:werkzeug",
+     "pkg": "werkzeug"
+    },
+    {
+     "id": "cohorte:requests",
+     "pkg": "requests"
+    },
+    {
+     "id": "cohorte:poetry",
+     "pkg": "poetry"
+    },
+    {
+     "id": "cohorte:pydantic",
+     "pkg": "pydantic"
+    },
+    {
+     "id": "cohorte:rich",
+     "pkg": "rich"
+    },
+    {
+     "id": "cohorte:textual",
+     "pkg": "textual"
+    }
+   ],
+   "excluidos_cohorte": [
+    "aiohttp",
+    "httpx"
+   ],
+   "sellado_claves_por_familia": {
+    "T3": 30,
+    "pypi_90": 90,
+    "wheels_29": 29
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "grafo": {
+   "por_paquete": {
+    "urllib3": {
+     "N": 34,
+     "E_all": 114,
+     "E_valor": 103,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "click": {
+     "N": 15,
+     "E_all": 33,
+     "E_valor": 33,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "flask": {
+     "N": 21,
+     "E_all": 47,
+     "E_valor": 38,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "werkzeug": {
+     "N": 51,
+     "E_all": 159,
+     "E_valor": 154,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "requests": {
+     "N": 19,
+     "E_all": 72,
+     "E_valor": 60,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "poetry": {
+     "N": 192,
+     "E_all": 497,
+     "E_valor": 425,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "pydantic": {
+     "N": 52,
+     "E_all": 162,
+     "E_valor": 137,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "rich": {
+     "N": 97,
+     "E_all": 273,
+     "E_valor": 271,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    },
+    "textual": {
+     "N": 244,
+     "E_all": 872,
+     "E_valor": 788,
+     "nodos_ordenados": true,
+     "aristas_ordenadas": true,
+     "sin_auto_aristas": true,
+     "E_valor_subconjunto_E_all": true
+    }
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "guarda_lema": {
+   "por_grafo_paquete": {
+    "G_all": {
+     "urllib3": {
+      "comprobados": 11,
+      "fallos": 0
+     },
+     "click": {
+      "comprobados": 2,
+      "fallos": 0
+     },
+     "flask": {
+      "comprobados": 11,
+      "fallos": 0
+     },
+     "werkzeug": {
+      "comprobados": 5,
+      "fallos": 0
+     },
+     "requests": {
+      "comprobados": 3,
+      "fallos": 0
+     },
+     "poetry": {
+      "comprobados": 40,
+      "fallos": 0
+     },
+     "pydantic": {
+      "comprobados": 17,
+      "fallos": 0
+     },
+     "rich": {
+      "comprobados": 12,
+      "fallos": 0
+     },
+     "textual": {
+      "comprobados": 81,
+      "fallos": 0
+     }
+    },
+    "G_valor": {
+     "urllib3": {
+      "comprobados": 2,
+      "fallos": 0
+     },
+     "click": {
+      "comprobados": 2,
+      "fallos": 0
+     },
+     "flask": {
+      "comprobados": 9,
+      "fallos": 0
+     },
+     "werkzeug": {
+      "comprobados": 5,
+      "fallos": 0
+     },
+     "requests": {
+      "comprobados": 0,
+      "fallos": 0
+     },
+     "poetry": {
+      "comprobados": 39,
+      "fallos": 0
+     },
+     "pydantic": {
+      "comprobados": 21,
+      "fallos": 0
+     },
+     "rich": {
+      "comprobados": 12,
+      "fallos": 0
+     },
+     "textual": {
+      "comprobados": 43,
+      "fallos": 0
+     }
+    }
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "p2_estructural": {
+   "G_all": {
+    "todos_lam_ge4": true,
+    "lam_min_sin_cadena": 4,
+    "cortes": 182
+   },
+   "G_valor": {
+    "todos_lam_ge4": true,
+    "lam_min_sin_cadena": 4,
+    "cortes": 133
+   },
+   "fallos": 0,
+   "detalle_fallos": []
+  },
+  "determinismo": {
+   "float_en_salida": 0,
+   "rutas_absolutas_en_salida": 0,
+   "orden_determinista": true,
+   "nota": "dos ejecuciones consecutivas con PYTHONDONTWRITEBYTECODE=1 python3.14 -B deben dar artefactos identicos byte a byte; se verifica con cmp",
+   "fallos": 0
+  }
+ },
+ "grafos": {
+  "G_all": {
+   "definicion": "nodos con prefijo pkg; aristas intra-paquete de import, deferred y type",
+   "por_paquete": {
+    "urllib3": {
+     "N": 34,
+     "E": 114,
+     "L": 16,
+     "scc_ge2": 2
+    },
+    "click": {
+     "N": 15,
+     "E": 33,
+     "L": 2,
+     "scc_ge2": 1
+    },
+    "flask": {
+     "N": 21,
+     "E": 47,
+     "L": 13,
+     "scc_ge2": 1
+    },
+    "werkzeug": {
+     "N": 51,
+     "E": 159,
+     "L": 14,
+     "scc_ge2": 4
+    },
+    "requests": {
+     "N": 19,
+     "E": 72,
+     "L": 8,
+     "scc_ge2": 1
+    },
+    "poetry": {
+     "N": 192,
+     "E": 497,
+     "L": 52,
+     "scc_ge2": 4
+    },
+    "pydantic": {
+     "N": 52,
+     "E": 162,
+     "L": 29,
+     "scc_ge2": 2
+    },
+    "rich": {
+     "N": 97,
+     "E": 273,
+     "L": 22,
+     "scc_ge2": 2
+    },
+    "textual": {
+     "N": 244,
+     "E": 872,
+     "L": 117,
+     "scc_ge2": 1
+    }
+   },
+   "agregado": {
+    "paquetes": 9,
+    "N": 725,
+    "E": 2229,
+    "L_max": 117,
+    "scc_ge2_total": 18
+   }
+  },
+  "G_valor": {
+   "definicion": "nodos con prefijo pkg; aristas intra-paquete de import y deferred",
+   "por_paquete": {
+    "urllib3": {
+     "N": 34,
+     "E": 103,
+     "L": 2,
+     "scc_ge2": 1
+    },
+    "click": {
+     "N": 15,
+     "E": 33,
+     "L": 2,
+     "scc_ge2": 1
+    },
+    "flask": {
+     "N": 21,
+     "E": 38,
+     "L": 8,
+     "scc_ge2": 1
+    },
+    "werkzeug": {
+     "N": 51,
+     "E": 154,
+     "L": 14,
+     "scc_ge2": 3
+    },
+    "requests": {
+     "N": 19,
+     "E": 60,
+     "L": 1,
+     "scc_ge2": 0
+    },
+    "poetry": {
+     "N": 192,
+     "E": 425,
+     "L": 47,
+     "scc_ge2": 3
+    },
+    "pydantic": {
+     "N": 52,
+     "E": 137,
+     "L": 24,
+     "scc_ge2": 2
+    },
+    "rich": {
+     "N": 97,
+     "E": 271,
+     "L": 22,
+     "scc_ge2": 1
+    },
+    "textual": {
+     "N": 244,
+     "E": 788,
+     "L": 50,
+     "scc_ge2": 1
+    }
+   },
+   "agregado": {
+    "paquetes": 9,
+    "N": 725,
+    "E": 2009,
+    "L_max": 50,
+    "scc_ge2_total": 13
+   }
+  }
+ },
+ "cortes_por_paquete": {
+  "G_all": {
+   "por_paquete": {
+    "urllib3": {
+     "N": 34,
+     "E_all": 114,
+     "E_valor": 103,
+     "L": 16,
+     "cortes": 11,
+     "lam_hist": {
+      "2": 10,
+      "3": 1
+     },
+     "lam2": 10,
+     "lam2_share": "10/11",
+     "lam2_pct": "90.90",
+     "lam_max": 3,
+     "lam_max_paquetes": [
+      "urllib3"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "click": {
+     "N": 15,
+     "E_all": 33,
+     "E_valor": 33,
+     "L": 2,
+     "cortes": 2,
+     "lam_hist": {
+      "2": 2
+     },
+     "lam2": 2,
+     "lam2_share": "1/1",
+     "lam2_pct": "100.00",
+     "lam_max": 2,
+     "lam_max_paquetes": [
+      "click"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "flask": {
+     "N": 21,
+     "E_all": 47,
+     "E_valor": 38,
+     "L": 13,
+     "cortes": 11,
+     "lam_hist": {
+      "2": 6,
+      "3": 4,
+      "5": 1
+     },
+     "lam2": 6,
+     "lam2_share": "6/11",
+     "lam2_pct": "54.54",
+     "lam_max": 5,
+     "lam_max_paquetes": [
+      "flask"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "werkzeug": {
+     "N": 51,
+     "E_all": 159,
+     "E_valor": 154,
+     "L": 14,
+     "cortes": 5,
+     "lam_hist": {
+      "2": 4,
+      "4": 1
+     },
+     "lam2": 4,
+     "lam2_share": "4/5",
+     "lam2_pct": "80.00",
+     "lam_max": 4,
+     "lam_max_paquetes": [
+      "werkzeug"
+     ],
+     "no_cadena": 1,
+     "no_cadena_share": "1/5",
+     "no_cadena_pct": "20.00",
+     "lam_min_sin_cadena": 4,
+     "sin_cadena_lam_hist": {
+      "4": 1
+     },
+     "sin_cadena_paquetes": [
+      "werkzeug"
+     ],
+     "sin_cadena_por_paquete": {
+      "werkzeug": 1
+     }
+    },
+    "requests": {
+     "N": 19,
+     "E_all": 72,
+     "E_valor": 60,
+     "L": 8,
+     "cortes": 3,
+     "lam_hist": {
+      "2": 3
+     },
+     "lam2": 3,
+     "lam2_share": "1/1",
+     "lam2_pct": "100.00",
+     "lam_max": 2,
+     "lam_max_paquetes": [
+      "requests"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "poetry": {
+     "N": 192,
+     "E_all": 497,
+     "E_valor": 425,
+     "L": 52,
+     "cortes": 40,
+     "lam_hist": {
+      "2": 28,
+      "3": 3,
+      "4": 3,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "11": 2,
+      "14": 1
+     },
+     "lam2": 28,
+     "lam2_share": "7/10",
+     "lam2_pct": "70.00",
+     "lam_max": 14,
+     "lam_max_paquetes": [
+      "poetry"
+     ],
+     "no_cadena": 5,
+     "no_cadena_share": "1/8",
+     "no_cadena_pct": "12.50",
+     "lam_min_sin_cadena": 6,
+     "sin_cadena_lam_hist": {
+      "6": 1,
+      "7": 1,
+      "11": 2,
+      "14": 1
+     },
+     "sin_cadena_paquetes": [
+      "poetry"
+     ],
+     "sin_cadena_por_paquete": {
+      "poetry": 5
+     }
+    },
+    "pydantic": {
+     "N": 52,
+     "E_all": 162,
+     "E_valor": 137,
+     "L": 29,
+     "cortes": 17,
+     "lam_hist": {
+      "2": 14,
+      "3": 1,
+      "4": 1,
+      "11": 1
+     },
+     "lam2": 14,
+     "lam2_share": "14/17",
+     "lam2_pct": "82.35",
+     "lam_max": 11,
+     "lam_max_paquetes": [
+      "pydantic"
+     ],
+     "no_cadena": 1,
+     "no_cadena_share": "1/17",
+     "no_cadena_pct": "5.88",
+     "lam_min_sin_cadena": 11,
+     "sin_cadena_lam_hist": {
+      "11": 1
+     },
+     "sin_cadena_paquetes": [
+      "pydantic"
+     ],
+     "sin_cadena_por_paquete": {
+      "pydantic": 1
+     }
+    },
+    "rich": {
+     "N": 97,
+     "E_all": 273,
+     "E_valor": 271,
+     "L": 22,
+     "cortes": 12,
+     "lam_hist": {
+      "2": 7,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "6": 1
+     },
+     "lam2": 7,
+     "lam2_share": "7/12",
+     "lam2_pct": "58.33",
+     "lam_max": 6,
+     "lam_max_paquetes": [
+      "rich"
+     ],
+     "no_cadena": 2,
+     "no_cadena_share": "1/6",
+     "no_cadena_pct": "16.66",
+     "lam_min_sin_cadena": 5,
+     "sin_cadena_lam_hist": {
+      "5": 1,
+      "6": 1
+     },
+     "sin_cadena_paquetes": [
+      "rich"
+     ],
+     "sin_cadena_por_paquete": {
+      "rich": 2
+     }
+    },
+    "textual": {
+     "N": 244,
+     "E_all": 872,
+     "E_valor": 788,
+     "L": 117,
+     "cortes": 81,
+     "lam_hist": {
+      "2": 67,
+      "3": 7,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1
+     },
+     "lam2": 67,
+     "lam2_share": "67/81",
+     "lam2_pct": "82.71",
+     "lam_max": 8,
+     "lam_max_paquetes": [
+      "textual"
+     ],
+     "no_cadena": 6,
+     "no_cadena_share": "2/27",
+     "no_cadena_pct": "7.40",
+     "lam_min_sin_cadena": 4,
+     "sin_cadena_lam_hist": {
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1
+     },
+     "sin_cadena_paquetes": [
+      "textual"
+     ],
+     "sin_cadena_por_paquete": {
+      "textual": 6
+     }
+    }
+   },
+   "agregado": {
+    "paquetes": 9,
+    "N": 725,
+    "E_all": 2229,
+    "E_valor": 2009,
+    "L_max": 117,
+    "L_total": 273,
+    "L_por_paquete": {
+     "urllib3": 16,
+     "click": 2,
+     "flask": 13,
+     "werkzeug": 14,
+     "requests": 8,
+     "poetry": 52,
+     "pydantic": 29,
+     "rich": 22,
+     "textual": 117
+    },
+    "cortes": 182,
+    "lam_hist": {
+     "2": 141,
+     "3": 18,
+     "4": 8,
+     "5": 4,
+     "6": 3,
+     "7": 3,
+     "8": 1,
+     "11": 3,
+     "14": 1
+    },
+    "lam2": 141,
+    "lam2_share": "141/182",
+    "lam2_pct": "77.47",
+    "lam_max": 14,
+    "lam_max_paquetes": [
+     "poetry"
+    ],
+    "no_cadena": 15,
+    "no_cadena_share": "15/182",
+    "no_cadena_pct": "8.24",
+    "lam_min_sin_cadena": 4,
+    "sin_cadena_lam_hist": {
+     "4": 2,
+     "5": 2,
+     "6": 3,
+     "7": 3,
+     "8": 1,
+     "11": 3,
+     "14": 1
+    },
+    "sin_cadena_paquetes": [
+     "poetry",
+     "pydantic",
+     "rich",
+     "textual",
+     "werkzeug"
+    ],
+    "sin_cadena_por_paquete": {
+     "poetry": 5,
+     "pydantic": 1,
+     "rich": 2,
+     "textual": 6,
+     "werkzeug": 1
+    }
+   }
+  },
+  "G_valor": {
+   "por_paquete": {
+    "urllib3": {
+     "N": 34,
+     "E_all": 114,
+     "E_valor": 103,
+     "L": 2,
+     "cortes": 2,
+     "lam_hist": {
+      "2": 2
+     },
+     "lam2": 2,
+     "lam2_share": "1/1",
+     "lam2_pct": "100.00",
+     "lam_max": 2,
+     "lam_max_paquetes": [
+      "urllib3"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "click": {
+     "N": 15,
+     "E_all": 33,
+     "E_valor": 33,
+     "L": 2,
+     "cortes": 2,
+     "lam_hist": {
+      "2": 2
+     },
+     "lam2": 2,
+     "lam2_share": "1/1",
+     "lam2_pct": "100.00",
+     "lam_max": 2,
+     "lam_max_paquetes": [
+      "click"
+     ],
+     "no_cadena": 0,
+     "no_cadena_share": "0/1",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "flask": {
+     "N": 21,
+     "E_all": 47,
+     "E_valor": 38,
+     "L": 8,
+     "cortes": 9,
+     "lam_hist": {
+      "2": 4,
+      "3": 1,
+      "4": 3,
+      "6": 1
+     },
+     "lam2": 4,
+     "lam2_share": "4/9",
+     "lam2_pct": "44.44",
+     "lam_max": 6,
+     "lam_max_paquetes": [
+      "flask"
+     ],
+     "no_cadena": 1,
+     "no_cadena_share": "1/9",
+     "no_cadena_pct": "11.11",
+     "lam_min_sin_cadena": 6,
+     "sin_cadena_lam_hist": {
+      "6": 1
+     },
+     "sin_cadena_paquetes": [
+      "flask"
+     ],
+     "sin_cadena_por_paquete": {
+      "flask": 1
+     }
+    },
+    "werkzeug": {
+     "N": 51,
+     "E_all": 159,
+     "E_valor": 154,
+     "L": 14,
+     "cortes": 5,
+     "lam_hist": {
+      "2": 4,
+      "4": 1
+     },
+     "lam2": 4,
+     "lam2_share": "4/5",
+     "lam2_pct": "80.00",
+     "lam_max": 4,
+     "lam_max_paquetes": [
+      "werkzeug"
+     ],
+     "no_cadena": 1,
+     "no_cadena_share": "1/5",
+     "no_cadena_pct": "20.00",
+     "lam_min_sin_cadena": 4,
+     "sin_cadena_lam_hist": {
+      "4": 1
+     },
+     "sin_cadena_paquetes": [
+      "werkzeug"
+     ],
+     "sin_cadena_por_paquete": {
+      "werkzeug": 1
+     }
+    },
+    "requests": {
+     "N": 19,
+     "E_all": 72,
+     "E_valor": 60,
+     "L": 1,
+     "cortes": 0,
+     "lam_hist": {},
+     "lam2": 0,
+     "lam2_share": "0",
+     "lam2_pct": "0.00",
+     "lam_max": null,
+     "lam_max_paquetes": [],
+     "no_cadena": 0,
+     "no_cadena_share": "0",
+     "no_cadena_pct": "0.00",
+     "lam_min_sin_cadena": null,
+     "sin_cadena_lam_hist": {},
+     "sin_cadena_paquetes": [],
+     "sin_cadena_por_paquete": {}
+    },
+    "poetry": {
+     "N": 192,
+     "E_all": 497,
+     "E_valor": 425,
+     "L": 47,
+     "cortes": 39,
+     "lam_hist": {
+      "2": 18,
+      "3": 8,
+      "4": 7,
+      "5": 2,
+      "7": 1,
+      "9": 1,
+      "15": 1,
+      "18": 1
+     },
+     "lam2": 18,
+     "lam2_share": "6/13",
+     "lam2_pct": "46.15",
+     "lam_max": 18,
+     "lam_max_paquetes": [
+      "poetry"
+     ],
+     "no_cadena": 5,
+     "no_cadena_share": "5/39",
+     "no_cadena_pct": "12.82",
+     "lam_min_sin_cadena": 5,
+     "sin_cadena_lam_hist": {
+      "5": 1,
+      "7": 1,
+      "9": 1,
+      "15": 1,
+      "18": 1
+     },
+     "sin_cadena_paquetes": [
+      "poetry"
+     ],
+     "sin_cadena_por_paquete": {
+      "poetry": 5
+     }
+    },
+    "pydantic": {
+     "N": 52,
+     "E_all": 162,
+     "E_valor": 137,
+     "L": 24,
+     "cortes": 21,
+     "lam_hist": {
+      "2": 11,
+      "3": 6,
+      "4": 1,
+      "9": 1,
+      "12": 1,
+      "14": 1
+     },
+     "lam2": 11,
+     "lam2_share": "11/21",
+     "lam2_pct": "52.38",
+     "lam_max": 14,
+     "lam_max_paquetes": [
+      "pydantic"
+     ],
+     "no_cadena": 3,
+     "no_cadena_share": "1/7",
+     "no_cadena_pct": "14.28",
+     "lam_min_sin_cadena": 9,
+     "sin_cadena_lam_hist": {
+      "9": 1,
+      "12": 1,
+      "14": 1
+     },
+     "sin_cadena_paquetes": [
+      "pydantic"
+     ],
+     "sin_cadena_por_paquete": {
+      "pydantic": 3
+     }
+    },
+    "rich": {
+     "N": 97,
+     "E_all": 273,
+     "E_valor": 271,
+     "L": 22,
+     "cortes": 12,
+     "lam_hist": {
+      "2": 7,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "6": 1
+     },
+     "lam2": 7,
+     "lam2_share": "7/12",
+     "lam2_pct": "58.33",
+     "lam_max": 6,
+     "lam_max_paquetes": [
+      "rich"
+     ],
+     "no_cadena": 2,
+     "no_cadena_share": "1/6",
+     "no_cadena_pct": "16.66",
+     "lam_min_sin_cadena": 5,
+     "sin_cadena_lam_hist": {
+      "5": 1,
+      "6": 1
+     },
+     "sin_cadena_paquetes": [
+      "rich"
+     ],
+     "sin_cadena_por_paquete": {
+      "rich": 2
+     }
+    },
+    "textual": {
+     "N": 244,
+     "E_all": 872,
+     "E_valor": 788,
+     "L": 50,
+     "cortes": 43,
+     "lam_hist": {
+      "2": 37,
+      "3": 1,
+      "4": 1,
+      "6": 1,
+      "15": 1,
+      "17": 2
+     },
+     "lam2": 37,
+     "lam2_share": "37/43",
+     "lam2_pct": "86.04",
+     "lam_max": 17,
+     "lam_max_paquetes": [
+      "textual"
+     ],
+     "no_cadena": 5,
+     "no_cadena_share": "5/43",
+     "no_cadena_pct": "11.62",
+     "lam_min_sin_cadena": 4,
+     "sin_cadena_lam_hist": {
+      "4": 1,
+      "6": 1,
+      "15": 1,
+      "17": 2
+     },
+     "sin_cadena_paquetes": [
+      "textual"
+     ],
+     "sin_cadena_por_paquete": {
+      "textual": 5
+     }
+    }
+   },
+   "agregado": {
+    "paquetes": 9,
+    "N": 725,
+    "E_all": 2229,
+    "E_valor": 2009,
+    "L_max": 50,
+    "L_total": 170,
+    "L_por_paquete": {
+     "urllib3": 2,
+     "click": 2,
+     "flask": 8,
+     "werkzeug": 14,
+     "requests": 1,
+     "poetry": 47,
+     "pydantic": 24,
+     "rich": 22,
+     "textual": 50
+    },
+    "cortes": 133,
+    "lam_hist": {
+     "2": 85,
+     "3": 18,
+     "4": 14,
+     "5": 3,
+     "6": 3,
+     "7": 1,
+     "9": 2,
+     "12": 1,
+     "14": 1,
+     "15": 2,
+     "17": 2,
+     "18": 1
+    },
+    "lam2": 85,
+    "lam2_share": "85/133",
+    "lam2_pct": "63.90",
+    "lam_max": 18,
+    "lam_max_paquetes": [
+     "poetry"
+    ],
+    "no_cadena": 17,
+    "no_cadena_share": "17/133",
+    "no_cadena_pct": "12.78",
+    "lam_min_sin_cadena": 4,
+    "sin_cadena_lam_hist": {
+     "4": 2,
+     "5": 2,
+     "6": 3,
+     "7": 1,
+     "9": 2,
+     "12": 1,
+     "14": 1,
+     "15": 2,
+     "17": 2,
+     "18": 1
+    },
+    "sin_cadena_paquetes": [
+     "flask",
+     "poetry",
+     "pydantic",
+     "rich",
+     "textual",
+     "werkzeug"
+    ],
+    "sin_cadena_por_paquete": {
+     "flask": 1,
+     "poetry": 5,
+     "pydantic": 3,
+     "rich": 2,
+     "textual": 5,
+     "werkzeug": 1
+    }
+   }
+  }
+ },
+ "P1_primario": {
+  "enunciado": "lambda=2 en 80-90 % y cola pesada (maximo > 20)",
+  "cortes": 182,
+  "lam_hist": {
+   "2": 141,
+   "3": 18,
+   "4": 8,
+   "5": 4,
+   "6": 3,
+   "7": 3,
+   "8": 1,
+   "11": 3,
+   "14": 1
+  },
+  "lam2": 141,
+  "lam2_share": "141/182",
+  "lam2_pct": "77.47",
+  "banda_80_90": false,
+  "lam3": 18,
+  "lam_gt3": 23,
+  "lam_max": 14,
+  "lam_max_paquetes": [
+   "poetry"
+  ],
+  "cola_gt20": false,
+  "veredicto": "FALSADA"
+ },
+ "P2_primario": {
+  "enunciado": "sin cadena 4-7 % y todos con lambda >= 4",
+  "cortes": 182,
+  "no_cadena": 15,
+  "no_cadena_share": "15/182",
+  "no_cadena_pct": "8.24",
+  "banda_4_7": false,
+  "lam_min_sin_cadena": 4,
+  "todos_lam_ge4": true,
+  "sin_cadena_lam_hist": {
+   "4": 2,
+   "5": 2,
+   "6": 3,
+   "7": 3,
+   "8": 1,
+   "11": 3,
+   "14": 1
+  },
+  "sin_cadena_por_paquete": {
+   "poetry": 5,
+   "pydantic": 1,
+   "rich": 2,
+   "textual": 6,
+   "werkzeug": 1
+  },
+  "veredicto": "FALSADA"
+ },
+ "veredicto_primario": "NINGUNA_SOBREVIVE",
+ "secundario_sensibilidad": {
+  "definicion": "G_valor = aristas intra-paquete de import y deferred",
+  "P1": {
+   "enunciado": "lambda=2 en 80-90 % y cola pesada (maximo > 20)",
+   "cortes": 133,
+   "lam_hist": {
+    "2": 85,
+    "3": 18,
+    "4": 14,
+    "5": 3,
+    "6": 3,
+    "7": 1,
+    "9": 2,
+    "12": 1,
+    "14": 1,
+    "15": 2,
+    "17": 2,
+    "18": 1
+   },
+   "lam2": 85,
+   "lam2_share": "85/133",
+   "lam2_pct": "63.90",
+   "banda_80_90": false,
+   "lam3": 18,
+   "lam_gt3": 30,
+   "lam_max": 18,
+   "lam_max_paquetes": [
+    "poetry"
+   ],
+   "cola_gt20": false,
+   "veredicto": "FALSADA"
+  },
+  "P2": {
+   "enunciado": "sin cadena 4-7 % y todos con lambda >= 4",
+   "cortes": 133,
+   "no_cadena": 17,
+   "no_cadena_share": "17/133",
+   "no_cadena_pct": "12.78",
+   "banda_4_7": false,
+   "lam_min_sin_cadena": 4,
+   "todos_lam_ge4": true,
+   "sin_cadena_lam_hist": {
+    "4": 2,
+    "5": 2,
+    "6": 3,
+    "7": 1,
+    "9": 2,
+    "12": 1,
+    "14": 1,
+    "15": 2,
+    "17": 2,
+    "18": 1
+   },
+   "sin_cadena_por_paquete": {
+    "flask": 1,
+    "poetry": 5,
+    "pydantic": 3,
+    "rich": 2,
+    "textual": 5,
+    "werkzeug": 1
+   },
+   "veredicto": "FALSADA"
+  },
+  "veredicto": "NINGUNA_SOBREVIVE"
+ },
+ "conteos_globales": {
+  "paquetes": 9,
+  "nodos": 725,
+  "aristas_all": 2229,
+  "aristas_valor": 2009,
+  "cortes_all": 182,
+  "cortes_valor": 133,
+  "lam_max_all": 14,
+  "lam_max_valor": 18,
+  "sin_cadena_all": 15,
+  "sin_cadena_valor": 17,
+  "veredicto_primario": "NINGUNA_SOBREVIVE",
+  "veredicto_secundario": "NINGUNA_SOBREVIVE"
+ }
+}

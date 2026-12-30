@@ -12,7 +12,9 @@ que es **observación de muestra**.
   y umbral relativo`).
 - Cierre de datos M1.13: `b1c1357`; nota y registro M1.14: `1456cff`; prerregistro
   M1.15: `d1b25b3`; cierre M1.15: commit de este archivo (re-extracción solo-valor
-  de T3, resultado negativo de robustez).
+  de T3, resultado negativo de robustez); prerregistro M2 OOS: `e99e817`; cierre
+  M2 OOS: commit de este archivo (validación fuera de muestra en 9 paquetes de
+  `estados65`, resultado negativo).
 - Índice de artefactos, commits, scripts y prerregistros: `REGISTRO_MATEMATICO.md`.
 - Reproducción y límites operativos: `LEEME.md` §4–§6.
 
@@ -295,12 +297,13 @@ qué es cada afirmación y qué no debe leerse en ella.
 | firma `(>1, >1)` ausente en `λ = 2` | **identidad automática** | retirar una sola arista no puede aislar un nodo con `in > 1` y `out > 1`; 0 en todas las familias | no es una restricción empírica nueva |
 | anatomía mecánica de `lado` en `λ = 2` | **identidad estructural verificada exactamente** | censo 149 y 9,536 réplicas nulas: pares `(1,1)` balanceados, `(1,>1)` sólo `forward`, `(>1,1)` sólo `return`, resto en `dc ≥ 2`; 0 violaciones | no se enuncia como teorema general para todo digrafo |
 | `λ = 4 ⇒ dc ≥ 3` | **cota verificada exactamente en el censo y el nulo** | 123 cortes reales y 13,448 cortes nulos `λ = 4`, `dc_min = 3`, 0 violaciones | no se enuncia como teorema general |
-| **P1**: `λ = 2` en 80–90 % con cola pesada | **ley empírica en el corte M1; `FALSADA` en la variante solo-valor M1.15** | T3 sellado 330/408 = 80.9 %, censo 5,891/6,775, residuo sobre el nulo de grados; variante M1.15 146/194 = 75.25 %, fuera de 80–90 % (cola pesada sí, `λ_max = 27`) | no es teorema ni se extrapola fuera de muestra; no es robusta a la extracción solo-valor |
-| **P2**: cortes sin cadena 4–7 %, siempre `λ ≥ 4` | **ley empírica sólo en la tasa en el corte M1; `FALSADA` en la variante solo-valor M1.15** | T3 sellado 23/408 = 5.64 %, tasa 5.19–5.64 %; variante M1.15 17/194 = 8.76 %, fuera de 4–7 %; `λ ≥ 4` se mantiene (mínimo 4, Teorema 5) | no se puede "fallar" en `λ ≥ 4`; no es ley de frecuencia de `λ = 4`; no es robusta a la extracción solo-valor |
+| **P1**: `λ = 2` en 80–90 % con cola pesada | **ley empírica en el corte M1; `FALSADA` en la variante solo-valor M1.15 y en la validación fuera de muestra M2 OOS** | T3 sellado 330/408 = 80.9 %, censo 5,891/6,775, residuo sobre el nulo de grados; variante M1.15 146/194 = 75.25 %, fuera de 80–90 % (cola pesada sí, `λ_max = 27`); M2 OOS `G_all` 141/182 = 77.47 % (`λ_max = 14`, sin cola > 20) y `G_valor` 85/133 = 63.90 % (`λ_max = 18`) | no es teorema ni se extrapola fuera de muestra; no es robusta a la extracción solo-valor ni a la validación externa M2 OOS |
+| **P2**: cortes sin cadena 4–7 %, siempre `λ ≥ 4` | **ley empírica sólo en la tasa en el corte M1; `FALSADA` en la variante solo-valor M1.15 y en la validación fuera de muestra M2 OOS** | T3 sellado 23/408 = 5.64 %, tasa 5.19–5.64 %; variante M1.15 17/194 = 8.76 %, fuera de 4–7 %; M2 OOS `G_all` 15/182 = 8.24 % y `G_valor` 17/133 = 12.78 %, ambos fuera de 4–7 %; `λ ≥ 4` se mantiene (mínimo 4, Teorema 5) | no se puede "fallar" en `λ ≥ 4`; no es ley de frecuencia de `λ = 4`; no es robusta a la extracción solo-valor ni a la validación externa M2 OOS |
 | P4 (exilios ≤ 2 %, sólo con SCC externa) | consecuencia del marco, no ley | convención sellada | no se prueba aquí como ley empírica |
 | P6 (total por paquete dentro de 2σ) | **sin potencia** en T3 | no concluyente | no se eleva a ley |
 | M1.4–M1.13 (nulos, selección, polaridad, censo) | **contrastes empíricos prerregistrados y resultados de muestra** | ver `REGISTRO_MATEMATICO.md`; tamaños y p-valores exactos | **no** se promueven a ley empírica |
 | M1.15 (re-extracción T3 solo-valor) | **corte metodológico prerregistrado; resultado negativo de robustez** | 10,039 → 7,983 aristas; 408 → 194 cortes; P1 y P2 `FALSADA`; vista viva secundaria (17 paquetes) idéntica; global `T3_CAMBIA_CON_LEY_FALSADA` | no se promueve a ley empírica; no se reinterpreta; no abre variante; se detiene |
+| M2 OOS (validación fuera de muestra) | **contraste externo prerregistrado; resultado negativo** | 9 paquetes retenidos de `estados65`: `G_all` 725 nodos / 2,229 aristas / 182 cortes, `G_valor` 2,009 aristas / 133 cortes; P1 y P2 `FALSADA` en ambos; guarda 315/315; global `NINGUNA_SOBREVIVE` | no se promueve a ley empírica; no cambia T3/M1.15; no se reinterpreta; no abre variante; se detiene |
 
 ### 4.1 Por qué P3 y P5 dejan de contar como evidencia
 
@@ -360,8 +363,12 @@ importan cinco cautelas:
    grandes `anthropic` y `openai`; el censo completo de 149 paquetes da un primario
    `COMPATIBLE_CON_GRADOS` (`p_lam2 = −479/5891 = −0.081310`, rango
    `[−0.083104, −0.066472]`, `p_le = 3/65`).
-4. **Sin muestra externa.** Todos los contrastes usan el mismo corpus sellado. No
-   hay validación fuera de muestra ni predicción prospectiva sobre paquetes nuevos.
+4. **Validación externa acotada (M2 OOS).** Los contrastes M1.4–M1.15 usan el
+   corpus sellado, pero M2 OOS prueba P1 y P2 fuera de muestra en 9 paquetes
+   retenidos de `estados65` que no están en T3/wheels_29/pypi_90. Ambos grafos
+   (`G_all` y `G_valor`) dan P1 y P2 `FALSADA` y global `NINGUNA_SOBREVIVE`; la
+   validación es acotada a esos 9 paquetes y a su extracción congelada, no a una
+   predicción prospectiva general.
 5. **Lectura de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
    `λ = 4 ⇒ dc ≥ 3` son identidades/cotas verificadas exactamente en los 149
    paquetes reales y en las 9,536 réplicas nulas; no son leyes empíricas ni
@@ -374,15 +381,35 @@ importan cinco cautelas:
    coincide. Es un resultado negativo de robustez: no se reinterpreta, no se
    ajustan umbrales, definiciones ni variantes, no se declara ley nueva y el corte
    se detiene según la regla de parada. El grafo sellado de T3 no se modifica.
+7. **M2 OOS y validación externa.** El prerregistro `PREREGISTRO_M2_OOS.md`
+   (commit `e99e817`) fija antes de medir los 9 paquetes retenidos
+   (`urllib3`, `click`, `flask`, `werkzeug`, `requests`, `poetry`, `pydantic`,
+   `rich`, `textual`), el filtro de nodos `pkg`/`pkg.*` y aristas intra-paquete,
+   `G_all` (`import`+`deferred`+`type`) primario y `G_valor` (`import`+
+   `deferred`) secundario, `Abs(2)` y los umbrales sellados. Validaciones 0
+   fallos: integridad, muestra (65 estados, 11 `cohorte:*`, 9 presentes y fuera
+   del corpus sellado), grafo bien formado, guarda del lema 182/182 en `G_all`
+   y 133/133 en `G_valor`, P2 estructural (`todos_lam_ge4 = true` en ambos) y
+   determinismo (`cmp` RC 0). Resultado primario `G_all`: 725 nodos, 2,229
+   aristas, `L_total = 273`, 182 cortes; P1 `FALSADA` (141/182 = 77.47 %,
+   `λ_max = 14`), P2 `FALSADA` (15/182 = 8.24 %, mínimo 4); global
+   `NINGUNA_SOBREVIVE`. Secundario `G_valor`: 2,009 aristas, 133 cortes; P1
+   `FALSADA` (85/133 = 63.90 %, `λ_max = 18`), P2 `FALSADA` (17/133 = 12.78 %,
+   mínimo 4); global `NINGUNA_SOBREVIVE`. Límite de comparabilidad: los grafos
+   de `estados65` incluyen docs/tests/ejemplos y el filtro a nodos/aristas del
+   paquete no reproduce byte a byte la extracción sellada de T3; M2 no reabre
+   M1.15 ni declara ley nueva, y se detiene según la regla de parada.
 
 La conclusión epistémica del corte M1 **sobre el grafo T3 sellado** es: **un
 teorema** (Lema 1 y su extensión, más el Teorema 5), **dos leyes empíricas** (P1 y,
 sólo en su tasa, P2) y **un artefacto metodológico localizado** (la compuerta
 `|C| ≥ 2` que confundía T2 con fragilidad). M1.15 muestra que P1 y P2 no son
 robustas a la re-extracción solo-valor de T3: ambas quedan `FALSADA` en esa
-variante y ninguna ley nueva las sustituye. Las identidades adicionales y los
-contrastes de M1.4–M1.15 precisan el alcance de esa conclusión, pero no crean leyes
-nuevas.
+variante y ninguna ley nueva las sustituye. M2 OOS extiende el resultado negativo
+fuera de muestra: en 9 paquetes retenidos de `estados65` ambas leyes también quedan
+`FALSADA` en `G_all` y en `G_valor` (`NINGUNA_SOBREVIVE`). Las identidades
+adicionales y los contrastes de M1.4–M1.15 y M2 OOS precisan el alcance de esa
+conclusión, pero no crean leyes nuevas.
 
 ---
 
@@ -404,6 +431,11 @@ nuevas.
   clasificación ni se abre una segunda variante.
 - No se implementa el CLI de fragilidad; sólo se fija su contrato en
   `CONTRATO_CLI.md`.
+- M2 OOS no se extiende a más paquetes ni a otra extracción: prueba sólo los 9
+  paquetes retenidos prerregistrados de `estados65` con nodos y aristas
+  intra-paquete, y sus grafos no son comparables byte a byte con la extracción
+  sellada de T3 (incluyen docs/tests/ejemplos). No reabre M1.15, no cambia el
+  estado de P1/P2 en T3 y no abre variantes.
 - No se modifica ningún perímetro sellado (`43c2378`, `bf1f580`, `c3e0b65`,
   `salida-4/5/6`, `platino-labs`) ni se mueve el tag `corte-m1-v1` (`9523ed7`).
 - No se publica ni se deposita nada; `.zenodo.json` permanece en estado preparado y
@@ -425,6 +457,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B umbral.py --medir
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B informe_umbral.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 

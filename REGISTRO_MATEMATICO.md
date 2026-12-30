@@ -11,8 +11,11 @@ corte **M1** (`investigacion-relevo-marco`). Acompaña a `NOTA_MATEMATICA_M1.md`
   M1.14 (`1456cff`) es la nota matemática y este registro; el cierre M1.15 incluye
   `extraer_t3_valor.py`, `grafos_t3_valor.json`, `hipotesis_m1_15.py`,
   `hipotesis_m1_15.json` y la actualización documental.
-- `HEAD` de referencia de este registro: `d1b25b3` (`M1.15: prerregistro de
-  re-extraccion T3 sin aristas solo-tipo`), más el commit de cierre M1.15 que
+- Addenda M2 OOS: prerregistro en `e99e817` (`M2 OOS: prerregistro de validacion
+  fuera de muestra de P1/P2`); cierre M2 con `hipotesis_m2_oos.py`,
+  `hipotesis_m2_oos.json` y la actualización documental.
+- `HEAD` de referencia de este registro: `e99e817` (`M2 OOS: prerregistro de
+  validacion fuera de muestra de P1/P2`), más el commit de cierre M2 que
   contiene este archivo.
 - Estado: **sellado localmente**, **no publicado**, **no depositado**
   (`.zenodo.json` de `~/investigacion-relevo-t3` sigue `PREPARADO` / `NO DEPOSITADO`).
@@ -84,8 +87,9 @@ real (`geometria.scc_ids` y `geometria.condensacion`).
 | **M1.12** | `da8b453` → `abf6f32` | nulo extendido a 71 paquetes; escala, concentración de grado y unidad de paquete | `PREREGISTRO_M1_12.md` | contraste prerregistrado |
 | **M1.13** | `7580ff4` → `b1c1357` | censo de los 149 paquetes (9,536 réplicas), anatomía mecánica de `lado` en `λ = 2`, cota `λ = 4 ⇒ dc ≥ 3` | `PREREGISTRO_M1_13.md` | identidades/cotas exactas + contrastes de muestra |
 | **M1.15** | `d1b25b3` → cierre M1.15 | re-extracción T3 solo-valor: 10,039 → 7,983 aristas, 408 → 194 cortes, destino de los 408, SCC, P1/P2 y polaridad antes/después; P1 y P2 `FALSADA`, global `T3_CAMBIA_CON_LEY_FALSADA` | `PREREGISTRO_M1_15.md` | corte metodológico de extracción; hallazgo negativo de robustez; regla de parada aplicada |
+| **M2 OOS** | `e99e817` → cierre M2 | validación fuera de muestra de P1/P2 en 9 paquetes retenidos de `estados65`: `G_all` 182 cortes y `G_valor` 133 cortes; P1 y P2 `FALSADA` en ambos, global `NINGUNA_SOBREVIVE`; guarda 315/315 | `PREREGISTRO_M2_OOS.md` | contraste fuera de muestra prerregistrado; hallazgo negativo; regla de parada aplicada |
 
-### 2.1 Resumen de veredictos M1.7–M1.15
+### 2.1 Resumen de veredictos M1.7–M1.15 y M2 OOS
 
 Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
 
@@ -159,8 +163,22 @@ Los ids son los del campo `veredictos` de cada `hipotesis_m1_N.json`.
   ausentes, 46 nuevos; vista viva secundaria 17 paquetes con 194 cortes y mismos
   veredictos. Resultado negativo de robustez bajo extracción solo-valor: no se
   reinterpreta, no se abre variante y el corte se detiene según la regla de parada.
+- **M2 OOS** (cierre M2): `veredicto_primario = NINGUNA_SOBREVIVE`;
+  `P1_primario = FALSADA` (`λ = 2`: 141/182 = 77.47 %, fuera de 80–90 %;
+  `λ_max = 14`, sin cola > 20); `P2_primario = FALSADA` (sin cadena 15/182 =
+  8.24 %, fuera de 4–7 %; `λ ≥ 4` se cumple, mínimo 4). Secundario `G_valor`:
+  `P1 = FALSADA` (85/133 = 63.90 %, `λ_max = 18`) y `P2 = FALSADA` (17/133 =
+  12.78 %, mínimo 4), `veredicto = NINGUNA_SOBREVIVE`. Grafo primario: 9
+  paquetes, 725 nodos, 2,229 aristas `G_all` (2,009 en `G_valor`), 18 SCC de
+  tamaño ≥ 2 (`G_valor` 13), `L_total = 273` (`G_valor` 170), `L_max = 117`
+  (`G_valor` 50). Guarda del lema: 182/182 en `G_all` y 133/133 en `G_valor`
+  (315 comprobados, 0 fallos); P2 estructural `todos_lam_ge4 = true` en ambos.
+  Validaciones 0 fallos (integridad, muestra, grafo, guarda, P2 estructural y
+  determinismo). Resultado negativo fuera de muestra: no cambia P1/P2 en T3 ni
+  en M1.15, no declara ley nueva y no abre variante; la extracción de
+  `estados65` no es comparable byte a byte con la sellada de T3.
 
-Ninguno de M1.4–M1.15 se promueve a ley empírica. Tras M1.15 no se declara ley
+Ninguno de M1.4–M1.15 ni M2 OOS se promueve a ley empírica. Tras M1.15 no se declara ley
 empírica nueva: P1 y P2, que eran las dos únicas leyes empíricas del corte M1 sobre
 el grafo T3 sellado (P2 sólo en su tasa; `λ ≥ 4` es el Teorema 5), quedan `FALSADA`
 en la variante de extracción solo-valor de M1.15 y el corte se detiene.
@@ -201,7 +219,7 @@ en la variante de extracción solo-valor de M1.15 y el corte se detiene.
 | `residuo_lam2_dc.py` | `08dd3113a38aca691104d3a415aa6cca6b40f488061ba2fc2d60caeed793be4d` | `806ac76` |
 | `residuo_lam2_dc.json` | `85287810227abcbce7bccf476da38747717e5482b3190283ada02701291d44bb` | `806ac76` |
 
-### 3.2 Addendas prerregistradas (M1.7–M1.15)
+### 3.2 Addendas prerregistradas (M1.7–M1.15 y M2 OOS)
 
 | hito | prerregistro | commit prerreg. | sha256 prerregistro | script | sha256 script | JSON | sha256 JSON | commit resultado |
 |---|---|---|---|---|---|---|---|---|
@@ -213,6 +231,7 @@ en la variante de extracción solo-valor de M1.15 y el corte se detiene.
 | M1.12 | `PREREGISTRO_M1_12.md` | `da8b453` | `2a9e39e637b129736889104a7ca07dc2e5f035d1725b0ec8141edbbc9591ae31` | `hipotesis_m1_12.py` | `2e28bcfde6f7f2aaf3955d555ddf6cd95d6ab5dfbbf42df33f90a5f59513546d` | `hipotesis_m1_12.json` | `7e817a7c8c3168448466341883904ed1edb03a8b9507e86f52d0bba29aff801a` | `abf6f32` |
 | M1.13 | `PREREGISTRO_M1_13.md` | `7580ff4` | `faf87aaf7ed6b1c59ed6ffbdb35b89984f639706077d9f1211c3a8acb53251e6` | `hipotesis_m1_13.py` | `32ba91bbedca2bcc4016d14c30c41b08bf745fd5ceb54f73c1a3a47fead7e853` | `hipotesis_m1_13.json` | `1859147f73d3ce2e3e3b25a0b260d237314d0fd2b683fe1a51efaddcabc6f824` | `b1c1357` |
 | M1.15 | `PREREGISTRO_M1_15.md` | `d1b25b3` | `c5ac20bde7efd8129c1a0ae50209ac6893fa7578bf7bfaf0ac26cc32f97bdb89` | `hipotesis_m1_15.py` | `50afa919cbf32bca3f9b7f5686985071841aaf417f51f5e857cf090bfb605e7b` | `hipotesis_m1_15.json` | `92557e9508a7d8590ec559df7f1019dfccaa7af479fc9513ae56a08a87caf58e` | cierre M1.15 |
+| M2 OOS | `PREREGISTRO_M2_OOS.md` | `e99e817` | `21a035657c0dbb8f5fd4cca69fb24c433ed730e5dabb21915c74b8452a48c644` | `hipotesis_m2_oos.py` | `b7da45a5fe296e7de3bce6d8cc1379da8c51f538e8ad138d278738473f325cc7` | `hipotesis_m2_oos.json` | `b22fc0708ba87181fa6841c29c81d6838cdffa896d1eb94ea613425f455cfb55` | cierre M2 |
 
 M1.15 añade además el extractor y el grafo solo-valor (`sha256` completos):
 
@@ -285,6 +304,7 @@ PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_12.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_13.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B extraer_t3_valor.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m1_15.py
+PYTHONDONTWRITEBYTECODE=1 python3.14 -B hipotesis_m2_oos.py
 PYTHONDONTWRITEBYTECODE=1 python3.14 -B sellar.py --check
 ```
 
@@ -305,9 +325,18 @@ addenda están en `LEEME.md` §4. Antes de re-ejecutar una addenda, verificar qu
   Es un resultado negativo de robustez: no se reinterpreta, no se ajustan umbrales
   ni definiciones y no se abre una segunda variante (regla de parada).
 - **No hay CLI implementado.** Sólo existe su contrato (`CONTRATO_CLI.md`).
-- **Sin validación fuera de muestra.** Los contrastes comparten el corpus sellado y
-  el nulo de grados tiene `R = 64` (suelo `1/65`); los secundarios no llevan
-  corrección de multiplicidad.
+- **Validación fuera de muestra limitada (M2 OOS).** M2 prueba P1 y P2 en 9
+  paquetes retenidos de `estados65` que no están en T3/wheels_29/pypi_90, con
+  extracción congelada propia (nodos `pkg`/`pkg.*` y aristas intra-paquete de
+  `import`+`deferred`+`type`; secundario `import`+`deferred`) y `Abs(2)`. P1 y
+  P2 resultan `FALSADA` en `G_all` (182 cortes) y en `G_valor` (133 cortes),
+  global `NINGUNA_SOBREVIVE`. Límites: los grafos de `estados65` incluyen
+  docs/tests/ejemplos y no son comparables byte a byte con la extracción sellada
+  de T3; la muestra se limita a esos 9 paquetes; no se extiende a una nueva
+  familia ni se reinterpreta M1.15. Los contrastes de M1.4–M1.13 comparten el
+  corpus sellado y el nulo de grados tiene `R = 64` (suelo `1/65`); los
+  secundarios no llevan corrección de multiplicidad. M2 OOS no declara ley
+  nueva ni abre variante (regla de parada).
 - **Identidades de M1.13.** La anatomía mecánica de `lado` en `λ = 2` y la cota
   `λ = 4 ⇒ dc ≥ 3` se verificaron exactamente en censo y nulo, pero no se enuncian
   como teoremas generales para todo digrafo.

@@ -1096,6 +1096,55 @@ regla de parada del prerregistro, la corrida oficial es única, el resultado se
 documenta tal cual y el corte se detiene. El grafo sellado de T3 y los artefactos
 M1.1–M1.14 permanecen intactos; no se abre una segunda variante.
 
+#### M2 OOS — validación fuera de muestra de P1 y P2: ambas falsadas
+
+`PREREGISTRO_M2_OOS.md` (commit `e99e817`) congela antes de medir una prueba
+fuera de muestra con paquetes que no pertenecen a T3, wheels_29 ni pypi_90:
+los 9 estados `cohorte:*` retenidos de `fuente_estados65_min.json.gz` cuyo `pkg`
+no está en el corpus sellado (`urllib3`, `click`, `flask`, `werkzeug`, `requests`,
+`poetry`, `pydantic`, `rich`, `textual`); se excluyen `cohorte:aiohttp` y
+`cohorte:httpx` porque sus paquetes están en wheels_29. `hipotesis_m2_oos.py`
+lee la fuente en solo lectura, conserva los nodos `pkg`/`pkg.*` y las aristas
+intra-paquete (`a != b`), forma `G_all` (`import`+`deferred`+`type`, primario) y
+`G_valor` (`import`+`deferred`, secundario), mide con `marco.cortes_de_paquete`
+y `Abs(2)` usando los umbrales sellados de P1 y P2, y escribe
+`hipotesis_m2_oos.json`. No toca T3, M1.15 ni los perímetros externos.
+
+Validaciones con 0 fallos: integridad de hashes (fuente y núcleo), muestra (65
+estados, 11 `cohorte:*`, 9 presentes y fuera del corpus sellado), grafo bien
+formado (`E_valor ⊆ E_all`, sin auto-aristas, nodos y aristas ordenados sin
+duplicados), guarda del lema 182/182 cortes en `G_all` y 133/133 en `G_valor`
+(315 comprobados, 0 fallos), P2 estructural (`todos_lam_ge4 = true` en ambos y
+mínimo sin cadena 4) y determinismo (`cmp` RC 0 en dos corridas). Grafo primario
+`G_all`: 9 paquetes, 725 nodos, 2,229 aristas, 18 SCC de tamaño ≥ 2,
+`L_total = 273`, `L_max = 117`, 182 cortes. Grafo secundario `G_valor`: 2,009
+aristas, 13 SCC de tamaño ≥ 2, `L_total = 170`, `L_max = 50`, 133 cortes
+(`requests` aporta 0 cortes en `G_valor` y se reporta).
+
+| ley | primario `G_all` (182 cortes) | secundario `G_valor` (133 cortes) | veredicto |
+|---|---|---|---|
+| **P1**: `λ = 2` en 80–90 % y cola pesada (`max λ > 20`) | `141/182 = 77.47 %`, `λ_max = 14` (`poetry`) | `85/133 = 63.90 %`, `λ_max = 18` (`poetry`) | **`FALSADA`** en ambos |
+| **P2**: sin cadena 4–7 % y todos `λ ≥ 4` | `15/182 = 8.24 %`, sin cadena con `λ` 4–14, mínimo 4 | `17/133 = 12.78 %`, sin cadena con `λ` 4–18, mínimo 4 | **`FALSADA`** en ambos |
+
+El veredicto global primario es **`NINGUNA_SOBREVIVE`** y el secundario coincide
+(`NINGUNA_SOBREVIVE`). Por paquete en `G_all` (cortes, `λ = 2`, `no_cadena`):
+`urllib3` 11, 10, 0; `click` 2, 2, 0; `flask` 11, 6, 0; `werkzeug` 5, 4, 1;
+`requests` 3, 3, 0; `poetry` 40, 28, 5; `pydantic` 17, 14, 1; `rich` 12, 7, 2;
+`textual` 81, 67, 6. La cola pesada de P1 no aparece (`λ_max = 14 < 20` en
+`G_all`, 18 en `G_valor`), la tasa de `λ = 2` queda por debajo de 80 % en ambos
+grafos y la tasa sin cadena supera 7 % en ambos; la mitad `λ ≥ 4` de P2 se
+cumple como obliga el Teorema 5.
+
+**Lectura y límites.** Es un resultado negativo fuera de muestra: P1 y P2 no
+sobreviven en esta muestra nueva, ni en la extracción primaria ni en la
+secundaria. No cambia el estado de P1/P2 en T3 ni en M1.15, no declara ley
+nueva y no abre variantes; corrida oficial única y regla de parada aplicadas.
+Límite de comparabilidad: los grafos de `estados65` incluyen docs, tests y
+ejemplos y el filtro a nodos/aristas del paquete no reproduce byte a byte la
+extracción sellada de T3; por eso M2 OOS se lee como validación externa de las
+leyes bajo su propia extracción congelada, no como una re-medición celda a celda
+de T3. La muestra se limita a los 9 paquetes retenidos prerregistrados.
+
 ### 5.2 Por qué `λ = 4` es el mínimo (teorema, no regularidad)
 
 `control_lam4.py` encontró **0/6,775** cortes sin cadena con `λ < 4`. Eso no era una
@@ -1178,9 +1227,10 @@ python3.14 -B hipotesis_m1_12.py            # prerregistro M1.12: escala, concen
 python3.14 -B hipotesis_m1_13.py            # prerregistro M1.13: censo de 149 paquetes y anatomía de lado (~35-45 min, 8 procesos)
 python3.14 -B extraer_t3_valor.py           # M1.15: re-extracción T3 solo-valor; escribe grafos_t3_valor.json
 python3.14 -B hipotesis_m1_15.py            # prerregistro M1.15: corte import type; escribe hipotesis_m1_15.json
+python3.14 -B hipotesis_m2_oos.py           # prerregistro M2 OOS: validación fuera de muestra P1/P2; escribe hipotesis_m2_oos.json
 ```
 
-`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m1_8.py`,
+`extraer_t3_valor.py`, `hipotesis_m1_15.py`, `hipotesis_m2_oos.py`, `hipotesis_m1_8.py`,
 `hipotesis_m1_9.py`, `hipotesis_m1_10.py`, `hipotesis_m1_11.py`,
 `hipotesis_m1_12.py` e `hipotesis_m1_13.py` son deterministas (dos corridas, `cmp`
 RC 0) y no escriben fuera de este directorio.
